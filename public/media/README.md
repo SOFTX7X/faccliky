@@ -1,0 +1,1 @@
+Adicione arquivos reais e autorizados: cinema.jpg, series.jpg e live.jpg. Preferir imagens horizontais otimizadas. Nenhuma imagem gerada por IA está incluída. O site possui fundo CSS de contingência.
