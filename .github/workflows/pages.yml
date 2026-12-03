@@ -21,13 +21,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Fetch licensed editorial-style stock assets
-        run: |
-          mkdir -p public/media
-          curl --fail --location --retry 3 'https://images.pexels.com/photos/7991489/pexels-photo-7991489.jpeg?auto=compress&cs=tinysrgb&w=1600' -o public/media/cinema.jpg
-          curl --fail --location --retry 3 'https://images.pexels.com/photos/7400906/pexels-photo-7400906.jpeg?auto=compress&cs=tinysrgb&w=1600' -o public/media/series.jpg
-          curl --fail --location --retry 3 'https://images.pexels.com/photos/1763067/pexels-photo-1763067.jpeg?auto=compress&cs=tinysrgb&w=1600' -o public/media/live.jpg
-          file public/media/*.jpg
       - run: npm install
       - run: npm run build -- --base=/faccliky/
       - uses: actions/configure-pages@v5
