@@ -27,3 +27,5 @@ footer.support-footer{display:flex;flex-direction:column;align-items:center;just
 footer.support-footer{gap:20px;padding:32px 16px 44px}footer.support-footer h2{font-size:clamp(21px,5vw,26px);font-weight:700;color:#f5f5f5}footer.support-footer .footer-contacts{gap:24px}footer.support-footer .footer-contacts a{width:60px;height:60px;color:#e4e4e7;transition:color .2s,transform .2s}footer.support-footer .footer-contacts svg{width:40px;height:40px}footer.support-footer .footer-contacts a:hover{color:#ed5268;transform:translateY(-2px)}
 
 .plan-card .plan-benefits{margin-top:8px}.plan-card .plan-benefits li{padding:8px 0;line-height:1.4}.plan-card .catalog-note{margin:10px 0;font-size:11px}
+
+.plan-card .plan-benefits li{padding:8px 0;line-height:1.4;font-weight:700;text-transform:uppercase}.plan-card{text-transform:uppercase;font-weight:700}.plan-card .cta,.plan-card .catalog-note,.plan-card p,.plan-card small{font-weight:700}
