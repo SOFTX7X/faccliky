@@ -1,16 +1,25 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
 
 /* ------------------------------------------------------------------
-   Dados confirmados no projeto. Nada aqui é inventado: preço, números
-   de catálogo, dispositivos e links vêm da versão anterior do site.
+   Dados confirmados no projeto. Preço, números de catálogo,
+   dispositivos e links vêm da versão anterior do site.
 ------------------------------------------------------------------ */
 
 const WHATSAPP_URL =
   'https://wa.me/5592981083928?text=Ol%C3%A1!%20Tenho%20interesse%20no%20plano%20mensal%20da%20BLACKE%20IPTV%20de%20R%24%2010%2C00.%20Gostaria%20de%20saber%20como%20contratar.';
 const WHATSAPP_SUPORTE = 'https://wa.me/5592981083928';
 const TELEGRAM_URL = 'https://t.me/hubblacke';
+
+const HERO_VIDEO = 'videos/catalogo.mp4';
+const HERO_POSTER = 'images/banner-catalogo.jpg';
+
+const STATS = [
+  [42744, 'Filmes', 'Lançamentos e clássicos'],
+  [6914, 'Séries', 'Temporadas completas'],
+  [2485, 'Canais ao vivo', 'Esporte, notícias e abertos'],
+];
 
 const POSTERS = [
   ['the-mentalist', 'The Mentalist'],
@@ -70,8 +79,22 @@ const QUOTES = [
 ];
 
 const asset = (path) => import.meta.env.BASE_URL + path;
+const ptBR = new Intl.NumberFormat('pt-BR');
 
 /* ------------------------------------------------------------------ */
+
+function SectionHead({ index, label, title, children, id }) {
+  return (
+    <div className="section-head reveal">
+      <p className="eyebrow">
+        <span className="section-index">{index}</span>
+        {label}
+      </p>
+      <h2 id={id}>{title}</h2>
+      {children ? <p>{children}</p> : null}
+    </div>
+  );
+}
 
 function DeviceIcon({ kind }) {
   const common = {
@@ -129,11 +152,11 @@ function Hero() {
 
   // Alguns navegadores móveis só iniciam o vídeo após uma chamada explícita.
   // Se a reprodução for bloqueada, a imagem de fundo permanece visível.
-  useEffect(() => {
+  useLayoutEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    const play = video.play();
-    if (play && typeof play.catch === 'function') play.catch(() => {});
+    const started = video.play();
+    if (started && typeof started.catch === 'function') started.catch(() => {});
   }, []);
 
   return (
@@ -141,7 +164,7 @@ function Hero() {
       <div className="hero-media">
         <img
           className="hero-fallback"
-          src={asset('images/banner.jpg')}
+          src={asset(HERO_POSTER)}
           alt=""
           aria-hidden="true"
           onError={(e) => {
@@ -151,8 +174,8 @@ function Hero() {
         <video
           ref={videoRef}
           className="hero-video"
-          src={asset('videos/peaky.mp4')}
-          poster={asset('images/banner.jpg')}
+          src={asset(HERO_VIDEO)}
+          poster={asset(HERO_POSTER)}
           autoPlay
           muted
           loop
@@ -172,14 +195,19 @@ function Hero() {
           <i aria-hidden="true" />
           Hub de entretenimento IPTV
         </p>
+
         <h1>
-          Filmes, séries e canais ao vivo
-          <br />
-          em <em>um só lugar</em>.
+          <span className="line">Filmes, séries</span>
+          <span className="line">e canais ao vivo.</span>
+          <span className="line">
+            <em>Em um só lugar.</em>
+          </span>
         </h1>
+
         <p className="hero-lead">
-          A BLACKE IPTV reúne um catálogo completo de filmes, séries e
-          programação ao vivo para assistir na TV, no celular ou no computador.
+          Mais de 42 mil filmes, 6 mil séries e 2 mil canais ao vivo para
+          assistir na TV, no celular ou no computador — a partir de R$ 10,00 por
+          mês.
         </p>
 
         <div className="hero-actions">
@@ -206,10 +234,27 @@ function Hero() {
         </ul>
       </div>
 
-      <a className="hero-scroll" href="#catalogo" aria-label="Ver o catálogo">
-        <span>Catálogo</span>
+      <a className="hero-scroll" href="#numeros" aria-label="Ver o catálogo">
+        <span>Role</span>
         <i aria-hidden="true" />
       </a>
+    </section>
+  );
+}
+
+function Stats() {
+  return (
+    <section className="stats" id="numeros" aria-label="Números do catálogo">
+      <div className="stats-grid">
+        {STATS.map(([value, label, detail]) => (
+          <article className="stat reveal" key={label}>
+            <strong data-count={value}>{ptBR.format(value)}</strong>
+            <span>{label}</span>
+            <small>{detail}</small>
+          </article>
+        ))}
+      </div>
+      <p className="stats-note">Catálogo sujeito a atualização.</p>
     </section>
   );
 }
@@ -218,17 +263,15 @@ function Catalog() {
   const rows = [POSTERS.slice(0, 5), POSTERS.slice(5)];
   return (
     <section className="catalog" id="catalogo" aria-labelledby="catalogo-titulo">
-      <div className="section-head reveal">
-        <p className="eyebrow">
-          <i aria-hidden="true" />
-          Catálogo
-        </p>
-        <h2 id="catalogo-titulo">Entretenimento sem limites.</h2>
-        <p>
-          Filmes, séries e canais ao vivo organizados em um só aplicativo, com
-          qualidade de imagem até 4K.
-        </p>
-      </div>
+      <SectionHead
+        index="01"
+        label="Catálogo"
+        title="Entretenimento sem limites."
+        id="catalogo-titulo"
+      >
+        Um só aplicativo para filmes, séries e programação ao vivo, com
+        qualidade de imagem até 4K.
+      </SectionHead>
 
       <div className="wall" aria-hidden="true">
         {rows.map((row, rowIndex) => (
@@ -256,14 +299,14 @@ function Catalog() {
 function Plan() {
   return (
     <section className="plan" id="plano" aria-labelledby="plano-titulo">
-      <div className="section-head reveal">
-        <p className="eyebrow">
-          <i aria-hidden="true" />
-          Assinatura
-        </p>
-        <h2 id="plano-titulo">Sua próxima assinatura.</h2>
-        <p>Um plano único, mensal, com preço claro e teste grátis.</p>
-      </div>
+      <SectionHead
+        index="02"
+        label="Assinatura"
+        title="Sua próxima assinatura."
+        id="plano-titulo"
+      >
+        Um plano único, mensal, com preço claro e teste grátis.
+      </SectionHead>
 
       <article className="plan-card reveal">
         <div className="plan-card-head">
@@ -301,14 +344,14 @@ function Plan() {
 function Devices() {
   return (
     <section className="devices" id="dispositivos" aria-labelledby="devices-titulo">
-      <div className="section-head reveal">
-        <p className="eyebrow">
-          <i aria-hidden="true" />
-          Dispositivos
-        </p>
-        <h2 id="devices-titulo">Na tela que você escolher.</h2>
-        <p>Dispositivos com opções de aplicativos IPTV.</p>
-      </div>
+      <SectionHead
+        index="03"
+        label="Dispositivos"
+        title="Na tela que você escolher."
+        id="devices-titulo"
+      >
+        Dispositivos com opções de aplicativos IPTV.
+      </SectionHead>
 
       <div className="device-grid reveal">
         {DEVICES.map(([kind, name, detail]) => (
@@ -332,14 +375,14 @@ function Devices() {
 function Feedback() {
   return (
     <section className="feedback" aria-labelledby="feedback-titulo">
-      <div className="section-head reveal">
-        <p className="eyebrow">
-          <i aria-hidden="true" />
-          Experiência
-        </p>
-        <h2 id="feedback-titulo">Uma experiência feita para você.</h2>
-        <p>Exemplos ilustrativos de experiências com a proposta BLACKE.</p>
-      </div>
+      <SectionHead
+        index="04"
+        label="Experiência"
+        title="Uma experiência feita para você."
+        id="feedback-titulo"
+      >
+        Exemplos ilustrativos de experiências com a proposta BLACKE.
+      </SectionHead>
 
       <div className="quotes reveal">
         {QUOTES.map(([name, initials, quote]) => (
@@ -396,7 +439,7 @@ function Footer() {
 function App() {
   const root = useRef(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const scope = root.current;
     const header = scope.querySelector('header');
 
@@ -405,41 +448,65 @@ function App() {
     sync();
     window.addEventListener('scroll', sync, { passive: true });
 
-    /* Entradas suaves. O conteúdo só fica oculto quando o JS confirma que
-       consegue revelá-lo; qualquer falha deixa a página visível. */
-    let stopAnim = () => {};
     const reduceMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
 
-    if (!reduceMotion && 'IntersectionObserver' in window) {
-      scope.classList.add('js-anim');
-      const items = Array.from(scope.querySelectorAll('.reveal'));
-      const show = (el) => el.classList.add('is-in');
-
-      const io = new IntersectionObserver(
-        (entries) =>
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              show(entry.target);
-              io.unobserve(entry.target);
-            }
-          }),
-        { rootMargin: '0px 0px -8% 0px' }
-      );
-      items.forEach((el) => io.observe(el));
-
-      // Rede de segurança: nada permanece invisível.
-      const timer = setTimeout(() => items.forEach(show), 3000);
-      stopAnim = () => {
-        clearTimeout(timer);
-        io.disconnect();
-      };
+    /* As animações só entram quando o JS confirma que consegue revertê-las.
+       Qualquer falha deixa a página inteira visível e com os números finais. */
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      return () => window.removeEventListener('scroll', sync);
     }
+
+    scope.classList.add('js-anim');
+
+    const items = Array.from(scope.querySelectorAll('.reveal'));
+    const counters = Array.from(scope.querySelectorAll('[data-count]'));
+    counters.forEach((el) => {
+      el.textContent = '0';
+    });
+
+    const countUp = (el) => {
+      if (el.dataset.done) return;
+      el.dataset.done = '1';
+      const target = Number(el.dataset.count);
+      const start = performance.now();
+      const tick = (now) => {
+        const k = Math.min(1, (now - start) / 1500);
+        const eased = 1 - Math.pow(1 - k, 3);
+        el.textContent = ptBR.format(Math.round(target * eased));
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    const show = (el) => {
+      el.classList.add('is-in');
+      el.querySelectorAll('[data-count]').forEach(countUp);
+    };
+
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            show(entry.target);
+            io.unobserve(entry.target);
+          }
+        }),
+      { rootMargin: '0px 0px -8% 0px' }
+    );
+    items.forEach((el) => io.observe(el));
+
+    // Rede de segurança: nada permanece invisível ou zerado.
+    const timer = setTimeout(() => {
+      items.forEach(show);
+      counters.forEach(countUp);
+    }, 3000);
 
     return () => {
       window.removeEventListener('scroll', sync);
-      stopAnim();
+      clearTimeout(timer);
+      io.disconnect();
     };
   }, []);
 
@@ -448,6 +515,7 @@ function App() {
       <Header />
       <main>
         <Hero />
+        <Stats />
         <Catalog />
         <Plan />
         <Devices />
