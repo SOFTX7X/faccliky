@@ -15,6 +15,8 @@ const TELEGRAM = 'https://t.me/hubblacke';
 
 const VIDEO = 'videos/vitrine.mp4';
 const VIDEO_POSTER = 'images/vitrine.jpg';
+const SHOT_NOTEBOOK = 'images/vitrine-b.jpg';
+const SHOT_CELULAR = 'images/vitrine-c.jpg';
 
 const CATALOGO = [
   [42744, 'Filmes', 'Lançamentos e clássicos'],
@@ -135,7 +137,7 @@ function Stage() {
           <h1>
             <span>Todo o seu</span>
             <span>entretenimento</span>
-            <span className="accent">em uma tela só.</span>
+            <span className="accent">em qualquer tela.</span>
           </h1>
 
           <p className="lead">
@@ -167,40 +169,77 @@ function Stage() {
           </ul>
         </div>
 
-        <div className="stage-screen">
-          <div className="screen">
-            <img
-              className="screen-poster"
-              src={asset(VIDEO_POSTER)}
-              alt=""
-              aria-hidden="true"
-              onError={(e) => {
-                e.currentTarget.hidden = true;
-              }}
-            />
-            <video
-              ref={video}
-              className="screen-video"
-              src={asset(VIDEO)}
-              poster={asset(VIDEO_POSTER)}
-              autoPlay
-              muted
-              loop
-              playsInline
-              disablePictureInPicture
-              preload="auto"
-              tabIndex={-1}
-              aria-hidden="true"
-              onPlaying={(e) => e.currentTarget.classList.add('on')}
-              onError={(e) => e.currentTarget.classList.remove('on')}
-            />
-            <span className="screen-glare" aria-hidden="true" />
+        <div className="stage-rig">
+          <div className="rig">
+            <span className="rig-pool" aria-hidden="true" />
+
+            {/* TV — tela principal, com o catálogo rodando */}
+            <div className="tv">
+              <div className="tv-screen">
+                <img
+                  className="rig-still"
+                  src={asset(VIDEO_POSTER)}
+                  alt=""
+                  aria-hidden="true"
+                  onError={(e) => {
+                    e.currentTarget.hidden = true;
+                  }}
+                />
+                <video
+                  ref={video}
+                  className="rig-video"
+                  src={asset(VIDEO)}
+                  poster={asset(VIDEO_POSTER)}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  disablePictureInPicture
+                  preload="auto"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  onPlaying={(e) => e.currentTarget.classList.add('on')}
+                  onError={(e) => e.currentTarget.classList.remove('on')}
+                />
+                <span className="glare" aria-hidden="true" />
+              </div>
+              <span className="tv-neck" aria-hidden="true" />
+              <span className="tv-foot" aria-hidden="true" />
+            </div>
+
+            {/* Notebook */}
+            <div className="laptop">
+              <div className="lap-screen">
+                <img
+                  src={asset(SHOT_NOTEBOOK)}
+                  alt=""
+                  aria-hidden="true"
+                  onError={(e) => {
+                    e.currentTarget.hidden = true;
+                  }}
+                />
+                <span className="glare" aria-hidden="true" />
+              </div>
+              <span className="lap-base" aria-hidden="true" />
+            </div>
+
+            {/* Celular deitado */}
+            <div className="phone">
+              <div className="phone-screen">
+                <img
+                  src={asset(SHOT_CELULAR)}
+                  alt=""
+                  aria-hidden="true"
+                  onError={(e) => {
+                    e.currentTarget.hidden = true;
+                  }}
+                />
+                <span className="glare" aria-hidden="true" />
+              </div>
+              <span className="phone-dot" aria-hidden="true" />
+            </div>
           </div>
-          <div className="screen-badge">
-            <small>a partir de</small>
-            <strong>R$ 10,00</strong>
-            <span>por mês</span>
-          </div>
+
         </div>
       </div>
     </section>

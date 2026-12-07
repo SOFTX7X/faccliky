@@ -28,3 +28,11 @@ cp /tmp/vitrine.mp4 public/videos/vitrine.mp4
 
 `banner.jpg` e `peaky.mp4` continuam no repositório, mas não são mais usados
 pela página.
+
+`vitrine-b.jpg` e `vitrine-c.jpg` também saem de `vitrine.mp4`: são as
+telas paradas do notebook e do celular na abertura. Para regerá-las:
+
+```
+ffmpeg -y -ss 2  -i public/videos/vitrine.mp4 -frames:v 1 -vf scale=960:-2 -q:v 6 public/images/vitrine-b.jpg
+ffmpeg -y -ss 13 -i public/videos/vitrine.mp4 -frames:v 1 -vf scale=620:-2 -q:v 6 public/images/vitrine-c.jpg
+```
