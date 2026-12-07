@@ -173,73 +173,82 @@ function Stage() {
           <div className="rig">
             <span className="rig-pool" aria-hidden="true" />
 
-            {/* TV — tela principal, com o catálogo rodando */}
+            {/* Televisão: moldura, pé e base */}
             <div className="tv">
-              <div className="tv-screen">
-                <img
-                  className="rig-still"
-                  src={asset(VIDEO_POSTER)}
-                  alt=""
-                  aria-hidden="true"
-                  onError={(e) => {
-                    e.currentTarget.hidden = true;
-                  }}
-                />
-                <video
-                  ref={video}
-                  className="rig-video"
-                  src={asset(VIDEO)}
-                  poster={asset(VIDEO_POSTER)}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  disablePictureInPicture
-                  preload="auto"
-                  tabIndex={-1}
-                  aria-hidden="true"
-                  onPlaying={(e) => e.currentTarget.classList.add('on')}
-                  onError={(e) => e.currentTarget.classList.remove('on')}
-                />
-                <span className="glare" aria-hidden="true" />
+              <div className="tv-set">
+                <div className="panel">
+                  <img
+                    className="rig-still"
+                    src={asset(VIDEO_POSTER)}
+                    alt=""
+                    aria-hidden="true"
+                    onError={(e) => {
+                      e.currentTarget.hidden = true;
+                    }}
+                  />
+                  <video
+                    ref={video}
+                    className="rig-video"
+                    src={asset(VIDEO)}
+                    poster={asset(VIDEO_POSTER)}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    disablePictureInPicture
+                    preload="auto"
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    onPlaying={(e) => e.currentTarget.classList.add('on')}
+                    onError={(e) => e.currentTarget.classList.remove('on')}
+                  />
+                  <span className="glare" aria-hidden="true" />
+                </div>
               </div>
               <span className="tv-neck" aria-hidden="true" />
               <span className="tv-foot" aria-hidden="true" />
+              <span className="rig-label">TV</span>
             </div>
 
-            {/* Notebook */}
+            {/* Notebook: tampa e base trapezoidal */}
             <div className="laptop">
-              <div className="lap-screen">
-                <img
-                  src={asset(SHOT_NOTEBOOK)}
-                  alt=""
-                  aria-hidden="true"
-                  onError={(e) => {
-                    e.currentTarget.hidden = true;
-                  }}
-                />
-                <span className="glare" aria-hidden="true" />
+              <div className="lap-lid">
+                <div className="panel">
+                  <img
+                    src={asset(SHOT_NOTEBOOK)}
+                    alt=""
+                    aria-hidden="true"
+                    onError={(e) => {
+                      e.currentTarget.hidden = true;
+                    }}
+                  />
+                  <span className="glare" aria-hidden="true" />
+                </div>
               </div>
-              <span className="lap-base" aria-hidden="true" />
+              <span className="lap-deck" aria-hidden="true" />
+              <span className="rig-label">Computador</span>
             </div>
 
-            {/* Celular deitado */}
+            {/* Celular deitado: moldura grossa, câmera e botões laterais */}
             <div className="phone">
-              <div className="phone-screen">
-                <img
-                  src={asset(SHOT_CELULAR)}
-                  alt=""
-                  aria-hidden="true"
-                  onError={(e) => {
-                    e.currentTarget.hidden = true;
-                  }}
-                />
-                <span className="glare" aria-hidden="true" />
+              <span className="phone-keys" aria-hidden="true" />
+              <div className="phone-body">
+                <span className="phone-cam" aria-hidden="true" />
+                <div className="panel">
+                  <img
+                    src={asset(SHOT_CELULAR)}
+                    alt=""
+                    aria-hidden="true"
+                    onError={(e) => {
+                      e.currentTarget.hidden = true;
+                    }}
+                  />
+                  <span className="glare" aria-hidden="true" />
+                </div>
               </div>
-              <span className="phone-dot" aria-hidden="true" />
+              <span className="rig-label">Celular</span>
             </div>
           </div>
-
         </div>
       </div>
     </section>
