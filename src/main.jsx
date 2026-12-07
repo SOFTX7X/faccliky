@@ -3,13 +3,13 @@ import { createRoot } from 'react-dom/client';
 import './style.css';
 
 /* ==================================================================
-   DezConto IPTV
+   DezConto
    Todas as informações comerciais abaixo vêm do site anterior.
    Nada de preço, catálogo ou compatibilidade foi criado aqui.
 ================================================================== */
 
 const WHATSAPP_PLANO =
-  'https://wa.me/5592981083928?text=Ol%C3%A1!%20Tenho%20interesse%20no%20plano%20mensal%20da%20DezConto%20IPTV%20de%20R%24%2010%2C00.%20Gostaria%20de%20saber%20como%20contratar.';
+  'https://wa.me/5592981083928?text=Ol%C3%A1!%20Tenho%20interesse%20no%20plano%20mensal%20da%20DezConto%20de%20R%24%2010%2C00.%20Gostaria%20de%20saber%20como%20contratar.';
 const WHATSAPP_SUPORTE = 'https://wa.me/5592981083928';
 const TELEGRAM = 'https://t.me/hubblacke';
 
@@ -93,7 +93,7 @@ function Topbar() {
   return (
     <header className="topbar">
       <a className="wordmark" href="#inicio">
-        DezConto<span>IPTV</span>
+        <span className="dez">Dez</span>Conto
       </a>
       <nav>
         <a href="#catalogo">Catálogo</a>
@@ -117,7 +117,7 @@ function Stage() {
         <div className="stage-copy">
           <p className="tag">
             <i aria-hidden="true" />
-            Hub de entretenimento IPTV
+            Hub de entretenimento
           </p>
 
           <h1>
@@ -384,7 +384,7 @@ function Contato() {
       </div>
 
       <p className="signature" aria-hidden="true">
-        DezConto<span>IPTV</span>
+        <span className="dez">Dez</span>Conto
       </p>
     </footer>
   );
