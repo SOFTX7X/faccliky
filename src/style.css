@@ -65,7 +65,7 @@ h2 {
 }
 
 h1 {
-  font-size: clamp(34px, 4.9vw, 62px);
+  font-size: clamp(30px, 4.9vw, 62px);
 }
 
 h2 {
@@ -310,6 +310,7 @@ p {
 
 .stage-copy h1 span {
   display: block;
+  overflow-wrap: break-word;
 }
 
 .stage-copy h1 .accent {
@@ -579,7 +580,9 @@ p {
 
 .column figure {
   position: relative;
+  flex: none;            /* sem isto o flex espreme a capa e deita a imagem */
   margin: 0;
+  width: 100%;
   aspect-ratio: 2 / 3;
   border: 1px solid var(--hair);
   border-radius: 8px;
@@ -881,7 +884,7 @@ p {
 .signature {
   margin: clamp(34px, 5vw, 60px) 0 -0.12em;
   color: transparent;
-  font-size: clamp(60px, 17vw, 230px);
+  font-size: clamp(40px, 12.6vw, 170px);
   font-weight: 900;
   letter-spacing: -0.06em;
   line-height: 0.88;
@@ -894,56 +897,6 @@ p {
 .signature span {
   margin-left: 0.1em;
   -webkit-text-stroke: 1px #e11d3540;
-}
-
-/* -------------------------- animações -------------------------- */
-/* Sem JS, ou se o observador falhar, tudo permanece visível. */
-
-.anim .reveal {
-  opacity: 0;
-  transform: translateY(22px);
-}
-
-.anim .reveal.in {
-  opacity: 1;
-  transform: none;
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 0.8, 0.3, 1);
-}
-
-.anim .stage-copy > *,
-.anim .stage-screen {
-  opacity: 0;
-  animation: rise 0.9s cubic-bezier(0.22, 0.8, 0.3, 1) forwards;
-}
-
-.anim .stage-copy > h1 {
-  opacity: 1;
-  animation: none;
-}
-
-.anim .stage-copy h1 span {
-  opacity: 0;
-  animation: rise 0.9s cubic-bezier(0.22, 0.8, 0.3, 1) forwards;
-}
-
-.anim .stage-copy > *:nth-child(1) { animation-delay: 0.06s; }
-.anim .stage-copy h1 span:nth-child(1) { animation-delay: 0.18s; }
-.anim .stage-copy h1 span:nth-child(2) { animation-delay: 0.28s; }
-.anim .stage-copy h1 span:nth-child(3) { animation-delay: 0.38s; }
-.anim .stage-copy > *:nth-child(3) { animation-delay: 0.5s; }
-.anim .stage-copy > *:nth-child(4) { animation-delay: 0.6s; }
-.anim .stage-copy > *:nth-child(5) { animation-delay: 0.7s; }
-.anim .stage-screen { animation-delay: 0.3s; }
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 /* -------------------------- responsivo -------------------------- */
@@ -1025,7 +978,13 @@ p {
 
   .columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    height: clamp(340px, 86vw, 440px);
+    grid-template-rows: 1fr;
+    height: clamp(380px, 100vw, 480px);
+  }
+
+  /* duas colunas no celular: a terceira cairia numa segunda linha e cortaria as capas */
+  .column:nth-child(3) {
+    display: none;
   }
 
   .counts strong {
@@ -1077,14 +1036,6 @@ p {
 
   .screen-video {
     display: none !important;
-  }
-
-  .anim .reveal,
-  .anim .stage-copy > *,
-  .anim .stage-copy h1 span,
-  .anim .stage-screen {
-    opacity: 1 !important;
-    transform: none !important;
   }
 
   .columns {

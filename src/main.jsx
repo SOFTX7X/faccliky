@@ -3,13 +3,13 @@ import { createRoot } from 'react-dom/client';
 import './style.css';
 
 /* ==================================================================
-   BLACKE IPTV
+   DezConto IPTV
    Todas as informações comerciais abaixo vêm do site anterior.
    Nada de preço, catálogo ou compatibilidade foi criado aqui.
 ================================================================== */
 
 const WHATSAPP_PLANO =
-  'https://wa.me/5592981083928?text=Ol%C3%A1!%20Tenho%20interesse%20no%20plano%20mensal%20da%20BLACKE%20IPTV%20de%20R%24%2010%2C00.%20Gostaria%20de%20saber%20como%20contratar.';
+  'https://wa.me/5592981083928?text=Ol%C3%A1!%20Tenho%20interesse%20no%20plano%20mensal%20da%20DezConto%20IPTV%20de%20R%24%2010%2C00.%20Gostaria%20de%20saber%20como%20contratar.';
 const WHATSAPP_SUPORTE = 'https://wa.me/5592981083928';
 const TELEGRAM = 'https://t.me/hubblacke';
 
@@ -94,7 +94,7 @@ function Topbar() {
   return (
     <header className="topbar">
       <a className="wordmark" href="#inicio">
-        BLACKE<span>IPTV</span>
+        DezConto<span>IPTV</span>
       </a>
       <nav>
         <a href="#catalogo">Catálogo</a>
@@ -225,7 +225,7 @@ function Ticker() {
 
 function Head({ index, label, title, children }) {
   return (
-    <div className="head reveal">
+    <div className="head">
       <p className="tag">
         <b>{index}</b>
         {label}
@@ -247,10 +247,10 @@ function Catalogo() {
             qualidade de imagem até 4K.
           </Head>
 
-          <ol className="counts reveal">
+          <ol className="counts">
             {CATALOGO.map(([n, label, detail]) => (
               <li key={label}>
-                <strong data-count={n}>{ptBR.format(n)}</strong>
+                <strong>{ptBR.format(n)}</strong>
                 <div>
                   <span>{label}</span>
                   <small>{detail}</small>
@@ -271,7 +271,6 @@ function Catalogo() {
                     <img
                       src={asset('images/' + slug + '.jpg')}
                       alt=""
-                      loading="lazy"
                       onError={(e) => {
                         e.currentTarget.hidden = true;
                       }}
@@ -295,7 +294,7 @@ function Plano() {
         Mensal, com teste grátis antes de decidir.
       </Head>
 
-      <article className="ticket reveal">
+      <article className="ticket">
         <div className="ticket-price">
           <span className="ticket-tag">Plano mensal</span>
           <p className="amount">
@@ -333,7 +332,7 @@ function Dispositivos() {
         Dispositivos com opções de aplicativos IPTV.
       </Head>
 
-      <dl className="devices reveal">
+      <dl className="devices">
         {DISPOSITIVOS.map(([name, detail]) => (
           <div key={name}>
             <dt>{name}</dt>
@@ -343,7 +342,7 @@ function Dispositivos() {
       </dl>
 
       <p className="fine wide">
-        A compatibilidade com BLACKE deve ser confirmada antes da assinatura.
+        A compatibilidade com a DezConto deve ser confirmada antes da assinatura.
         Depende do modelo, do aplicativo e do formato de acesso. Alguns
         aplicativos podem cobrar licença própria.
       </p>
@@ -355,10 +354,10 @@ function Vozes() {
   return (
     <section className="vozes">
       <Head index="04" label="Experiência" title="O que as pessoas procuram.">
-        Exemplos ilustrativos de experiências com a proposta BLACKE.
+        Exemplos ilustrativos de experiências com a proposta DezConto.
       </Head>
 
-      <div className="voices reveal">
+      <div className="voices">
         {VOZES.map(([name, quote]) => (
           <blockquote key={name}>
             <p>{quote}</p>
@@ -413,7 +412,7 @@ function Contato() {
       </div>
 
       <p className="signature" aria-hidden="true">
-        BLACKE<span>IPTV</span>
+        DezConto<span>IPTV</span>
       </p>
     </footer>
   );
@@ -423,70 +422,11 @@ function App() {
   const root = useRef(null);
 
   useLayoutEffect(() => {
-    const scope = root.current;
-    const bar = scope.querySelector('.topbar');
-
-    const onScroll = () =>
-      bar.classList.toggle('stuck', window.scrollY > 10);
+    const bar = root.current.querySelector('.topbar');
+    const onScroll = () => bar.classList.toggle('stuck', window.scrollY > 10);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // Animações só entram quando há como revertê-las.
-    // Qualquer falha deixa a página inteira visível e com os números finais.
-    if (reduce || !('IntersectionObserver' in window)) {
-      return () => window.removeEventListener('scroll', onScroll);
-    }
-
-    scope.classList.add('anim');
-
-    const items = Array.from(scope.querySelectorAll('.reveal'));
-    const nums = Array.from(scope.querySelectorAll('[data-count]'));
-    nums.forEach((el) => {
-      el.textContent = '0';
-    });
-
-    const count = (el) => {
-      if (el.dataset.done) return;
-      el.dataset.done = '1';
-      const alvo = Number(el.dataset.count);
-      const t0 = performance.now();
-      const step = (now) => {
-        const k = Math.min(1, (now - t0) / 1600);
-        el.textContent = ptBR.format(Math.round(alvo * (1 - (1 - k) ** 3)));
-        if (k < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    };
-
-    const show = (el) => {
-      el.classList.add('in');
-      el.querySelectorAll('[data-count]').forEach(count);
-    };
-
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            show(e.target);
-            io.unobserve(e.target);
-          }
-        }),
-      { rootMargin: '0px 0px -8% 0px' }
-    );
-    items.forEach((el) => io.observe(el));
-
-    const fuse = setTimeout(() => {
-      items.forEach(show);
-      nums.forEach(count);
-    }, 3000);
-
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      clearTimeout(fuse);
-      io.disconnect();
-    };
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   return (
