@@ -385,248 +385,114 @@ p {
   pointer-events: none;
 }
 
-/* --- conjunto de aparelhos: TV, notebook e celular deitado --- */
+/* --- vitrine de aparelhos: imagem flutuando, com brilho e varredura --- */
 
 .stage-rig {
   position: relative;
 }
 
-.rig {
+.showcase {
   position: relative;
-  padding-bottom: 26px;   /* espaço das etiquetas, abaixo da linha de chão */
+  isolation: isolate;
 }
 
-/* área de imagem, dentro da moldura de cada aparelho */
-.panel {
-  position: relative;
-  height: 100%;
-  border-radius: 3px;
-  background: #0a0a0d;
-  overflow: hidden;
-}
-
-.panel img,
-.panel video {
+/* brilho que respira por trás da imagem */
+.showcase-glow {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.panel img[hidden] {
-  display: none;
-}
-
-.rig-video {
-  opacity: 0;
-  transition: opacity 0.8s ease;
-}
-
-.rig-video.on {
-  opacity: 1;
-}
-
-.glare {
-  position: absolute;
-  inset: 0;
+  z-index: -1;
+  inset: 8% 2% 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 58%,
+    #e11d354d 0%,
+    #e11d3517 44%,
+    transparent 72%
+  );
+  filter: blur(44px);
+  animation: respira 7s ease-in-out infinite alternate;
   pointer-events: none;
-  background: linear-gradient(
-    124deg,
-    #ffffff1f 0%,
-    transparent 34%,
-    transparent 74%,
-    #00000052 100%
+}
+
+/* flutuação lenta do conjunto */
+.showcase-float {
+  animation: flutua 8s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* as bordas desaparecem no fundo da página */
+.showcase-frame {
+  position: relative;
+  overflow: hidden;
+  mask-image: radial-gradient(
+    ellipse 62% 56% at 50% 50%,
+    #000 72%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 62% 56% at 50% 50%,
+    #000 72%,
+    transparent 100%
   );
 }
 
-.rig-label {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #9a9aa5;
-  white-space: nowrap;
+.showcase-frame img {
+  width: 100%;
+  height: auto;
 }
 
-.rig-pool {
+.showcase-frame img[hidden] {
+  display: none;
+}
+
+/* luz que atravessa a imagem de tempos em tempos */
+.showcase-sweep {
   position: absolute;
-  z-index: 0;
-  left: 50%;
-  bottom: 4px;
-  width: 102%;
-  height: 86px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, #ffffff1c 0%, transparent 62%),
-    radial-gradient(
-      ellipse at center,
-      #e11d353d 0%,
-      #e11d3517 42%,
-      transparent 72%
-    );
-  filter: blur(22px);
+  top: -30%;
+  bottom: -30%;
+  left: 0;
+  width: 60%;
+  background: linear-gradient(
+    102deg,
+    transparent 0%,
+    #ffffff14 38%,
+    #ffffff33 50%,
+    #ffffff14 62%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  transform: translateX(-180%) rotate(2deg);
+  animation: varre 9s ease-in-out infinite;
   pointer-events: none;
 }
 
-/* ---- televisão ---- */
-
-.tv {
-  position: relative;
-  z-index: 1;
-  width: 60%;
-  margin-left: 30%;
+@keyframes flutua {
+  from {
+    transform: translateY(6px) scale(0.995);
+  }
+  to {
+    transform: translateY(-10px) scale(1.005);
+  }
 }
 
-.tv-set {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  padding: 7px 7px 16px;
-  border-radius: 7px;
-  background: linear-gradient(168deg, #2b2b33, #141418 42%, #0a0a0d);
-  box-shadow: 0 0 0 1px #ffffff24, 0 30px 64px #000000b3;
+@keyframes respira {
+  from {
+    opacity: 0.6;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.05);
+  }
 }
 
-/* luzinha de estado, no rodapé da moldura */
-.tv-set::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: 6px;
-  width: 4px;
-  height: 4px;
-  margin-left: -2px;
-  border-radius: 50%;
-  background: #e11d3599;
-  box-shadow: 0 0 6px #e11d3566;
-}
-
-.tv-neck {
-  display: block;
-  width: 15%;
-  height: 24px;
-  margin: 0 auto;
-  background: linear-gradient(#34343f, #1b1b22);
-  clip-path: polygon(32% 0, 68% 0, 100% 100%, 0 100%);
-}
-
-.tv-foot {
-  display: block;
-  width: 36%;
-  height: 9px;
-  margin: 0 auto;
-  border-radius: 3px;
-  background: linear-gradient(#2a2a33, #0d0d11);
-  box-shadow: 0 14px 26px #00000087;
-}
-
-.tv .rig-label {
-  bottom: -22px;
-}
-
-/* ---- notebook ---- */
-
-.laptop {
-  position: absolute;
-  z-index: 2;
-  left: 0;
-  bottom: 26px;
-  width: 42%;
-}
-
-.lap-lid {
-  aspect-ratio: 16 / 10;
-  padding: 6px 6px 11px;
-  border-radius: 8px 8px 2px 2px;
-  background: linear-gradient(168deg, #2b2b33, #141418 46%, #0c0c10);
-  box-shadow: 0 0 0 1px #ffffff24, 0 20px 44px #000000ad;
-}
-
-/* base em trapézio: é o que faz ler como notebook */
-.lap-deck {
-  position: relative;
-  display: block;
-  width: 126%;
-  height: 14px;
-  margin: 0 -13%;
-  background: linear-gradient(#32323c, #16161c 55%, #0b0b0e);
-  clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%);
-  box-shadow: 0 16px 30px #0000008c;
-}
-
-.lap-deck::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: 15%;
-  height: 3px;
-  transform: translateX(-50%);
-  border-radius: 0 0 4px 4px;
-  background: #ffffff2e;
-}
-
-.laptop .rig-label {
-  bottom: -20px;
-}
-
-/* ---- celular deitado ---- */
-
-.phone {
-  position: absolute;
-  z-index: 3;
-  right: 8%;
-  bottom: 26px;
-  width: 20%;
-}
-
-/* botões na borda de cima, como num aparelho virado de lado */
-.phone-keys {
-  position: absolute;
-  left: 26%;
-  top: -2px;
-  width: 16%;
-  height: 3px;
-  border-radius: 2px;
-  background: #ffffff33;
-}
-
-.phone-keys::after {
-  content: '';
-  position: absolute;
-  left: 135%;
-  top: 0;
-  width: 55%;
-  height: 3px;
-  border-radius: 2px;
-  background: #ffffff2b;
-}
-
-.phone-body {
-  position: relative;
-  aspect-ratio: 19.5 / 9;
-  padding: 5px 10px;
-  border-radius: 11px;
-  background: linear-gradient(150deg, #32323c, #0c0c10);
-  box-shadow: 0 0 0 1px #ffffff2e, 0 16px 34px #000000b8;
-}
-
-.phone-cam {
-  position: absolute;
-  left: 4px;
-  top: 50%;
-  width: 4px;
-  height: 4px;
-  margin-top: -2px;
-  border-radius: 50%;
-  background: #ffffff40;
-}
-
-.phone .rig-label {
-  bottom: -20px;
+@keyframes varre {
+  0%,
+  58% {
+    transform: translateX(-180%) rotate(2deg);
+  }
+  100% {
+    transform: translateX(300%) rotate(2deg);
+  }
 }
 
 /* ---------------------------- faixa ---------------------------- */
@@ -1128,30 +994,6 @@ p {
     --bar: 60px;
   }
 
-  .tv {
-    width: 66%;
-    margin-left: 26%;
-  }
-
-  .laptop {
-    left: 4%;        /* a base do notebook avança para fora e não pode tocar a borda */
-    width: 46%;
-  }
-
-  .phone {
-    right: 4%;
-    width: 24%;
-  }
-
-  .rig-pool {
-    height: 64px;
-  }
-
-  .rig-label {
-    font-size: 8.5px;
-    letter-spacing: 0.16em;
-  }
-
   body {
     font-size: 15px;
   }
@@ -1164,12 +1006,12 @@ p {
     padding-top: 34px;
   }
 
-  .actions .btn {
-    flex: 1 1 100%;
-  }
-
   .actions {
     margin-top: 24px;
+  }
+
+  .actions .btn {
+    flex: 1 1 100%;
   }
 
   .chips {
@@ -1245,13 +1087,13 @@ p {
     scroll-behavior: auto !important;
   }
 
-  .screen-video {
-    display: none !important;
-  }
-
   .columns {
     overflow-y: auto;
     mask-image: none;
     -webkit-mask-image: none;
+  }
+
+  .showcase-sweep {
+    display: none;
   }
 }

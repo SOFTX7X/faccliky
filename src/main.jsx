@@ -13,10 +13,7 @@ const WHATSAPP_PLANO =
 const WHATSAPP_SUPORTE = 'https://wa.me/5592981083928';
 const TELEGRAM = 'https://t.me/hubblacke';
 
-const VIDEO = 'videos/vitrine.mp4';
-const VIDEO_POSTER = 'images/vitrine.jpg';
-const SHOT_NOTEBOOK = 'images/vitrine-b.jpg';
-const SHOT_CELULAR = 'images/vitrine-c.jpg';
+const APARELHOS = 'images/aparelhos.jpg';
 
 const CATALOGO = [
   [42744, 'Filmes', 'Lançamentos e clássicos'],
@@ -112,17 +109,6 @@ function Topbar() {
 }
 
 function Stage() {
-  const video = useRef(null);
-
-  // Navegadores móveis às vezes exigem uma chamada explícita.
-  // Bloqueou? A imagem de espera continua no lugar.
-  useLayoutEffect(() => {
-    const el = video.current;
-    if (!el) return;
-    const started = el.play();
-    if (started && typeof started.catch === 'function') started.catch(() => {});
-  }, []);
-
   return (
     <section className="stage" id="inicio">
       <div className="stage-aura" aria-hidden="true" />
@@ -170,83 +156,21 @@ function Stage() {
         </div>
 
         <div className="stage-rig">
-          <div className="rig">
-            <span className="rig-pool" aria-hidden="true" />
-
-            {/* Televisão: moldura, pé e base */}
-            <div className="tv">
-              <div className="tv-set">
-                <div className="panel">
-                  <img
-                    className="rig-still"
-                    src={asset(VIDEO_POSTER)}
-                    alt=""
-                    aria-hidden="true"
-                    onError={(e) => {
-                      e.currentTarget.hidden = true;
-                    }}
-                  />
-                  <video
-                    ref={video}
-                    className="rig-video"
-                    src={asset(VIDEO)}
-                    poster={asset(VIDEO_POSTER)}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    disablePictureInPicture
-                    preload="auto"
-                    tabIndex={-1}
-                    aria-hidden="true"
-                    onPlaying={(e) => e.currentTarget.classList.add('on')}
-                    onError={(e) => e.currentTarget.classList.remove('on')}
-                  />
-                  <span className="glare" aria-hidden="true" />
-                </div>
+          <div className="showcase">
+            <span className="showcase-glow" aria-hidden="true" />
+            <div className="showcase-float">
+              <div className="showcase-frame">
+                <img
+                  src={asset(APARELHOS)}
+                  alt="DezConto aberto em TV, notebook, celular e tablet"
+                  width="1416"
+                  height="971"
+                  onError={(e) => {
+                    e.currentTarget.hidden = true;
+                  }}
+                />
+                <span className="showcase-sweep" aria-hidden="true" />
               </div>
-              <span className="tv-neck" aria-hidden="true" />
-              <span className="tv-foot" aria-hidden="true" />
-              <span className="rig-label">TV</span>
-            </div>
-
-            {/* Notebook: tampa e base trapezoidal */}
-            <div className="laptop">
-              <div className="lap-lid">
-                <div className="panel">
-                  <img
-                    src={asset(SHOT_NOTEBOOK)}
-                    alt=""
-                    aria-hidden="true"
-                    onError={(e) => {
-                      e.currentTarget.hidden = true;
-                    }}
-                  />
-                  <span className="glare" aria-hidden="true" />
-                </div>
-              </div>
-              <span className="lap-deck" aria-hidden="true" />
-              <span className="rig-label">Computador</span>
-            </div>
-
-            {/* Celular deitado: moldura grossa, câmera e botões laterais */}
-            <div className="phone">
-              <span className="phone-keys" aria-hidden="true" />
-              <div className="phone-body">
-                <span className="phone-cam" aria-hidden="true" />
-                <div className="panel">
-                  <img
-                    src={asset(SHOT_CELULAR)}
-                    alt=""
-                    aria-hidden="true"
-                    onError={(e) => {
-                      e.currentTarget.hidden = true;
-                    }}
-                  />
-                  <span className="glare" aria-hidden="true" />
-                </div>
-              </div>
-              <span className="rig-label">Celular</span>
             </div>
           </div>
         </div>

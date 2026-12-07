@@ -36,3 +36,8 @@ telas paradas do notebook e do celular na abertura. Para regerá-las:
 ffmpeg -y -ss 2  -i public/videos/vitrine.mp4 -frames:v 1 -vf scale=960:-2 -q:v 6 public/images/vitrine-b.jpg
 ffmpeg -y -ss 13 -i public/videos/vitrine.mp4 -frames:v 1 -vf scale=620:-2 -q:v 6 public/images/vitrine-c.jpg
 ```
+
+`aparelhos.jpg` é a imagem da abertura, enviada pronta e recortada no
+conteúdo. A antiga vitrine em vídeo (`vitrine.mp4`, `vitrine*.jpg`) e o
+`banner.jpg`/`peaky.mp4` continuam no repositório, mas a página não usa
+mais nenhum deles.
