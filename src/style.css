@@ -538,59 +538,86 @@ p {
 
 .catalogo {
   padding: var(--gap-y) var(--pad);
+  border-top: 1px solid var(--hair);
   scroll-margin-top: var(--bar);
 }
 
-.catalogo-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
-  align-items: center;
-  gap: clamp(32px, 5vw, 70px);
-  max-width: var(--max);
+.catalogo .head,
+.plano .head,
+.dispositivos .head,
+.vozes .head {
+  max-width: 560px;
   margin: 0 auto;
+  text-align: center;
 }
 
+.catalogo .head .tag,
+.plano .head .tag,
+.dispositivos .head .tag,
+.vozes .head .tag {
+  justify-content: center;
+}
+
+/* três contagens lado a lado, sempre alinhadas */
 .counts {
-  margin: 30px 0 18px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 900px;
+  margin: clamp(26px, 3.4vw, 42px) auto 0;
   padding: 0;
-  border-top: 1px solid var(--hair);
   list-style: none;
 }
 
 .counts li {
   display: flex;
-  align-items: baseline;
-  gap: 18px;
-  padding: 15px 0;
-  border-bottom: 1px solid var(--hair);
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  padding: clamp(20px, 2.6vw, 30px) 14px;
+  border: 1px solid var(--hair);
+  border-radius: var(--radius);
+  background: var(--card);
+  text-align: center;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.counts li:hover {
+  border-color: #e11d3547;
+  background: #16161b;
 }
 
 .counts strong {
-  min-width: 142px;
-  font-size: clamp(28px, 3.6vw, 44px);
+  font-size: clamp(26px, 3.4vw, 42px);
   font-weight: 800;
-  letter-spacing: -0.045em;
   line-height: 1;
+  letter-spacing: -0.045em;
   font-variant-numeric: tabular-nums;
 }
 
 .counts span {
-  display: block;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #ee5a6d;
 }
 
 .counts small {
-  display: block;
   font-size: 12.5px;
+  line-height: 1.45;
   color: var(--dim);
 }
 
+/* parede de capas em toda a largura */
 .columns {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
-  height: clamp(420px, 46vw, 580px);
+  max-width: var(--max);
+  height: clamp(400px, 34vw, 520px);
+  margin: clamp(30px, 4vw, 48px) auto 0;
   overflow: hidden;
   mask-image: linear-gradient(
     180deg,
@@ -635,7 +662,7 @@ p {
 
 .column figure {
   position: relative;
-  flex: none;            /* sem isto o flex espreme a capa e deita a imagem */
+  flex: none;
   margin: 0;
   width: 100%;
   aspect-ratio: 2 / 3;
@@ -678,6 +705,8 @@ p {
 
 .plano {
   padding: var(--gap-y) var(--pad);
+  border-top: 1px solid var(--hair);
+  background: #0b0b0f;
   scroll-margin-top: var(--bar);
 }
 
@@ -794,52 +823,62 @@ p {
 
 .dispositivos {
   padding: var(--gap-y) var(--pad);
+  border-top: 1px solid var(--hair);
   scroll-margin-top: var(--bar);
-}
-
-.dispositivos .head {
-  max-width: 560px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.dispositivos .head .tag {
-  justify-content: center;
 }
 
 .devices {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 clamp(28px, 4vw, 56px);
-  max-width: 920px;
-  margin: clamp(26px, 3.5vw, 40px) auto 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 980px;
+  margin: clamp(26px, 3.4vw, 42px) auto 0;
 }
 
-.devices > div {
+.device {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 18px;
-  padding: 15px 0;
-  border-bottom: 1px solid var(--hair);
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: clamp(22px, 2.6vw, 30px) 16px;
+  border: 1px solid var(--hair);
+  border-radius: var(--radius);
+  background: var(--card);
+  text-align: center;
+  transition: border-color 0.25s ease, background 0.25s ease,
+    transform 0.25s ease;
 }
 
-.devices dt {
+.device:hover {
+  border-color: #e11d3547;
+  background: #16161b;
+  transform: translateY(-3px);
+}
+
+.device svg {
+  width: 46px;
+  height: 35px;
+  margin-bottom: 4px;
+  color: #ee5a6d;
+}
+
+.device strong {
   font-size: 14.5px;
-  font-weight: 700;
+  line-height: 1.3;
 }
 
-.devices dd {
-  margin: 0;
+.device small {
   font-size: 12.5px;
+  line-height: 1.5;
   color: var(--dim);
-  text-align: right;
 }
 
 /* ---------------------------- vozes ---------------------------- */
 
 .vozes {
   padding: var(--gap-y) var(--pad);
+  border-top: 1px solid var(--hair);
+  background: #0b0b0f;
 }
 
 .vozes .head {
@@ -960,18 +999,26 @@ p {
     display: none;
   }
 
-  .stage-grid,
-  .catalogo-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .stage-grid {
+    grid-template-columns: minmax(0, 1fr);
     gap: clamp(44px, 9vw, 64px);
   }
 
-  .rig {
-    max-width: 560px;
+  .stage-rig {
+    max-width: 620px;
     margin: 0 auto;
+  }
+
+  .columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .column:nth-child(n + 4) {
+    display: none;
+  }
+
+  .devices {
+    max-width: 620px;
   }
 
   .voices {
@@ -1025,18 +1072,56 @@ p {
 
   .columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: 1fr;
     height: clamp(380px, 100vw, 480px);
   }
 
-  /* duas colunas no celular: a terceira cairia numa segunda linha e cortaria as capas */
-  .column:nth-child(3) {
+  .column:nth-child(n + 3) {
     display: none;
   }
 
+  /* a contagem continua lado a lado; só o detalhe sai, por falta de espaço */
+  .counts {
+    gap: 8px;
+  }
+
+  .counts li {
+    gap: 5px;
+    padding: 16px 8px;
+  }
+
   .counts strong {
-    min-width: 104px;
-    font-size: 27px;
+    font-size: 23px;
+  }
+
+  .counts span {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  .counts small {
+    display: none;
+  }
+
+  .devices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .device {
+    padding: 20px 12px;
+  }
+
+  .device svg {
+    width: 38px;
+    height: 29px;
+  }
+
+  .device strong {
+    font-size: 13px;
+  }
+
+  .device small {
+    font-size: 11.5px;
   }
 
   .ticket {
@@ -1052,19 +1137,8 @@ p {
     font-size: 54px;
   }
 
-  .devices {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .devices > div {
-    flex-direction: column;
-    gap: 3px;
-  }
-
-  .devices dd {
-    text-align: left;
-  }
-
+  
+  
   .contato-links .btn {
     flex: 1 1 100%;
   }

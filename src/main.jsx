@@ -61,13 +61,72 @@ const PLANO = [
 ];
 
 const DISPOSITIVOS = [
-  ['Smart TVs', 'Samsung (Tizen) e LG (webOS)'],
-  ['Android TV / Google TV', 'Modelos compatíveis de TCL, Sony e Philips'],
-  ['TV Box e Fire TV', 'Conforme o sistema e o aplicativo disponível'],
-  ['Celulares e tablets', 'Android, iPhone e iPad'],
-  ['Computadores', 'Windows, macOS e Linux'],
-  ['Apple TV', 'Aplicativos compatíveis na App Store'],
+  ['tv', 'Smart TVs', 'Samsung (Tizen) e LG (webOS)'],
+  ['tvplay', 'Android TV / Google TV', 'Modelos compatíveis de TCL, Sony e Philips'],
+  ['box', 'TV Box e Fire TV', 'Conforme o sistema e o aplicativo disponível'],
+  ['phone', 'Celulares e tablets', 'Android, iPhone e iPad'],
+  ['laptop', 'Computadores', 'Windows, macOS e Linux'],
+  ['apple', 'Apple TV', 'Aplicativos compatíveis na App Store'],
 ];
+
+/* Desenhos dos aparelhos, no formato de cada um */
+function DeviceArt({ kind }) {
+  const base = {
+    viewBox: '0 0 48 36',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.6,
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+    'aria-hidden': 'true',
+  };
+  if (kind === 'phone')
+    return (
+      <svg {...base}>
+        <rect x="4" y="5" width="13" height="26" rx="2.6" />
+        <path d="M9 27.5h3" />
+        <rect x="22" y="2" width="22" height="32" rx="2.6" />
+        <path d="M30 30h6" />
+      </svg>
+    );
+  if (kind === 'laptop')
+    return (
+      <svg {...base}>
+        <rect x="9" y="4" width="30" height="20" rx="2" />
+        <path d="M3 30h42l-4-6H7z" />
+      </svg>
+    );
+  if (kind === 'box')
+    return (
+      <svg {...base}>
+        <rect x="4" y="13" width="23" height="13" rx="2.4" />
+        <path d="M9 19.5h.01" />
+        <rect x="31" y="16" width="13" height="7.5" rx="3.75" />
+      </svg>
+    );
+  if (kind === 'apple')
+    return (
+      <svg {...base}>
+        <rect x="9" y="11" width="30" height="15" rx="3.4" />
+        <path d="M15 18.5h.01" />
+        <path d="M22 18.5h11" />
+      </svg>
+    );
+  if (kind === 'tvplay')
+    return (
+      <svg {...base}>
+        <rect x="4" y="3" width="40" height="24" rx="2.4" />
+        <path d="M24 27v4M17 31h14" />
+        <path d="M21 11.5l7 3.5-7 3.5z" />
+      </svg>
+    );
+  return (
+    <svg {...base}>
+      <rect x="4" y="3" width="40" height="24" rx="2.4" />
+      <path d="M24 27v4M17 31h14" />
+    </svg>
+  );
+}
 
 const VOZES = [
   [
@@ -209,52 +268,50 @@ function Head({ index, label, title, children }) {
 }
 
 function Catalogo() {
-  const cols = [POSTERS.slice(0, 4), POSTERS.slice(4, 7), POSTERS.slice(7)];
+  // cada coluna começa num ponto diferente da lista, para não repetir o desenho
+  const cols = [0, 1, 2, 3, 4].map((i) =>
+    POSTERS.slice(i * 2).concat(POSTERS.slice(0, i * 2)).slice(0, 4)
+  );
+
   return (
     <section className="catalogo" id="catalogo">
-      <div className="catalogo-grid">
-        <div className="catalogo-copy">
-          <Head index="01" label="Catálogo" title="O acervo inteiro, sem trocar de aplicativo.">
-            Filmes, séries e programação ao vivo organizados no mesmo lugar, com
-            qualidade de imagem até 4K.
-          </Head>
+      <Head index="01" label="Catálogo" title="O acervo inteiro, sem trocar de aplicativo.">
+        Filmes, séries e programação ao vivo organizados no mesmo lugar, com
+        qualidade de imagem até 4K.
+      </Head>
 
-          <ol className="counts">
-            {CATALOGO.map(([n, label, detail]) => (
-              <li key={label}>
-                <strong>{ptBR.format(n)}</strong>
-                <div>
-                  <span>{label}</span>
-                  <small>{detail}</small>
-                </div>
-              </li>
-            ))}
-          </ol>
+      <ol className="counts">
+        {CATALOGO.map(([n, label, detail]) => (
+          <li key={label}>
+            <strong>{ptBR.format(n)}</strong>
+            <span>{label}</span>
+            <small>{detail}</small>
+          </li>
+        ))}
+      </ol>
 
-          <p className="fine">Catálogo sujeito a atualização.</p>
-        </div>
-
-        <div className="columns" aria-hidden="true">
-          {cols.map((col, i) => (
-            <div className="column" key={i}>
-              <div className={'column-track speed-' + i}>
-                {[...col, ...col, ...col, ...col].map(([slug, title], k) => (
-                  <figure key={slug + k}>
-                    <img
-                      src={asset('images/' + slug + '.jpg')}
-                      alt=""
-                      onError={(e) => {
-                        e.currentTarget.hidden = true;
-                      }}
-                    />
-                    <figcaption>{title}</figcaption>
-                  </figure>
-                ))}
-              </div>
+      <div className="columns" aria-hidden="true">
+        {cols.map((col, i) => (
+          <div className="column" key={i}>
+            <div className={'column-track speed-' + (i % 3)}>
+              {[...col, ...col, ...col, ...col].map(([slug, title], k) => (
+                <figure key={slug + k}>
+                  <img
+                    src={asset('images/' + slug + '.jpg')}
+                    alt=""
+                    onError={(e) => {
+                      e.currentTarget.hidden = true;
+                    }}
+                  />
+                  <figcaption>{title}</figcaption>
+                </figure>
+              ))}
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
+
+      <p className="fine wide">Catálogo sujeito a atualização.</p>
     </section>
   );
 }
@@ -304,14 +361,15 @@ function Dispositivos() {
         Dispositivos com opções de aplicativos IPTV.
       </Head>
 
-      <dl className="devices">
-        {DISPOSITIVOS.map(([name, detail]) => (
-          <div key={name}>
-            <dt>{name}</dt>
-            <dd>{detail}</dd>
-          </div>
+      <div className="devices">
+        {DISPOSITIVOS.map(([kind, name, detail]) => (
+          <article className="device" key={name}>
+            <DeviceArt kind={kind} />
+            <strong>{name}</strong>
+            <small>{detail}</small>
+          </article>
         ))}
-      </dl>
+      </div>
 
       <p className="fine wide">
         A compatibilidade com a DezConto deve ser confirmada antes da assinatura.
