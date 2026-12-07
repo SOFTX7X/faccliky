@@ -393,7 +393,7 @@ p {
 
 .rig {
   position: relative;
-  aspect-ratio: 16 / 9.6;
+  padding-bottom: 26px;   /* espaço das etiquetas, abaixo da linha de chão */
 }
 
 /* área de imagem, dentro da moldura de cada aparelho */
@@ -456,9 +456,9 @@ p {
   position: absolute;
   z-index: 0;
   left: 50%;
-  bottom: -4%;
-  width: 104%;
-  height: 30%;
+  bottom: 4px;
+  width: 102%;
+  height: 86px;
   transform: translateX(-50%);
   border-radius: 50%;
   background: radial-gradient(ellipse at center, #ffffff1c 0%, transparent 62%),
@@ -475,11 +475,10 @@ p {
 /* ---- televisão ---- */
 
 .tv {
-  position: absolute;
+  position: relative;
   z-index: 1;
-  left: 28%;
-  top: 0;
-  width: 58%;
+  width: 60%;
+  margin-left: 30%;
 }
 
 .tv-set {
@@ -534,8 +533,8 @@ p {
   position: absolute;
   z-index: 2;
   left: 0;
-  bottom: 24px;
-  width: 40%;
+  bottom: 26px;
+  width: 42%;
 }
 
 .lap-lid {
@@ -579,9 +578,9 @@ p {
 .phone {
   position: absolute;
   z-index: 3;
-  right: 0;
+  right: 8%;
   bottom: 26px;
-  width: 19%;
+  width: 20%;
 }
 
 /* botões na borda de cima, como num aparelho virado de lado */
@@ -1129,24 +1128,23 @@ p {
     --bar: 60px;
   }
 
-  .rig {
-    aspect-ratio: 16 / 10.4;
-  }
-
   .tv {
-    left: 23%;
     width: 66%;
+    margin-left: 26%;
   }
 
   .laptop {
-    left: 0;
-    bottom: 22px;
-    width: 45%;
+    left: 4%;        /* a base do notebook avança para fora e não pode tocar a borda */
+    width: 46%;
   }
 
   .phone {
-    bottom: 22px;
-    width: 23%;
+    right: 4%;
+    width: 24%;
+  }
+
+  .rig-pool {
+    height: 64px;
   }
 
   .rig-label {
