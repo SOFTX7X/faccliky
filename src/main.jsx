@@ -253,7 +253,7 @@ function Stage() {
           </h1>
 
           <p className="lead">
-            O melhor do streaming e da TV ao vivo, direto na sua tela.
+            Direto na sua tela.
           </p>
 
           <div className="actions">
