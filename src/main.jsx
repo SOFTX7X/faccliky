@@ -89,6 +89,7 @@ const ITENS = [
   'HD, Full HD e 4K',
   '3 telas • 1 login',
   'TV, celular e computador',
+  'Com ou sem conteúdo +18',
   'Teste grátis',
 ];
 
@@ -379,7 +380,9 @@ function Plano() {
       </div>
 
       <p className="fine wide">
-        Contratação pelo WhatsApp. Catálogo sujeito a atualização.
+        Contratação pelo WhatsApp. Catálogo sujeito a atualização. O conteúdo
+        +18 é opcional, escolhido na contratação e liberado apenas para
+        maiores de 18 anos.
       </p>
     </section>
   );
