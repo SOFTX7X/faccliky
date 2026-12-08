@@ -42,7 +42,7 @@ const LOGO = 'images/logo';
 const CATALOGO = [
   [42744, 'Filmes', 'Lançamentos e clássicos'],
   [6914, 'Séries', 'Temporadas completas'],
-  [2485, 'Canais ao vivo', 'Esporte, notícias e canais abertos'],
+  [2485, 'Canais ao vivo', 'Esporte e canais abertos'],
 ];
 
 const TICKER = [
