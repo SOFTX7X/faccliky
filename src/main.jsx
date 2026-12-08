@@ -36,7 +36,8 @@ const WHATSAPP_SUPORTE = 'https://wa.me/5592981083928';
 const TELEGRAM = 'https://t.me/DezPratas';
 const EMAIL = 'central@dezpratas.site';
 
-const APARELHOS = 'images/aparelhos.jpg';
+const APARELHOS = 'images/aparelhos';
+const LOGO = 'images/logo';
 
 const CATALOGO = [
   [42744, 'Filmes', 'Lançamentos e clássicos'],
@@ -170,8 +171,11 @@ const ptBR = new Intl.NumberFormat('pt-BR');
 function Topbar() {
   return (
     <header className="topbar">
-      <a className="wordmark" href="#inicio">
-        <span className="dez">Dez</span>Pratas
+      <a className="wordmark" href="#inicio" aria-label="DezPratas">
+        <picture>
+          <source srcSet={asset(LOGO + '.webp')} type="image/webp" />
+          <img src={asset(LOGO + '.png')} alt="DezPratas" width="867" height="139" />
+        </picture>
       </a>
       <nav>
         <a href="#catalogo">Catálogo</a>
@@ -238,15 +242,21 @@ function Stage() {
             <span className="showcase-glow" aria-hidden="true" />
             <div className="showcase-float">
               <div className="showcase-frame">
-                <img
-                  src={asset(APARELHOS)}
-                  alt="DezPratas aberto em TV, notebook, celular e tablet"
-                  width="1416"
-                  height="971"
-                  onError={(e) => {
-                    e.currentTarget.hidden = true;
-                  }}
-                />
+                <picture>
+                  <source
+                    srcSet={asset(APARELHOS + '.webp')}
+                    type="image/webp"
+                  />
+                  <img
+                    src={asset(APARELHOS + '.png')}
+                    alt="DezPratas aberto em TV, notebook, celular e tablet"
+                    width="1356"
+                    height="919"
+                    onError={(e) => {
+                      e.currentTarget.hidden = true;
+                    }}
+                  />
+                </picture>
                 <span className="showcase-sweep" aria-hidden="true" />
               </div>
             </div>
@@ -273,11 +283,11 @@ function Ticker() {
   );
 }
 
-function Head({ index, label, title, children }) {
+function Head({ label, title, children }) {
   return (
     <div className="head">
       <p className="tag">
-        <b>{index}</b>
+        <i aria-hidden="true" />
         {label}
       </p>
       <h2>{title}</h2>
@@ -294,9 +304,8 @@ function Catalogo() {
 
   return (
     <section className="catalogo" id="catalogo">
-      <Head index="01" label="Catálogo" title="O acervo inteiro, sem trocar de aplicativo.">
-        Filmes, séries e programação ao vivo organizados no mesmo lugar, com
-        qualidade de imagem até 4K.
+      <Head label="Catálogo" title="Tudo num aplicativo só.">
+        Filmes, séries e programação ao vivo no mesmo lugar, com imagem até 4K.
       </Head>
 
       <ol className="counts">
@@ -338,7 +347,7 @@ function Catalogo() {
 function Plano() {
   return (
     <section className="plano" id="plano">
-      <Head index="02" label="Assinatura" title="Preço claro, sem letra miúda.">
+      <Head label="Assinatura" title="Sem letra miúda.">
         Teste grátis antes de decidir. Contratação pelo WhatsApp.
       </Head>
 
@@ -382,7 +391,6 @@ function Plano() {
         ))}
       </div>
 
-      <p className="fine wide">Catálogo sujeito a atualização.</p>
     </section>
   );
 }
@@ -390,7 +398,7 @@ function Plano() {
 function Dispositivos() {
   return (
     <section className="dispositivos" id="dispositivos">
-      <Head index="03" label="Dispositivos" title="Funciona na tela que você já tem.">
+      <Head label="Dispositivos" title="Funciona na sua tela.">
         Dispositivos com opções de aplicativos IPTV.
       </Head>
 
@@ -466,7 +474,7 @@ function Contato() {
     <footer className="contato" id="contato">
       <div className="contato-inner">
         <p className="tag">
-          <b>04</b>
+          <i aria-hidden="true" />
           Central de suporte
         </p>
         <h2>Fale com a gente.</h2>

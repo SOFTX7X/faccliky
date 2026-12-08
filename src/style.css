@@ -17,7 +17,7 @@
   --brand-2: #ff5064;
   --radius: 0px;
   --max: 1320px;
-  --pad: clamp(20px, 5vw, 60px);
+  --pad: clamp(16px, 5vw, 60px);
   --bar: 68px;
   --gap-y: clamp(54px, 6.6vw, 94px);
 }
@@ -65,11 +65,11 @@ h2 {
 }
 
 h1 {
-  font-size: clamp(30px, 4.9vw, 68px);
+  font-size: clamp(34px, 11vw, 68px);
 }
 
 h2 {
-  font-size: clamp(28px, 3.5vw, 44px);
+  font-size: clamp(30px, 7.6vw, 44px);
 }
 
 p {
@@ -100,17 +100,7 @@ p {
   background: var(--brand);
 }
 
-.tag b {
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.1em;
-  opacity: 0.6;
-}
 
-.tag b::after {
-  content: '/';
-  margin-left: 9px;
-  opacity: 0.6;
-}
 
 .fine {
   font-size: 12.5px;
@@ -242,15 +232,12 @@ p {
 .wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 0;
-  font-size: 22px;
-  font-weight: 900;
-  letter-spacing: -0.05em;
-  line-height: 1;
+  line-height: 0;
 }
 
-.wordmark .dez {
-  color: var(--brand);
+.wordmark img {
+  height: 27px;
+  width: auto;
 }
 
 .topbar nav {
@@ -440,16 +427,6 @@ p {
 .showcase-frame {
   position: relative;
   overflow: hidden;
-  mask-image: radial-gradient(
-    ellipse 62% 56% at 50% 50%,
-    #000 72%,
-    transparent 100%
-  );
-  -webkit-mask-image: radial-gradient(
-    ellipse 62% 56% at 50% 50%,
-    #000 72%,
-    transparent 100%
-  );
 }
 
 .showcase-frame img {
@@ -1228,8 +1205,8 @@ p {
     font-size: 15px;
   }
 
-  .wordmark {
-    font-size: 20px;
+  .wordmark img {
+    height: 23px;
   }
 
   .stage {
