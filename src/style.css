@@ -40,6 +40,7 @@ body {
   font-size: 17px;
   font-weight: 700;
   line-height: 1.62;
+  text-transform: uppercase;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -60,8 +61,8 @@ h1,
 h2 {
   margin: 0;
   font-weight: 900;
-  letter-spacing: -0.042em;
-  line-height: 1.06;
+  letter-spacing: -0.012em;
+  line-height: 1.1;
   text-wrap: balance;
 }
 
@@ -349,7 +350,7 @@ p {
 .chips strong {
   display: block;
   font-size: 19px;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 
 .chips small {
@@ -773,7 +774,7 @@ p {
 .amount em {
   font-size: 20px;
   font-style: normal;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 
 .amount small {
@@ -998,7 +999,7 @@ p {
   color: transparent;
   font-size: clamp(48px, 15vw, 210px);
   font-weight: 900;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.03em;
   line-height: 0.88;
   text-align: center;
   white-space: nowrap;
@@ -1105,7 +1106,7 @@ p {
 .fab-whatsapp b {
   font-size: 13.5px;
   font-weight: 800;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.02em;
 }
 
 .fab-whatsapp:hover {

@@ -516,7 +516,7 @@ function Contato() {
         </p>
         <h2>Fale com a gente.</h2>
         <p className="lead">
-          Suporte e contratação pelo WhatsApp, pelo Telegram ou por e-mail.
+          Suporte e contratação pelo WhatsApp, pelo Telegram ou por e‑mail.
         </p>
       </div>
 
