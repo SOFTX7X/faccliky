@@ -15,7 +15,7 @@
   --dim: #7a7a85;
   --brand: #e11d35;
   --brand-2: #ff5064;
-  --radius: 14px;
+  --radius: 0px;
   --max: 1320px;
   --pad: clamp(20px, 5vw, 60px);
   --bar: 68px;
@@ -96,7 +96,7 @@ p {
 .tag i {
   width: 6px;
   height: 6px;
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--brand);
 }
 
@@ -146,7 +146,7 @@ p {
   gap: 9px;
   padding: 12px 20px;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: 0;
   font-size: 15px;
   font-weight: 700;
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease,
@@ -543,7 +543,7 @@ p {
 .ticker-track i {
   width: 5px;
   height: 5px;
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--brand);
 }
 
@@ -597,7 +597,7 @@ p {
   gap: 7px;
   padding: clamp(20px, 2.6vw, 30px) 14px;
   border: 1px solid var(--hair);
-  border-radius: var(--radius);
+  border-radius: 0;
   background: var(--card);
   text-align: center;
   transition: border-color 0.25s ease, background 0.25s ease;
@@ -687,7 +687,7 @@ p {
   width: 100%;
   aspect-ratio: 2 / 3;
   border: 1px solid var(--hair);
-  border-radius: 8px;
+  border-radius: 0;
   background: var(--ink-2);
   overflow: hidden;
 }
@@ -757,7 +757,7 @@ p {
   align-items: center;
   padding: 26px 20px 14px;
   border: 1px solid var(--hair-2);
-  border-radius: var(--radius);
+  border-radius: 0;
   background: linear-gradient(165deg, #17131a, #0f0f13 62%);
   text-align: center;
   transition: border-color 0.25s ease, transform 0.25s ease,
@@ -782,7 +782,7 @@ p {
   transform: translateX(-50%);
   padding: 3.5px 11px;
   border: 1px solid #e11d3566;
-  border-radius: 100px;
+  border-radius: 0;
   background: linear-gradient(120deg, var(--brand), #ad1228);
   color: #fff;
   font-size: 9.5px;
@@ -861,7 +861,7 @@ p {
   position: relative;
   width: 15px;
   height: 15px;
-  border-radius: 50%;
+  border-radius: 0;
   background: #e11d3524;
 }
 
@@ -904,7 +904,7 @@ p {
   gap: 9px;
   padding: clamp(22px, 2.6vw, 30px) 16px;
   border: 1px solid var(--hair);
-  border-radius: var(--radius);
+  border-radius: 0;
   background: var(--card);
   text-align: center;
   transition: border-color 0.25s ease, background 0.25s ease,
@@ -979,7 +979,7 @@ p {
   width: clamp(64px, 7vw, 82px);
   height: clamp(64px, 7vw, 82px);
   border: 1px solid var(--hair-2);
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--card);
   transition: transform 0.25s ease, border-color 0.25s ease,
     box-shadow 0.25s ease;
@@ -1084,7 +1084,7 @@ p {
   width: 48px;
   height: 48px;
   border: 1px solid var(--hair-2);
-  border-radius: 50%;
+  border-radius: 0;
   background: #101014f2;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -1131,7 +1131,7 @@ p {
   height: 52px;
   gap: 9px;
   padding: 0 19px 0 15px;
-  border-radius: 100px;
+  border-radius: 0;
   border-color: #25d36675;
   background: linear-gradient(135deg, #2ee06f, #119b4f);
   color: #06230f;
