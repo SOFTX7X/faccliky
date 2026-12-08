@@ -283,11 +283,11 @@ function Ticker() {
   );
 }
 
-function Head({ index, label, title, children }) {
+function Head({ label, title, children }) {
   return (
     <div className="head">
       <p className="tag">
-        <b>{index}</b>
+        <i aria-hidden="true" />
         {label}
       </p>
       <h2>{title}</h2>
@@ -304,9 +304,8 @@ function Catalogo() {
 
   return (
     <section className="catalogo" id="catalogo">
-      <Head index="01" label="Catálogo" title="O acervo inteiro, sem trocar de aplicativo.">
-        Filmes, séries e programação ao vivo organizados no mesmo lugar, com
-        qualidade de imagem até 4K.
+      <Head label="Catálogo" title="Tudo num aplicativo só.">
+        Filmes, séries e programação ao vivo no mesmo lugar, com imagem até 4K.
       </Head>
 
       <ol className="counts">
@@ -348,7 +347,7 @@ function Catalogo() {
 function Plano() {
   return (
     <section className="plano" id="plano">
-      <Head index="02" label="Assinatura" title="Preço claro, sem letra miúda.">
+      <Head label="Assinatura" title="Sem letra miúda.">
         Teste grátis antes de decidir. Contratação pelo WhatsApp.
       </Head>
 
@@ -392,7 +391,6 @@ function Plano() {
         ))}
       </div>
 
-      <p className="fine wide">Catálogo sujeito a atualização.</p>
     </section>
   );
 }
@@ -400,7 +398,7 @@ function Plano() {
 function Dispositivos() {
   return (
     <section className="dispositivos" id="dispositivos">
-      <Head index="03" label="Dispositivos" title="Funciona na tela que você já tem.">
+      <Head label="Dispositivos" title="Funciona na sua tela.">
         Dispositivos com opções de aplicativos IPTV.
       </Head>
 
@@ -476,7 +474,7 @@ function Contato() {
     <footer className="contato" id="contato">
       <div className="contato-inner">
         <p className="tag">
-          <b>04</b>
+          <i aria-hidden="true" />
           Central de suporte
         </p>
         <h2>Fale com a gente.</h2>
