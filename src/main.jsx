@@ -63,16 +63,26 @@ const CHIPS = [
 ];
 
 const POSTERS = [
-  ['peaky-blinders', 'Peaky Blinders'],
-  ['breaking-bad', 'Breaking Bad'],
-  ['the-mentalist', 'The Mentalist'],
-  ['supernatural', 'Supernatural'],
-  ['homem-aranha', 'Homem-Aranha'],
-  ['john-wick-2', 'John Wick 2'],
-  ['panico-6', 'Pânico 6'],
-  ['the-purge', 'The Purge'],
-  ['black-phone', 'Black Phone'],
-  ['a-hora-do-mal', 'A Hora do Mal'],
+  ['rio-do-terror', 'O Rio do Terror'],
+  ['terrifier-o-inicio', 'Terrifier: O Início'],
+  ['terror-em-shelby-oaks', 'Terror em Shelby Oaks'],
+  ['os-smurfs-2', 'Os Smurfs 2'],
+  ['shrek-para-sempre', 'Shrek para Sempre'],
+  ['como-treinar-o-seu-dragao-2', 'Como Treinar o Seu Dragão 2'],
+  ['abominavel', 'Abominável'],
+  ['perrengue-fashion', 'Perrengue Fashion'],
+  ['panico-na-floresta-a-fundacao', 'Pânico na Floresta: A Fundação'],
+  ['panico-na-floresta-2', 'Pânico na Floresta 2'],
+  ['nao-fale-o-mal', 'Não Fale o Mal'],
+  ['sobrenatural-a-origem', 'Sobrenatural: A Origem'],
+  ['o-3-andar', 'O 3º Andar'],
+  ['o-demonio-entre-nos', 'O Demônio Entre Nós'],
+  ['os-canibais', 'Os Canibais'],
+  ['sozinha', 'Sozinha'],
+  ['terrifier-3', 'Terrifier 3'],
+  ['jester-a-morte-sorri', 'Jester: A Morte Sorri'],
+  ['amityville-terror-ii', 'Amityville Terror II'],
+  ['possessao-demoniaca', 'Possessão Demoníaca'],
 ];
 
 const PLANOS = [
@@ -297,10 +307,10 @@ function Head({ label, title, children }) {
 }
 
 function Catalogo() {
-  // divide as capas em três faixas; cada faixa é repetida quatro vezes
+  // divide as capas em duas faixas; cada faixa é repetida quatro vezes
   // para a volta do laço não ter emenda
-  const faixas = [[], [], []];
-  POSTERS.forEach((capa, i) => faixas[i % 3].push(capa));
+  const faixas = [[], []];
+  POSTERS.forEach((capa, i) => faixas[i % 2].push(capa));
 
   return (
     <section className="catalogo" id="catalogo">
@@ -323,15 +333,15 @@ function Catalogo() {
           <div className="faixa" key={i}>
             <div className={'faixa-trilho vel-' + i}>
               {[...fila, ...fila, ...fila, ...fila].map(([slug, title], k) => (
-                <figure key={slug + k}>
+                <figure key={slug + k} title={title}>
                   <img
-                    src={asset('images/' + slug + '.jpg')}
+                    src={asset('images/' + slug + '.webp')}
                     alt=""
+                    decoding="async"
                     onError={(e) => {
                       e.currentTarget.hidden = true;
                     }}
                   />
-                  <figcaption>{title}</figcaption>
                 </figure>
               ))}
             </div>
