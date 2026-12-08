@@ -342,7 +342,10 @@ function Plano() {
         Teste grátis antes de decidir. Contratação pelo WhatsApp.
       </Head>
 
-      <div className="planos">
+      <div
+        className="planos"
+        style={{ '--n': Math.min(PLANOS.length, 4) }}
+      >
         {PLANOS.map((p) => (
           <article
             className={'plano-card' + (p.destaque ? ' destaque' : '')}

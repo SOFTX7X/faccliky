@@ -723,11 +723,11 @@ p {
 /* grade de preços: cresce de um para vários planos sem esticar */
 .planos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(252px, 318px));
-  justify-content: center;
+  grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr));
   gap: 12px;
-  max-width: var(--max);
-  margin: clamp(28px, 3.6vw, 44px) auto 0;
+  width: 100%;
+  max-width: min(var(--max), calc(var(--n, 1) * 318px));
+  margin: clamp(26px, 3.2vw, 40px) auto 0;
 }
 
 .plano-card {
@@ -735,7 +735,7 @@ p {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 30px 24px 26px;
+  padding: 26px 20px 22px;
   border: 1px solid var(--hair-2);
   border-radius: var(--radius);
   background: linear-gradient(165deg, #17131a, #0f0f13 62%);
@@ -752,20 +752,20 @@ p {
 
 .plano-card.destaque {
   border-color: #e11d3566;
-  box-shadow: 0 0 0 1px #e11d3524, 0 24px 60px #00000080;
+  background: linear-gradient(165deg, #1d151d, #121216 62%);
 }
 
 .selo {
   position: absolute;
-  top: -11px;
+  top: -10px;
   left: 50%;
   transform: translateX(-50%);
-  padding: 4px 12px;
+  padding: 3.5px 11px;
   border: 1px solid #e11d3566;
   border-radius: 100px;
   background: linear-gradient(120deg, var(--brand), #ad1228);
   color: #fff;
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 800;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -773,17 +773,17 @@ p {
 }
 
 .plano-nome {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 800;
-  letter-spacing: 0.17em;
+  letter-spacing: 0.19em;
   text-transform: uppercase;
   color: #ff8191;
 }
 
 .amount {
-  margin-top: 12px;
+  margin-top: 11px;
   color: var(--text);
-  font-size: 58px;
+  font-size: 44px;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.055em;
@@ -792,25 +792,35 @@ p {
 
 .amount small,
 .amount em {
-  font-size: 22px;
+  font-size: 17px;
   font-style: normal;
   letter-spacing: -0.02em;
 }
 
 .amount small {
   margin-right: 3px;
+  opacity: 0.75;
 }
 
 .period {
-  margin-top: 9px;
-  font-size: 13px;
+  margin-top: 7px;
+  font-size: 12.5px;
+  color: var(--dim);
+}
+
+/* abaixo disso, quatro colunas espremem os itens em duas linhas */
+@media (max-width: 1119px) {
+  .planos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 650px;
+  }
 }
 
 /* o que vem no plano, dentro do próprio cartão */
 .plano-itens {
   width: 100%;
-  margin: 22px 0 24px;
-  padding: 22px 0 0;
+  margin: 18px 0 20px;
+  padding: 18px 0 0;
   border-top: 1px solid var(--hair);
   list-style: none;
   text-align: left;
@@ -819,22 +829,18 @@ p {
 .plano-itens li {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 8px 0;
-  font-size: 13.5px;
+  gap: 10px;
+  padding: 5.5px 0;
+  font-size: 13px;
   line-height: 1.35;
-  color: #e4e4e8;
-}
-
-.plano-itens li + li {
-  border-top: 1px solid #ffffff0d;
+  color: #dcdce1;
 }
 
 .plano-itens i {
   flex: none;
   position: relative;
-  width: 17px;
-  height: 17px;
+  width: 15px;
+  height: 15px;
   border-radius: 50%;
   background: #e11d3524;
 }
@@ -842,10 +848,10 @@ p {
 .plano-itens i::after {
   content: '';
   position: absolute;
-  left: 5.5px;
-  top: 4px;
-  width: 4px;
-  height: 7.5px;
+  left: 5px;
+  top: 3.5px;
+  width: 3.5px;
+  height: 6.5px;
   border: solid #ff6577;
   border-width: 0 1.7px 1.7px 0;
   transform: rotate(45deg);
@@ -1288,20 +1294,21 @@ p {
   
   .planos {
     grid-template-columns: minmax(0, 1fr);
+    max-width: none;
     gap: 10px;
   }
 
   .plano-card {
-    padding: 26px 20px 22px;
+    padding: 24px 18px 20px;
   }
 
   .amount {
-    font-size: 44px;
+    font-size: 40px;
   }
 
   .amount small,
   .amount em {
-    font-size: 18px;
+    font-size: 16px;
   }
 
   .plano-itens {
