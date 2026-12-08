@@ -242,15 +242,12 @@ p {
 .wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 0;
-  font-size: 22px;
-  font-weight: 900;
-  letter-spacing: -0.05em;
-  line-height: 1;
+  line-height: 0;
 }
 
-.wordmark .dez {
-  color: var(--brand);
+.wordmark img {
+  height: 27px;
+  width: auto;
 }
 
 .topbar nav {
@@ -440,16 +437,6 @@ p {
 .showcase-frame {
   position: relative;
   overflow: hidden;
-  mask-image: radial-gradient(
-    ellipse 62% 56% at 50% 50%,
-    #000 72%,
-    transparent 100%
-  );
-  -webkit-mask-image: radial-gradient(
-    ellipse 62% 56% at 50% 50%,
-    #000 72%,
-    transparent 100%
-  );
 }
 
 .showcase-frame img {
@@ -1228,8 +1215,8 @@ p {
     font-size: 15px;
   }
 
-  .wordmark {
-    font-size: 20px;
+  .wordmark img {
+    height: 23px;
   }
 
   .stage {

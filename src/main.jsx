@@ -36,7 +36,8 @@ const WHATSAPP_SUPORTE = 'https://wa.me/5592981083928';
 const TELEGRAM = 'https://t.me/DezPratas';
 const EMAIL = 'central@dezpratas.site';
 
-const APARELHOS = 'images/aparelhos.jpg';
+const APARELHOS = 'images/aparelhos';
+const LOGO = 'images/logo';
 
 const CATALOGO = [
   [42744, 'Filmes', 'Lançamentos e clássicos'],
@@ -170,8 +171,11 @@ const ptBR = new Intl.NumberFormat('pt-BR');
 function Topbar() {
   return (
     <header className="topbar">
-      <a className="wordmark" href="#inicio">
-        <span className="dez">Dez</span>Pratas
+      <a className="wordmark" href="#inicio" aria-label="DezPratas">
+        <picture>
+          <source srcSet={asset(LOGO + '.webp')} type="image/webp" />
+          <img src={asset(LOGO + '.png')} alt="DezPratas" width="867" height="139" />
+        </picture>
       </a>
       <nav>
         <a href="#catalogo">Catálogo</a>
@@ -238,15 +242,21 @@ function Stage() {
             <span className="showcase-glow" aria-hidden="true" />
             <div className="showcase-float">
               <div className="showcase-frame">
-                <img
-                  src={asset(APARELHOS)}
-                  alt="DezPratas aberto em TV, notebook, celular e tablet"
-                  width="1416"
-                  height="971"
-                  onError={(e) => {
-                    e.currentTarget.hidden = true;
-                  }}
-                />
+                <picture>
+                  <source
+                    srcSet={asset(APARELHOS + '.webp')}
+                    type="image/webp"
+                  />
+                  <img
+                    src={asset(APARELHOS + '.png')}
+                    alt="DezPratas aberto em TV, notebook, celular e tablet"
+                    width="1356"
+                    height="919"
+                    onError={(e) => {
+                      e.currentTarget.hidden = true;
+                    }}
+                  />
+                </picture>
                 <span className="showcase-sweep" aria-hidden="true" />
               </div>
             </div>
