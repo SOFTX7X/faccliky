@@ -347,7 +347,7 @@ function Catalogo() {
 function Plano() {
   return (
     <section className="plano" id="plano">
-      <Head label="Assinatura" title="Sem letra miúda.">
+      <Head label="Assinatura" title="Escolha o seu plano.">
         Teste grátis antes de decidir. Contratação pelo WhatsApp.
       </Head>
 
