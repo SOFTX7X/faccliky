@@ -128,18 +128,28 @@ function DeviceArt({ kind }) {
   );
 }
 
-const VOZES = [
+/* Situações de uso, montadas só com o que o plano realmente oferece.
+   Nada aqui é depoimento: não há nome nem pessoa inventada. */
+const SITUACOES = [
   [
-    'Mariana Costa',
-    'Quero chegar em casa, escolher uma série e relaxar sem ficar procurando em vários aplicativos.',
+    '01',
+    'Duas telas, duas vontades',
+    'Um login atende a casa inteira: dá para deixar o ao vivo na sala enquanto alguém assiste a uma série no quarto.',
   ],
   [
-    'Lucas Almeida',
-    'Pra mim, o ideal é ter filmes e programação ao vivo reunidos em um só lugar.',
+    '02',
+    'Um aplicativo no lugar de vários',
+    '42.744 filmes e 6.914 séries reunidos no mesmo catálogo, sem ficar pulando de assinatura em assinatura.',
   ],
   [
-    'Rafael Martins',
-    'Um plano de 10 reais por mês chama a atenção. Prefiro uma assinatura simples, com preço claro.',
+    '03',
+    'O ao vivo não fica de fora',
+    '2.485 canais acompanhando a programação na hora em que ela acontece, na TV ou no celular.',
+  ],
+  [
+    '04',
+    'Dá para testar antes',
+    'Teste grátis para ver se funciona na sua TV. Depois, R$ 10,00 pelos 30 dias de assinatura.',
   ],
 ];
 
@@ -380,22 +390,22 @@ function Dispositivos() {
   );
 }
 
-function Vozes() {
+function Situacoes() {
   return (
-    <section className="vozes">
-      <Head index="04" label="Experiência" title="O que as pessoas procuram.">
-        Exemplos ilustrativos de experiências com a proposta DezConto.
+    <section className="situacoes">
+      <Head index="04" label="Para quem é" title="Feito para o dia a dia de quem assiste.">
+        O que o plano resolve, na prática.
       </Head>
 
-      <div className="voices">
-        {VOZES.map(([name, quote]) => (
-          <blockquote key={name}>
-            <p>{quote}</p>
-            <cite>
-              {name}
-              <small>Perfil ilustrativo</small>
-            </cite>
-          </blockquote>
+      <div className="cases">
+        {SITUACOES.map(([n, titulo, texto]) => (
+          <article key={n}>
+            <span className="case-n">{n}</span>
+            <div>
+              <strong>{titulo}</strong>
+              <p>{texto}</p>
+            </div>
+          </article>
         ))}
       </div>
     </section>
@@ -468,7 +478,7 @@ function App() {
         <Catalogo />
         <Plano />
         <Dispositivos />
-        <Vozes />
+        <Situacoes />
       </main>
       <Contato />
     </div>
