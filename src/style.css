@@ -723,7 +723,7 @@ p {
 /* grade de preços: cresce de um para vários planos sem esticar */
 .planos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(226px, 288px));
+  grid-template-columns: repeat(auto-fit, minmax(252px, 318px));
   justify-content: center;
   gap: 12px;
   max-width: var(--max);
@@ -735,7 +735,7 @@ p {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 30px 22px 24px;
+  padding: 30px 24px 26px;
   border: 1px solid var(--hair-2);
   border-radius: var(--radius);
   background: linear-gradient(165deg, #17131a, #0f0f13 62%);
@@ -803,52 +803,34 @@ p {
 
 .period {
   margin-top: 9px;
-  margin-bottom: 20px;
   font-size: 13px;
 }
 
-.plano-card .btn {
-  margin-top: auto;
-}
-
-/* o que vem em todos os planos, numa faixa larga */
-.inclui {
-  max-width: 980px;
-  margin: clamp(22px, 2.6vw, 32px) auto 0;
-  padding: clamp(22px, 2.6vw, 30px);
-  border: 1px solid var(--hair);
-  border-radius: var(--radius);
-  background: var(--card);
-  text-align: center;
-}
-
-.inclui-titulo {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.17em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.inclui ul {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px 18px;
-  margin: 18px 0 0;
-  padding: 0;
+/* o que vem no plano, dentro do próprio cartão */
+.plano-itens {
+  width: 100%;
+  margin: 22px 0 24px;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--hair);
   list-style: none;
   text-align: left;
 }
 
-.inclui li {
+.plano-itens li {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
+  padding: 8px 0;
   font-size: 13.5px;
+  line-height: 1.35;
   color: #e4e4e8;
 }
 
-.inclui i {
+.plano-itens li + li {
+  border-top: 1px solid #ffffff0d;
+}
+
+.plano-itens i {
   flex: none;
   position: relative;
   width: 17px;
@@ -857,7 +839,7 @@ p {
   background: #e11d3524;
 }
 
-.inclui i::after {
+.plano-itens i::after {
   content: '';
   position: absolute;
   left: 5.5px;
@@ -869,8 +851,8 @@ p {
   transform: rotate(45deg);
 }
 
-.inclui .fine {
-  margin-top: 18px;
+.plano-card .btn {
+  margin-top: auto;
 }
 
 /* ------------------------- dispositivos ------------------------- */
@@ -1305,12 +1287,12 @@ p {
   
   
   .planos {
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 8px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
   }
 
   .plano-card {
-    padding: 26px 14px 18px;
+    padding: 26px 20px 22px;
   }
 
   .amount {
@@ -1322,17 +1304,13 @@ p {
     font-size: 18px;
   }
 
-  .inclui {
-    padding: 20px 16px;
+  .plano-itens {
+    margin: 18px 0 20px;
+    padding-top: 18px;
   }
 
-  .inclui ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px 12px;
-  }
-
-  .inclui li {
-    font-size: 12.5px;
+  .plano-itens li {
+    font-size: 13px;
   }
 
   

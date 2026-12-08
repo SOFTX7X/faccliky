@@ -56,7 +56,7 @@ const PLANOS = [
   { nome: 'Mensal', preco: '10,00', periodo: '30 dias de acesso', destaque: true },
 ];
 
-const INCLUI = [
+const ITENS = [
   '42.744 filmes',
   '6.914 séries',
   '2.485 canais ao vivo',
@@ -322,6 +322,7 @@ function Plano() {
             key={p.nome}
           >
             {p.destaque ? <span className="selo">Mais escolhido</span> : null}
+
             <span className="plano-nome">{p.nome}</span>
             <p className="amount">
               <small>R$</small>
@@ -329,6 +330,16 @@ function Plano() {
               <em>,{p.preco.split(',')[1]}</em>
             </p>
             <p className="period">{p.periodo}</p>
+
+            <ul className="plano-itens">
+              {ITENS.map((item) => (
+                <li key={item}>
+                  <i aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+
             <a
               className="btn btn-brand btn-full"
               href={WHATSAPP_PLANO}
@@ -341,20 +352,9 @@ function Plano() {
         ))}
       </div>
 
-      <div className="inclui">
-        <p className="inclui-titulo">Em todos os planos</p>
-        <ul>
-          {INCLUI.map((item) => (
-            <li key={item}>
-              <i aria-hidden="true" />
-              {item}
-            </li>
-          ))}
-        </ul>
-        <p className="fine">
-          Contratação pelo WhatsApp. Catálogo sujeito a atualização.
-        </p>
-      </div>
+      <p className="fine wide">
+        Contratação pelo WhatsApp. Catálogo sujeito a atualização.
+      </p>
     </section>
   );
 }
