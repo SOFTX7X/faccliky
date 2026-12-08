@@ -65,7 +65,6 @@ const CHIPS = [
 const POSTERS = [
   ['rio-do-terror', 'O Rio do Terror'],
   ['o-protetor', 'O Protetor'],
-  ['halloween', 'Halloween'],
   ['terrifier-o-inicio', 'Terrifier: O Início'],
   ['tapete-vermelho', 'Tapete Vermelho'],
   ['terror-em-shelby-oaks', 'Terror em Shelby Oaks'],
