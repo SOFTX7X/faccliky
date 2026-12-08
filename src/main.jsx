@@ -32,6 +32,14 @@ const zapPlano = (p) =>
       '. Gostaria de saber como contratar.'
   );
 
+const WHATSAPP_TESTE =
+  'https://wa.me/' +
+  WHATSAPP_NUM +
+  '?text=' +
+  encodeURIComponent(
+    'Olá! Gostaria de fazer o teste grátis da DezPratas antes de assinar.'
+  );
+
 const WHATSAPP_SUPORTE = 'https://wa.me/5592981083928';
 const TELEGRAM = 'https://t.me/DezPratas';
 const EMAIL = 'central@dezpratas.site';
@@ -59,7 +67,7 @@ const CHIPS = [
   ['R$ 10,00', 'a partir de'],
   ['4 planos', 'de 1 a 12 meses'],
   ['3 telas', '1 login'],
-  ['Teste grátis', 'antes de assinar'],
+  ['Até 4K', 'HD e Full HD'],
 ];
 
 const POSTERS = [
@@ -236,18 +244,17 @@ function Stage() {
         <div className="stage-copy">
           <p className="tag">
             <i aria-hidden="true" />
-            Hub de entretenimento
+            Filmes, séries e TV ao vivo
           </p>
 
           <h1>
-            <span>Todo o seu</span>
-            <span>entretenimento</span>
-            <span className="accent">em qualquer tela.</span>
+            <span>Assista tudo</span>
+            <span className="accent">por R$ 10,00.</span>
           </h1>
 
           <p className="lead">
-            Filmes, séries e canais ao vivo reunidos num único aplicativo, para
-            assistir na TV, no celular ou no computador.
+            42.744 filmes, 6.914 séries e 2.485 canais ao vivo em 3 telas. Na
+            TV, no celular e no computador.
           </p>
 
           <div className="actions">
@@ -260,7 +267,15 @@ function Stage() {
               Assinar a partir de R$ 10,00
             </a>
             <a className="btn btn-quiet btn-lg" href="#plano">
-              Ver o plano completo
+              Ver planos
+            </a>
+            <a
+              className="btn btn-teste btn-lg"
+              href={WHATSAPP_TESTE}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Testar grátis
             </a>
           </div>
 
@@ -616,25 +631,41 @@ function App() {
       pararObservador = () => io.disconnect();
     }
 
-    // cada titulo encolhe ate caber numa linha so, em vez de quebrar.
-    // os h2 recebem todos o mesmo tamanho, o do mais comprido, senao
-    // cada secao fica com um tamanho de titulo diferente
+    // os titulos sao redimensionados para caber numa linha so.
+    // o scrollWidth nao serve aqui: quando o texto cabe ele e igual ao
+    // clientWidth e nao da para saber o quanto ainda sobra. Um Range
+    // mede a largura real do texto, entao da para encolher e crescer.
+    const larguraTexto = (el) => {
+      const r = document.createRange();
+      r.selectNodeContents(el);
+      return r.getBoundingClientRect().width;
+    };
     const h1 = root.current.querySelector('h1');
     const h2s = [...root.current.querySelectorAll('h2')];
-    const cabeEm = (el) => {
+    const escala = (el, partes) => {
       el.style.fontSize = '';
       const cabe = el.clientWidth - 1;
       if (cabe <= 0) return null;
       const base = parseFloat(getComputedStyle(el).fontSize);
-      const precisa = el.scrollWidth;
-      return precisa > cabe ? (base * cabe) / precisa : base;
+      const precisa = Math.max(...partes.map(larguraTexto));
+      if (!precisa) return null;
+      return (base * cabe) / precisa;
     };
     const ajustaTitulos = () => {
       if (h1) {
-        const px = cabeEm(h1);
-        if (px) h1.style.fontSize = Math.max(18, Math.floor(px)) + 'px';
+        const vaos = [...h1.querySelectorAll('span')];
+        const px = escala(h1, vaos.length ? vaos : [h1]);
+        // o titulo principal encosta nas duas pontas: encolhe e cresce
+        if (px) h1.style.fontSize = Math.min(120, Math.max(18, Math.floor(px))) + 'px';
       }
-      const medidas = h2s.map(cabeEm).filter((n) => n);
+      // os h2 so encolhem, e todos para o mesmo tamanho, senao cada
+      // secao fica com um titulo de tamanho diferente
+      const medidas = h2s
+        .map((el) => {
+          const px = escala(el, [el]);
+          return px ? Math.min(px, parseFloat(getComputedStyle(el).fontSize)) : null;
+        })
+        .filter((n) => n);
       if (medidas.length) {
         const px = Math.max(18, Math.floor(Math.min(...medidas)));
         h2s.forEach((el) => {
