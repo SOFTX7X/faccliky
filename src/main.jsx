@@ -8,8 +8,30 @@ import './style.css';
    Nada de preço, catálogo ou compatibilidade foi criado aqui.
 ================================================================== */
 
+const WHATSAPP_NUM = '5592981083928';
 const WHATSAPP_PLANO =
-  'https://wa.me/5592981083928?text=Ol%C3%A1!%20Tenho%20interesse%20no%20plano%20mensal%20da%20DezPratas%20de%20R%24%2010%2C00.%20Gostaria%20de%20saber%20como%20contratar.';
+  'https://wa.me/' +
+  WHATSAPP_NUM +
+  '?text=' +
+  encodeURIComponent(
+    'Olá! Tenho interesse nos planos da DezPratas. Gostaria de saber como contratar.'
+  );
+
+// cada cartão leva o nome e o preço do seu plano na mensagem
+const zapPlano = (p) =>
+  'https://wa.me/' +
+  WHATSAPP_NUM +
+  '?text=' +
+  encodeURIComponent(
+    'Olá! Tenho interesse no plano ' +
+      p.nome +
+      ' da DezPratas (' +
+      p.periodo +
+      ', 3 telas), de R$ ' +
+      p.preco +
+      '. Gostaria de saber como contratar.'
+  );
+
 const WHATSAPP_SUPORTE = 'https://wa.me/5592981083928';
 const TELEGRAM = 'https://t.me/DezPratas';
 const EMAIL = 'central@dezpratas.site';
@@ -33,8 +55,8 @@ const TICKER = [
 ];
 
 const CHIPS = [
-  ['R$ 10,00', 'por mês'],
-  ['30 dias', 'de assinatura'],
+  ['R$ 10,00', 'a partir de'],
+  ['4 planos', 'de 1 a 12 meses'],
   ['3 telas', '1 login'],
   ['Teste grátis', 'antes de assinar'],
 ];
@@ -53,8 +75,12 @@ const POSTERS = [
 ];
 
 const PLANOS = [
-  { nome: 'Mensal', preco: '10,00', periodo: '30 dias de acesso', destaque: true },
+  { nome: 'Mensal', preco: '10,00', periodo: '1 mês de acesso', destaque: true },
+  { nome: 'Trimestral', preco: '55,00', periodo: '3 meses de acesso' },
+  { nome: 'Semestral', preco: '75,00', periodo: '6 meses de acesso' },
+  { nome: 'Anual', preco: '170,00', periodo: '12 meses de acesso' },
 ];
+
 
 const ITENS = [
   '42.744 filmes',
@@ -189,7 +215,7 @@ function Stage() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Assinar por R$ 10,00
+              Assinar a partir de R$ 10,00
             </a>
             <a className="btn btn-quiet btn-lg" href="#plano">
               Ver o plano completo
@@ -342,7 +368,7 @@ function Plano() {
 
             <a
               className="btn btn-brand btn-full"
-              href={WHATSAPP_PLANO}
+              href={zapPlano(p)}
               target="_blank"
               rel="noopener noreferrer"
             >
