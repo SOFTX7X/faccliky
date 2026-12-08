@@ -653,10 +653,6 @@ p {
   animation-duration: 34s;
 }
 
-.columns:hover .column-track {
-  animation-play-state: paused;
-}
-
 .column figure {
   position: relative;
   flex: none;
