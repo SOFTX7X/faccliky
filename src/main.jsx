@@ -253,7 +253,7 @@ function Stage() {
           </h1>
 
           <p className="lead">
-            Teste grátis antes de assinar. Suporte direto no WhatsApp.
+            Três pessoas assistindo ao mesmo tempo, cada uma na sua tela.
           </p>
 
           <div className="actions">
