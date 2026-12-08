@@ -616,8 +616,41 @@ function App() {
       pararObservador = () => io.disconnect();
     }
 
+    // cada titulo encolhe ate caber numa linha so, em vez de quebrar.
+    // os h2 recebem todos o mesmo tamanho, o do mais comprido, senao
+    // cada secao fica com um tamanho de titulo diferente
+    const h1 = root.current.querySelector('h1');
+    const h2s = [...root.current.querySelectorAll('h2')];
+    const cabeEm = (el) => {
+      el.style.fontSize = '';
+      const cabe = el.clientWidth - 1;
+      if (cabe <= 0) return null;
+      const base = parseFloat(getComputedStyle(el).fontSize);
+      const precisa = el.scrollWidth;
+      return precisa > cabe ? (base * cabe) / precisa : base;
+    };
+    const ajustaTitulos = () => {
+      if (h1) {
+        const px = cabeEm(h1);
+        if (px) h1.style.fontSize = Math.max(18, Math.floor(px)) + 'px';
+      }
+      const medidas = h2s.map(cabeEm).filter((n) => n);
+      if (medidas.length) {
+        const px = Math.max(18, Math.floor(Math.min(...medidas)));
+        h2s.forEach((el) => {
+          el.style.fontSize = px + 'px';
+        });
+      }
+    };
+    ajustaTitulos();
+    window.addEventListener('resize', ajustaTitulos);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(ajustaTitulos).catch(() => {});
+    }
+
     return () => {
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', ajustaTitulos);
       pararObservador();
     };
   }, []);
