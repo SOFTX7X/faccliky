@@ -899,11 +899,94 @@ p {
 }
 
 .contato-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
-  margin-top: 26px;
+  width: 100%;
+  max-width: 880px;
+  margin: clamp(24px, 3vw, 34px) auto 0;
+}
+
+.canal {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--hair);
+  border-radius: var(--radius);
+  background: var(--card);
+  text-align: left;
+  transition: border-color 0.25s ease, background 0.25s ease,
+    transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.canal i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  border: 1px solid transparent;
+}
+
+.canal svg {
+  width: 24px;
+  height: 24px;
+}
+
+.canal strong {
+  display: block;
+  font-size: 14.5px;
+}
+
+.canal small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--dim);
+  overflow-wrap: break-word;
+}
+
+.canal:hover {
+  transform: translateY(-3px);
+}
+
+/* cada canal na sua cor */
+.canal-whatsapp i {
+  border-color: #25d36647;
+  background: #25d3661c;
+  color: #3ddc7f;
+}
+
+.canal-whatsapp:hover {
+  border-color: #25d3666b;
+  background: #25d3660f;
+  box-shadow: 0 16px 36px #25d36621;
+}
+
+.canal-telegram i {
+  border-color: #229ed947;
+  background: #229ed91c;
+  color: #52b6e8;
+}
+
+.canal-telegram:hover {
+  border-color: #229ed96b;
+  background: #229ed90f;
+  box-shadow: 0 16px 36px #229ed921;
+}
+
+.canal-email i {
+  border-color: #e11d3547;
+  background: #e11d351c;
+  color: #ff6b7d;
+}
+
+.canal-email:hover {
+  border-color: #e11d356b;
+  background: #e11d350f;
+  box-shadow: 0 16px 36px #e11d3524;
 }
 
 .signature {
@@ -1065,8 +1148,25 @@ p {
 
   
   
-  .contato-links .btn {
-    flex: 1 1 100%;
+  .contato-links {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .canal {
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .canal i {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+  }
+
+  .canal svg {
+    width: 21px;
+    height: 21px;
   }
 }
 
