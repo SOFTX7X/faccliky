@@ -10,9 +10,9 @@
   --card: #131317;
   --hair: #ffffff16;
   --hair-2: #ffffff2b;
-  --text: #f3f1ef;
-  --muted: #9b9ba6;
-  --dim: #7a7a85;
+  --text: #f7f6f4;
+  --muted: #b6b6c2;
+  --dim: #9c9ca8;
   --brand: #e11d35;
   --brand-2: #ff5064;
   --radius: 0px;
@@ -90,7 +90,7 @@ p {
   font-weight: 700;
   letter-spacing: 0.17em;
   text-transform: uppercase;
-  color: #ee5a6d;
+  color: #ff5f73;
 }
 
 .tag i {
@@ -617,17 +617,17 @@ p {
 }
 
 .counts span {
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.15em;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: #ee5a6d;
+  color: #ff5f73;
 }
 
 .counts small {
-  font-size: 14px;
+  font-size: 14.5px;
   line-height: 1.45;
-  color: var(--dim);
+  color: var(--muted);
 }
 
 /* parede de capas em toda a largura */
@@ -793,7 +793,7 @@ p {
 }
 
 .plano-nome {
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.19em;
   text-transform: uppercase;
@@ -801,9 +801,9 @@ p {
 }
 
 .amount {
-  margin-top: 11px;
+  margin-top: 12px;
   color: var(--text);
-  font-size: 44px;
+  font-size: 52px;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.055em;
@@ -812,7 +812,7 @@ p {
 
 .amount small,
 .amount em {
-  font-size: 17px;
+  font-size: 20px;
   font-style: normal;
   letter-spacing: -0.02em;
 }
@@ -823,9 +823,9 @@ p {
 }
 
 .period {
-  margin-top: 7px;
-  font-size: 13.5px;
-  color: var(--dim);
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--muted);
 }
 
 /* abaixo disso, quatro colunas espremem os itens em duas linhas */
@@ -849,29 +849,29 @@ p {
 .plano-itens li {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 7px 0;
-  font-size: 15px;
+  gap: 11px;
+  padding: 8px 0;
+  font-size: 16px;
   line-height: 1.35;
-  color: #dcdce1;
+  color: #f0f0f4;
 }
 
 .plano-itens i {
   flex: none;
   position: relative;
-  width: 15px;
-  height: 15px;
+  width: 18px;
+  height: 18px;
   border-radius: 0;
-  background: #e11d3524;
+  background: #e11d3533;
 }
 
 .plano-itens i::after {
   content: '';
   position: absolute;
-  left: 5px;
-  top: 3.5px;
-  width: 3.5px;
-  height: 6.5px;
+  left: 6.5px;
+  top: 4.5px;
+  width: 4px;
+  height: 7.5px;
   border: solid #ff6577;
   border-width: 0 1.7px 1.7px 0;
   transform: rotate(45deg);
@@ -930,9 +930,9 @@ p {
 }
 
 .device small {
-  font-size: 14px;
+  font-size: 14.5px;
   line-height: 1.5;
-  color: var(--dim);
+  color: var(--muted);
 }
 
 /* --------------------------- contato --------------------------- */
@@ -1269,18 +1269,31 @@ p {
     gap: 8px;
   }
 
+  .counts {
+    gap: 6px;
+  }
+
   .counts li {
-    gap: 5px;
-    padding: 16px 8px;
+    gap: 7px;
+    padding: 20px 6px;
   }
 
   .counts strong {
-    font-size: 23px;
+    font-size: 29px;
+    letter-spacing: -0.05em;
   }
 
   .counts span {
-    font-size: 10px;
-    letter-spacing: 0.1em;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .device strong {
+    font-size: 15px;
+  }
+
+  .device small {
+    font-size: 13px;
   }
 
   .counts small {
@@ -1319,25 +1332,34 @@ p {
   }
 
   .plano-card {
-    padding: 24px 18px 20px;
+    padding: 24px 15px 14px;
+  }
+
+  .plano-itens li {
+    padding: 9px 0;
+    font-size: 17px;
+  }
+
+  .plano-nome {
+    font-size: 13.5px;
+  }
+
+  .period {
+    font-size: 15.5px;
   }
 
   .amount {
-    font-size: 40px;
+    font-size: 56px;
   }
 
   .amount small,
   .amount em {
-    font-size: 16px;
+    font-size: 21px;
   }
 
   .plano-itens {
-    margin: 18px 0 20px;
+    margin: 18px 0 18px;
     padding-top: 18px;
-  }
-
-  .plano-itens li {
-    font-size: 13px;
   }
 
   
