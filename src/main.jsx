@@ -253,7 +253,7 @@ function Stage() {
           </h1>
 
           <p className="lead">
-            Três pessoas assistindo ao mesmo tempo, cada uma na sua tela.
+            Sua série favorita, o jogo de domingo e o desenho das crianças.
           </p>
 
           <div className="actions">
