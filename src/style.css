@@ -720,41 +720,70 @@ p {
   justify-content: center;
 }
 
-.ticket {
+/* grade de preços: cresce de um para vários planos sem esticar */
+.planos {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  max-width: 920px;
-  margin: clamp(30px, 4vw, 48px) auto 0;
+  grid-template-columns: repeat(auto-fit, minmax(226px, 288px));
+  justify-content: center;
+  gap: 12px;
+  max-width: var(--max);
+  margin: clamp(28px, 3.6vw, 44px) auto 0;
+}
+
+.plano-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 22px 24px;
   border: 1px solid var(--hair-2);
   border-radius: var(--radius);
-  background: linear-gradient(155deg, #1a1319, #0f0f12 58%);
-  box-shadow: 0 30px 80px #00000080;
-  overflow: hidden;
-}
-
-.ticket-price {
-  padding: clamp(26px, 3vw, 36px);
-  border-right: 1px dashed var(--hair-2);
+  background: linear-gradient(165deg, #17131a, #0f0f13 62%);
   text-align: center;
+  transition: border-color 0.25s ease, transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-.ticket-tag {
-  display: inline-block;
-  padding: 5px 12px;
-  border: 1px solid #e11d3547;
+.plano-card:hover {
+  transform: translateY(-3px);
+  border-color: #e11d3566;
+  box-shadow: 0 22px 50px #00000080;
+}
+
+.plano-card.destaque {
+  border-color: #e11d3566;
+  box-shadow: 0 0 0 1px #e11d3524, 0 24px 60px #00000080;
+}
+
+.selo {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  border: 1px solid #e11d3566;
   border-radius: 100px;
-  background: #e11d351c;
-  color: #ff8191;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.15em;
+  background: linear-gradient(120deg, var(--brand), #ad1228);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.plano-nome {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: #ff8191;
 }
 
 .amount {
-  margin-top: 16px;
+  margin-top: 12px;
   color: var(--text);
-  font-size: 62px;
+  font-size: 58px;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.055em;
@@ -763,60 +792,85 @@ p {
 
 .amount small,
 .amount em {
-  font-size: 23px;
+  font-size: 22px;
   font-style: normal;
   letter-spacing: -0.02em;
 }
 
+.amount small {
+  margin-right: 3px;
+}
+
 .period {
-  margin-top: 10px;
-  margin-bottom: 22px;
-  font-size: 13.5px;
+  margin-top: 9px;
+  margin-bottom: 20px;
+  font-size: 13px;
 }
 
-.ticket-price .fine {
-  margin-top: 12px;
+.plano-card .btn {
+  margin-top: auto;
 }
 
-.ticket-list {
+/* o que vem em todos os planos, numa faixa larga */
+.inclui {
+  max-width: 980px;
+  margin: clamp(22px, 2.6vw, 32px) auto 0;
+  padding: clamp(22px, 2.6vw, 30px);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius);
+  background: var(--card);
+  text-align: center;
+}
+
+.inclui-titulo {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.inclui ul {
   display: grid;
-  align-content: center;
-  margin: 0;
-  padding: clamp(22px, 3vw, 32px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 18px;
+  margin: 18px 0 0;
+  padding: 0;
   list-style: none;
+  text-align: left;
 }
 
-.ticket-list li {
+.inclui li {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 9px 0;
-  font-size: 14px;
+  gap: 10px;
+  font-size: 13.5px;
+  color: #e4e4e8;
 }
 
-.ticket-list li + li {
-  border-top: 1px solid #ffffff0f;
-}
-
-.ticket-list i {
+.inclui i {
   flex: none;
-  width: 16px;
-  height: 16px;
+  position: relative;
+  width: 17px;
+  height: 17px;
   border-radius: 50%;
   background: #e11d3524;
-  position: relative;
 }
 
-.ticket-list i::after {
+.inclui i::after {
   content: '';
   position: absolute;
-  left: 5px;
+  left: 5.5px;
   top: 4px;
   width: 4px;
-  height: 7px;
+  height: 7.5px;
   border: solid #ff6577;
-  border-width: 0 1.6px 1.6px 0;
+  border-width: 0 1.7px 1.7px 0;
   transform: rotate(45deg);
+}
+
+.inclui .fine {
+  margin-top: 18px;
 }
 
 /* ------------------------- dispositivos ------------------------- */
@@ -1248,17 +1302,37 @@ p {
     font-size: 11.5px;
   }
 
-  .ticket {
-    grid-template-columns: minmax(0, 1fr);
+  
+  
+  .planos {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
   }
 
-  .ticket-price {
-    border-right: 0;
-    border-bottom: 1px dashed var(--hair-2);
+  .plano-card {
+    padding: 26px 14px 18px;
   }
 
   .amount {
-    font-size: 54px;
+    font-size: 44px;
+  }
+
+  .amount small,
+  .amount em {
+    font-size: 18px;
+  }
+
+  .inclui {
+    padding: 20px 16px;
+  }
+
+  .inclui ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px 12px;
+  }
+
+  .inclui li {
+    font-size: 12.5px;
   }
 
   

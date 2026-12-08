@@ -27,7 +27,7 @@ const TICKER = [
   '6.914 séries',
   '2.485 canais ao vivo',
   'HD, Full HD e 4K',
-  '2 telas • 1 login',
+  '3 telas • 1 login',
   'TV, celular e computador',
   'Teste grátis',
 ];
@@ -35,7 +35,7 @@ const TICKER = [
 const CHIPS = [
   ['R$ 10,00', 'por mês'],
   ['30 dias', 'de assinatura'],
-  ['2 telas', '1 login'],
+  ['3 telas', '1 login'],
   ['Teste grátis', 'antes de assinar'],
 ];
 
@@ -52,12 +52,16 @@ const POSTERS = [
   ['a-hora-do-mal', 'A Hora do Mal'],
 ];
 
-const PLANO = [
+const PLANOS = [
+  { nome: 'Mensal', preco: '10,00', periodo: '30 dias de acesso', destaque: true },
+];
+
+const INCLUI = [
   '42.744 filmes',
   '6.914 séries',
   '2.485 canais ao vivo',
   'HD, Full HD e 4K',
-  '2 telas • 1 login',
+  '3 telas • 1 login',
   'TV, celular e computador',
   'Teste grátis',
 ];
@@ -307,37 +311,50 @@ function Catalogo() {
 function Plano() {
   return (
     <section className="plano" id="plano">
-      <Head index="02" label="Assinatura" title="Um plano. Um preço. Sem letra miúda.">
-        Mensal, com teste grátis antes de decidir.
+      <Head index="02" label="Assinatura" title="Preço claro, sem letra miúda.">
+        Teste grátis antes de decidir. Contratação pelo WhatsApp.
       </Head>
 
-      <article className="ticket">
-        <div className="ticket-price">
-          <span className="ticket-tag">Plano mensal</span>
-          <p className="amount">
-            <small>R$</small>10<em>,00</em>
-          </p>
-          <p className="period">30 dias de assinatura</p>
-          <a
-            className="btn btn-brand btn-lg btn-full"
-            href={WHATSAPP_PLANO}
-            target="_blank"
-            rel="noopener noreferrer"
+      <div className="planos">
+        {PLANOS.map((p) => (
+          <article
+            className={'plano-card' + (p.destaque ? ' destaque' : '')}
+            key={p.nome}
           >
-            Assinar agora
-          </a>
-          <p className="fine">Contratação pelo WhatsApp.</p>
-        </div>
+            {p.destaque ? <span className="selo">Mais escolhido</span> : null}
+            <span className="plano-nome">{p.nome}</span>
+            <p className="amount">
+              <small>R$</small>
+              {p.preco.split(',')[0]}
+              <em>,{p.preco.split(',')[1]}</em>
+            </p>
+            <p className="period">{p.periodo}</p>
+            <a
+              className="btn btn-brand btn-full"
+              href={WHATSAPP_PLANO}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Assinar
+            </a>
+          </article>
+        ))}
+      </div>
 
-        <ul className="ticket-list">
-          {PLANO.map((item) => (
+      <div className="inclui">
+        <p className="inclui-titulo">Em todos os planos</p>
+        <ul>
+          {INCLUI.map((item) => (
             <li key={item}>
               <i aria-hidden="true" />
               {item}
             </li>
           ))}
         </ul>
-      </article>
+        <p className="fine">
+          Contratação pelo WhatsApp. Catálogo sujeito a atualização.
+        </p>
+      </div>
     </section>
   );
 }
