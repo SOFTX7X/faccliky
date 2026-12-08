@@ -297,10 +297,10 @@ function Head({ label, title, children }) {
 }
 
 function Catalogo() {
-  // cada coluna começa num ponto diferente da lista, para não repetir o desenho
-  const cols = [0, 1, 2, 3, 4].map((i) =>
-    POSTERS.slice(i * 2).concat(POSTERS.slice(0, i * 2)).slice(0, 4)
-  );
+  // divide as capas em três faixas; cada faixa é repetida quatro vezes
+  // para a volta do laço não ter emenda
+  const faixas = [[], [], []];
+  POSTERS.forEach((capa, i) => faixas[i % 3].push(capa));
 
   return (
     <section className="catalogo" id="catalogo">
@@ -318,11 +318,11 @@ function Catalogo() {
         ))}
       </ol>
 
-      <div className="columns" aria-hidden="true">
-        {cols.map((col, i) => (
-          <div className="column" key={i}>
-            <div className={'column-track speed-' + (i % 3)}>
-              {[...col, ...col, ...col, ...col].map(([slug, title], k) => (
+      <div className="parede" aria-hidden="true">
+        {faixas.map((fila, i) => (
+          <div className="faixa" key={i}>
+            <div className={'faixa-trilho vel-' + i}>
+              {[...fila, ...fila, ...fila, ...fila].map(([slug, title], k) => (
                 <figure key={slug + k}>
                   <img
                     src={asset('images/' + slug + '.jpg')}
