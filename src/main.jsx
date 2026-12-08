@@ -11,7 +11,7 @@ import './style.css';
 const WHATSAPP_PLANO =
   'https://wa.me/5592981083928?text=Ol%C3%A1!%20Tenho%20interesse%20no%20plano%20mensal%20da%20DezPratas%20de%20R%24%2010%2C00.%20Gostaria%20de%20saber%20como%20contratar.';
 const WHATSAPP_SUPORTE = 'https://wa.me/5592981083928';
-const TELEGRAM = 'https://t.me/hubblacke';
+const TELEGRAM = 'https://t.me/DezPratas';
 const EMAIL = 'central@dezpratas.site';
 
 const APARELHOS = 'images/aparelhos.jpg';
@@ -384,7 +384,7 @@ function Contato() {
     {
       chave: 'telegram',
       nome: 'Telegram',
-      detalhe: '@hubblacke',
+      detalhe: '@DezPratas',
       href: TELEGRAM,
       externo: true,
       icone: (

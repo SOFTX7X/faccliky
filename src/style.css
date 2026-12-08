@@ -16,7 +16,7 @@
   --brand: #e11d35;
   --brand-2: #ff5064;
   --radius: 14px;
-  --max: 1200px;
+  --max: 1320px;
   --pad: clamp(20px, 5vw, 60px);
   --bar: 68px;
   --gap-y: clamp(54px, 6.6vw, 94px);
@@ -65,7 +65,7 @@ h2 {
 }
 
 h1 {
-  font-size: clamp(30px, 4.9vw, 62px);
+  font-size: clamp(30px, 4.9vw, 68px);
 }
 
 h2 {
@@ -118,13 +118,13 @@ p {
 }
 
 .fine.wide {
-  max-width: 620px;
+  max-width: 780px;
   margin: 24px auto 0;
   text-align: center;
 }
 
 .head {
-  max-width: 560px;
+  max-width: 880px;
 }
 
 .head h2 {
@@ -132,6 +132,8 @@ p {
 }
 
 .head p {
+  max-width: 700px;
+  margin: 0 auto;
   font-size: 15px;
 }
 
@@ -293,7 +295,7 @@ p {
 
 .stage-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(32px, 5vw, 70px);
   max-width: var(--max);
@@ -314,7 +316,7 @@ p {
 }
 
 .stage-copy .lead {
-  max-width: 440px;
+  max-width: 580px;
   margin-top: 18px;
   font-size: clamp(15px, 1.5vw, 17px);
 }
@@ -545,7 +547,7 @@ p {
 .catalogo .head,
 .plano .head,
 .dispositivos .head {
-  max-width: 560px;
+  max-width: 880px;
   margin: 0 auto;
   text-align: center;
 }
@@ -561,7 +563,7 @@ p {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
-  max-width: 900px;
+  max-width: 1040px;
   margin: clamp(26px, 3.4vw, 42px) auto 0;
   padding: 0;
   list-style: none;
@@ -709,7 +711,7 @@ p {
 }
 
 .plano .head {
-  max-width: 560px;
+  max-width: 880px;
   margin: 0 auto;
   text-align: center;
 }
@@ -721,7 +723,7 @@ p {
 .ticket {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  max-width: 800px;
+  max-width: 920px;
   margin: clamp(30px, 4vw, 48px) auto 0;
   border: 1px solid var(--hair-2);
   border-radius: var(--radius);
@@ -829,7 +831,7 @@ p {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
-  max-width: 980px;
+  max-width: 1120px;
   margin: clamp(26px, 3.4vw, 42px) auto 0;
 }
 
@@ -885,7 +887,7 @@ p {
   display: flex;
   flex-direction: column;
   align-items: center;
-  max-width: 560px;
+  max-width: 880px;
   margin: 0 auto;
   text-align: center;
 }
@@ -903,7 +905,7 @@ p {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   width: 100%;
-  max-width: 880px;
+  max-width: 1000px;
   margin: clamp(24px, 3vw, 34px) auto 0;
 }
 
