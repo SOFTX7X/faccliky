@@ -34,8 +34,9 @@ const TICKER = [
 
 const CHIPS = [
   ['R$ 10,00', 'por mês'],
+  ['30 dias', 'de assinatura'],
   ['2 telas', '1 login'],
-  ['4K', 'HD e Full HD'],
+  ['Teste grátis', 'antes de assinar'],
 ];
 
 const POSTERS = [
@@ -178,16 +179,16 @@ function Stage() {
           </p>
 
           <div className="actions">
-            <a className="btn btn-brand btn-lg" href="#plano">
-              Conhecer plano
-            </a>
             <a
-              className="btn btn-quiet btn-lg"
+              className="btn btn-brand btn-lg"
               href={WHATSAPP_PLANO}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Falar no WhatsApp
+              Assinar por R$ 10,00
+            </a>
+            <a className="btn btn-quiet btn-lg" href="#plano">
+              Ver o plano completo
             </a>
           </div>
 
@@ -455,6 +456,59 @@ function Contato() {
   );
 }
 
+/* Contato flutuante: o WhatsApp fica sempre à vista, sem precisar rolar */
+function Flutuante() {
+  return (
+    <div className="flutuante">
+      <a
+        className="fab fab-email"
+        href={'mailto:' + EMAIL}
+        aria-label={'E-mail: ' + EMAIL}
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
+          <path d="m3.5 7 8.5 6 8.5-6" />
+        </svg>
+        <span>E-mail</span>
+      </a>
+
+      <a
+        className="fab fab-telegram"
+        href={TELEGRAM}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Telegram"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm5.89 8.16-1.97 9.28c-.15.66-.54.82-1.09.51l-3-2.21-1.45 1.39c-.16.16-.29.29-.6.29l.21-3.06 5.57-5.03c.24-.21-.05-.33-.37-.12l-6.89 4.34-2.97-.93c-.65-.2-.66-.65.14-.96l11.6-4.47c.54-.2 1.01.13.82.97Z" />
+        </svg>
+        <span>Telegram</span>
+      </a>
+
+      <a
+        className="fab fab-whatsapp"
+        href={WHATSAPP_PLANO}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Falar no WhatsApp"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.174.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.496.099-.198.05-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.626.712.226 1.36.194 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.004 21.75h-.004a9.75 9.75 0 0 1-4.97-1.36l-.357-.212-3.697.97.987-3.604-.233-.37A9.75 9.75 0 1 1 12.004 21.75M20.52 3.48A11.96 11.96 0 0 0 12.004 0C5.39 0 .008 5.38.005 12c0 2.115.552 4.18 1.6 6L0 24l6.14-1.61a12 12 0 0 0 5.86 1.49h.005C18.62 23.88 24 18.5 24 11.88a11.9 11.9 0 0 0-3.48-8.4" />
+        </svg>
+        <b>WhatsApp</b>
+      </a>
+    </div>
+  );
+}
+
 function App() {
   const root = useRef(null);
 
@@ -477,6 +531,7 @@ function App() {
         <Dispositivos />
       </main>
       <Contato />
+      <Flutuante />
     </div>
   );
 }
