@@ -536,16 +536,19 @@ p {
 /* --------------------------- catálogo --------------------------- */
 
 .catalogo {
-  padding: var(--gap-y) var(--pad);
+  padding: var(--gap-y) 0;
   border-top: 1px solid var(--hair);
   scroll-margin-top: var(--bar);
 }
 
 .catalogo .head,
+.catalogo .counts,
+.catalogo .fine.wide,
 .plano .head,
 .dispositivos .head {
   max-width: 880px;
   margin: 0 auto;
+  padding: 0 var(--pad);
   text-align: center;
 }
 
@@ -607,90 +610,87 @@ p {
   color: var(--muted);
 }
 
-/* parede de capas em toda a largura */
-.columns {
+/* parede de capas: três faixas deslizando de lado, sem parar */
+.parede {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
-  max-width: var(--max);
-  height: clamp(400px, 34vw, 520px);
-  margin: clamp(30px, 4vw, 48px) auto 0;
+  width: 100%;
+  margin: clamp(30px, 4vw, 48px) 0 0;
   overflow: hidden;
   mask-image: linear-gradient(
-    180deg,
+    90deg,
     transparent,
-    #000 13%,
-    #000 87%,
+    #000 7%,
+    #000 93%,
     transparent
   );
   -webkit-mask-image: linear-gradient(
-    180deg,
+    90deg,
     transparent,
-    #000 13%,
-    #000 87%,
+    #000 7%,
+    #000 93%,
     transparent
   );
 }
 
-.column {
+.faixa {
   overflow: hidden;
 }
 
-.column-track {
+.faixa-trilho {
   display: flex;
-  flex-direction: column;
   gap: 12px;
-  animation: roll 42s linear infinite;
+  width: max-content;
+  animation: desliza 64s linear infinite;
   will-change: transform;
 }
 
-.column-track.speed-1 {
-  animation-duration: 56s;
+.faixa-trilho.vel-1 {
+  animation-duration: 82s;
   animation-direction: reverse;
 }
 
-.column-track.speed-2 {
-  animation-duration: 34s;
+.faixa-trilho.vel-2 {
+  animation-duration: 52s;
 }
 
-.column figure {
+.faixa figure {
   position: relative;
   flex: none;
   margin: 0;
-  width: 100%;
+  width: clamp(104px, 9.6vw, 150px);
   aspect-ratio: 2 / 3;
   border: 1px solid var(--hair);
-  border-radius: 0;
   background: var(--ink-2);
   overflow: hidden;
 }
 
-.column figure img {
+.faixa figure img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.column figure img[hidden] {
+.faixa figure img[hidden] {
   display: none;
 }
 
-.column figcaption {
+.faixa figcaption {
   position: absolute;
   inset: auto 0 0;
-  padding: 24px 10px 9px;
+  padding: 22px 9px 8px;
   background: linear-gradient(0deg, #08080ae6, transparent);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
   color: #efeff2;
 }
 
-@keyframes roll {
+@keyframes desliza {
   from {
-    transform: translateY(0);
+    transform: translateX(0);
   }
   to {
-    transform: translateY(calc(-25% - 3px));
+    transform: translateX(calc(-25% - 3px));
   }
 }
 
@@ -1179,14 +1179,8 @@ p {
     justify-content: center;
   }
 
-  .columns {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .column:nth-child(n + 4) {
-    display: none;
-  }
-
+  
+  
   .devices {
     max-width: 620px;
   }
@@ -1228,15 +1222,8 @@ p {
     font-size: 18px;
   }
 
-  .columns {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    height: clamp(380px, 100vw, 480px);
-  }
-
-  .column:nth-child(n + 3) {
-    display: none;
-  }
-
+  
+  
   /* a contagem continua lado a lado; só o detalhe sai, por falta de espaço */
   .counts {
     gap: 8px;
@@ -1374,12 +1361,7 @@ p {
     scroll-behavior: auto !important;
   }
 
-  .columns {
-    overflow-y: auto;
-    mask-image: none;
-    -webkit-mask-image: none;
-  }
-
+  
   .showcase-sweep {
     display: none;
   }
