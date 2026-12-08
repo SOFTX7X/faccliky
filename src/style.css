@@ -182,6 +182,18 @@ p {
   color: var(--text);
 }
 
+.btn-teste {
+  flex: 1 1 100%;
+  border-color: #e11d3566;
+  background: #e11d3512;
+  color: var(--brand-2);
+}
+
+.btn-teste:hover {
+  border-color: #e11d35b3;
+  background: #e11d351f;
+}
+
 .btn-quiet:hover {
   border-color: #ffffff52;
   background: #ffffff16;
