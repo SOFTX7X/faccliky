@@ -128,30 +128,6 @@ function DeviceArt({ kind }) {
   );
 }
 
-/* Situações de uso, montadas só com o que o plano realmente oferece.
-   Nada aqui é depoimento: não há nome nem pessoa inventada. */
-const SITUACOES = [
-  [
-    '01',
-    'Duas telas, duas vontades',
-    'Um login atende a casa inteira: dá para deixar o ao vivo na sala enquanto alguém assiste a uma série no quarto.',
-  ],
-  [
-    '02',
-    'Um aplicativo no lugar de vários',
-    '42.744 filmes e 6.914 séries reunidos no mesmo catálogo, sem ficar pulando de assinatura em assinatura.',
-  ],
-  [
-    '03',
-    'O ao vivo não fica de fora',
-    '2.485 canais acompanhando a programação na hora em que ela acontece, na TV ou no celular.',
-  ],
-  [
-    '04',
-    'Dá para testar antes',
-    'Teste grátis para ver se funciona na sua TV. Depois, R$ 10,00 pelos 30 dias de assinatura.',
-  ],
-];
 
 const asset = (p) => import.meta.env.BASE_URL + p;
 const ptBR = new Intl.NumberFormat('pt-BR');
@@ -390,34 +366,12 @@ function Dispositivos() {
   );
 }
 
-function Situacoes() {
-  return (
-    <section className="situacoes">
-      <Head index="04" label="Para quem é" title="Feito para o dia a dia de quem assiste.">
-        O que o plano resolve, na prática.
-      </Head>
-
-      <div className="cases">
-        {SITUACOES.map(([n, titulo, texto]) => (
-          <article key={n}>
-            <span className="case-n">{n}</span>
-            <div>
-              <strong>{titulo}</strong>
-              <p>{texto}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 function Contato() {
   return (
     <footer className="contato" id="contato">
       <div className="contato-inner">
         <p className="tag">
-          <b>05</b>
+          <b>04</b>
           Contato
         </p>
         <h2>Fale com a gente.</h2>
@@ -478,7 +432,6 @@ function App() {
         <Catalogo />
         <Plano />
         <Dispositivos />
-        <Situacoes />
       </main>
       <Contato />
     </div>
