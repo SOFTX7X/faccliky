@@ -37,8 +37,8 @@ body {
   color: var(--text);
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial,
     sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.62;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -69,7 +69,7 @@ h1 {
 }
 
 h2 {
-  font-size: clamp(26px, 3.3vw, 40px);
+  font-size: clamp(28px, 3.5vw, 44px);
 }
 
 p {
@@ -86,7 +86,7 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.17em;
   text-transform: uppercase;
@@ -113,7 +113,7 @@ p {
 }
 
 .fine {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--dim);
 }
 
@@ -132,9 +132,9 @@ p {
 }
 
 .head p {
-  max-width: 700px;
+  max-width: 740px;
   margin: 0 auto;
-  font-size: 15px;
+  font-size: 16.5px;
 }
 
 /* --------------------------- botões --------------------------- */
@@ -147,7 +147,7 @@ p {
   padding: 12px 20px;
   border: 1px solid transparent;
   border-radius: 8px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease,
     border-color 0.2s ease;
@@ -164,8 +164,8 @@ p {
 }
 
 .btn-lg {
-  padding: 15px 24px;
-  font-size: 15px;
+  padding: 16px 26px;
+  font-size: 16px;
 }
 
 .btn-full {
@@ -194,6 +194,26 @@ p {
   border-color: #ffffff52;
   background: #ffffff16;
   transform: translateY(-2px);
+}
+
+/* fundo da página: brilhos suaves, atrás de todo o conteúdo */
+.page {
+  position: relative;
+}
+
+.page::before {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+      900px 620px at 80% -10%,
+      #e11d3526,
+      transparent 62%
+    ),
+    radial-gradient(760px 540px at 4% 16%, #241a5e21, transparent 60%),
+    radial-gradient(900px 700px at 50% 108%, #e11d351c, transparent 64%);
 }
 
 /* ---------------------------- topo ---------------------------- */
@@ -318,7 +338,7 @@ p {
 .stage-copy .lead {
   max-width: 580px;
   margin-top: 18px;
-  font-size: clamp(15px, 1.5vw, 17px);
+  font-size: clamp(16px, 1.6vw, 19px);
 }
 
 .actions {
@@ -340,13 +360,13 @@ p {
 
 .chips strong {
   display: block;
-  font-size: 17px;
+  font-size: 19px;
   letter-spacing: -0.02em;
 }
 
 .chips small {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--dim);
 }
 
@@ -512,7 +532,7 @@ p {
   gap: 22px;
   height: 54px;
   padding-right: 22px;
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -597,7 +617,7 @@ p {
 }
 
 .counts span {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -605,7 +625,7 @@ p {
 }
 
 .counts small {
-  font-size: 12.5px;
+  font-size: 13.5px;
   line-height: 1.45;
   color: var(--dim);
 }
@@ -685,11 +705,11 @@ p {
 .column figcaption {
   position: absolute;
   inset: auto 0 0;
-  padding: 22px 9px 8px;
+  padding: 24px 10px 9px;
   background: linear-gradient(0deg, #08080ae6, transparent);
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 600;
-  color: #e6e6ea;
+  color: #efeff2;
 }
 
 @keyframes roll {
@@ -773,7 +793,7 @@ p {
 }
 
 .plano-nome {
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 800;
   letter-spacing: 0.19em;
   text-transform: uppercase;
@@ -804,7 +824,7 @@ p {
 
 .period {
   margin-top: 7px;
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--dim);
 }
 
@@ -830,8 +850,8 @@ p {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 5.5px 0;
-  font-size: 13px;
+  padding: 6.5px 0;
+  font-size: 14px;
   line-height: 1.35;
   color: #dcdce1;
 }
@@ -905,12 +925,12 @@ p {
 }
 
 .device strong {
-  font-size: 14.5px;
+  font-size: 15.5px;
   line-height: 1.3;
 }
 
 .device small {
-  font-size: 12.5px;
+  font-size: 13.5px;
   line-height: 1.5;
   color: var(--dim);
 }
@@ -939,98 +959,100 @@ p {
 }
 
 .contato .lead {
-  font-size: 15px;
+  font-size: 16.5px;
 }
 
 .contato-links {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(14px, 2vw, 22px);
   width: 100%;
-  max-width: 1000px;
-  margin: clamp(24px, 3vw, 34px) auto 0;
+  margin: clamp(26px, 3vw, 36px) auto 0;
 }
 
 .canal {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 18px;
-  border: 1px solid var(--hair);
-  border-radius: var(--radius);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(64px, 7vw, 82px);
+  height: clamp(64px, 7vw, 82px);
+  border: 1px solid var(--hair-2);
+  border-radius: 50%;
   background: var(--card);
-  text-align: left;
-  transition: border-color 0.25s ease, background 0.25s ease,
-    transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease, border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .canal i {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 13px;
-  border: 1px solid transparent;
+  display: contents;
 }
 
 .canal svg {
-  width: 24px;
-  height: 24px;
-}
-
-.canal strong {
-  display: block;
-  font-size: 14.5px;
-}
-
-.canal small {
-  display: block;
-  margin-top: 2px;
-  font-size: 12.5px;
-  color: var(--dim);
-  overflow-wrap: break-word;
+  width: clamp(28px, 3.1vw, 36px);
+  height: auto;
 }
 
 .canal:hover {
   transform: translateY(-3px);
 }
 
-/* cada canal na sua cor */
-.canal-whatsapp i {
-  border-color: #25d36647;
-  background: #25d3661c;
+/* nome só ao passar o mouse, para o ícone ficar sozinho */
+.canal span {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  padding: 5px 11px;
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  background: #0e0e12f5;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+
+.canal:hover span,
+.canal:focus-visible span {
+  opacity: 1;
+  transform: none;
+}
+
+.canal-whatsapp {
   color: #3ddc7f;
+  border-color: #25d36647;
+  box-shadow: 0 0 26px -12px #25d366cc;
 }
 
 .canal-whatsapp:hover {
-  border-color: #25d3666b;
-  background: #25d3660f;
-  box-shadow: 0 16px 36px #25d36621;
+  border-color: #25d36699;
+  box-shadow: 0 0 36px -6px #25d366cc;
 }
 
-.canal-telegram i {
-  border-color: #229ed947;
-  background: #229ed91c;
+.canal-telegram {
   color: #52b6e8;
+  border-color: #229ed947;
+  box-shadow: 0 0 26px -12px #229ed9cc;
 }
 
 .canal-telegram:hover {
-  border-color: #229ed96b;
-  background: #229ed90f;
-  box-shadow: 0 16px 36px #229ed921;
+  border-color: #229ed999;
+  box-shadow: 0 0 36px -6px #229ed9cc;
 }
 
-.canal-email i {
-  border-color: #e11d3547;
-  background: #e11d351c;
+.canal-email {
   color: #ff6b7d;
+  border-color: #e11d3547;
+  box-shadow: 0 0 26px -12px #e11d35cc;
 }
 
 .canal-email:hover {
-  border-color: #e11d356b;
-  background: #e11d350f;
-  box-shadow: 0 16px 36px #e11d3524;
+  border-color: #e11d3599;
+  box-shadow: 0 0 36px -6px #e11d35cc;
 }
 
 .signature {
@@ -1063,6 +1085,16 @@ p {
   flex-direction: column;
   align-items: flex-end;
   gap: 10px;
+}
+
+.flutuante.escondido {
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+}
+
+.flutuante {
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 .fab {
@@ -1163,6 +1195,27 @@ p {
   box-shadow: 0 18px 40px #25d36666;
 }
 
+/* ----------------------- brilho dos quadros ----------------------- */
+
+.counts li,
+.device,
+.plano-card {
+  box-shadow: inset 0 1px 0 #ffffff0f, 0 0 0 1px #e11d3514,
+    0 0 26px -12px #e11d3566;
+}
+
+.counts li:hover,
+.device:hover,
+.plano-card:hover {
+  box-shadow: inset 0 1px 0 #ffffff1a, 0 0 0 1px #e11d3542,
+    0 0 34px -8px #e11d3599, 0 16px 40px #00000073;
+}
+
+.plano-card.destaque {
+  box-shadow: inset 0 1px 0 #ffffff1a, 0 0 0 1px #e11d3547,
+    0 0 40px -8px #e11d35a6, 0 18px 46px #00000080;
+}
+
 /* -------------------------- responsivo -------------------------- */
 
 @media (max-width: 1023px) {
@@ -1180,6 +1233,21 @@ p {
     margin: 0 auto;
   }
 
+  /* com as colunas empilhadas, o texto centralizado equilibra melhor */
+  .stage-copy {
+    text-align: center;
+  }
+
+  .stage-copy .lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .actions,
+  .chips {
+    justify-content: center;
+  }
+
   .columns {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -1191,9 +1259,7 @@ p {
   .devices {
     max-width: 620px;
   }
-
-  
-  }
+}
 
 @media (max-width: 719px) {
   :root {
@@ -1322,11 +1388,6 @@ p {
 
   
   
-  .contato-links {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-  }
-
   .flutuante {
     gap: 8px;
   }
@@ -1350,22 +1411,6 @@ p {
   .fab-whatsapp svg {
     width: 23px;
     height: 23px;
-  }
-
-  .canal {
-    padding: 15px;
-    gap: 12px;
-  }
-
-  .canal i {
-    width: 42px;
-    height: 42px;
-    border-radius: 11px;
-  }
-
-  .canal svg {
-    width: 21px;
-    height: 21px;
   }
 }
 

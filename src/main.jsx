@@ -485,15 +485,13 @@ function Contato() {
             className={'canal canal-' + c.chave}
             key={c.chave}
             href={c.href}
+            aria-label={c.nome + ': ' + c.detalhe}
             {...(c.externo
               ? { target: '_blank', rel: 'noopener noreferrer' }
               : {})}
           >
             <i aria-hidden="true">{c.icone}</i>
-            <span>
-              <strong>{c.nome}</strong>
-              <small>{c.detalhe}</small>
-            </span>
+            <span>{c.nome}</span>
           </a>
         ))}
       </div>
@@ -566,7 +564,24 @@ function App() {
     const onScroll = () => bar.classList.toggle('stuck', window.scrollY > 10);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    // some com o grupo flutuante quando a central de suporte aparece,
+    // senão os mesmos três ícones ficam duplicados na tela
+    let pararObservador = () => {};
+    const contato = root.current.querySelector('.contato');
+    const flutuante = root.current.querySelector('.flutuante');
+    if (contato && flutuante && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        ([e]) => flutuante.classList.toggle('escondido', e.isIntersecting),
+        { threshold: 0.2 }
+      );
+      io.observe(contato);
+      pararObservador = () => io.disconnect();
+    }
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      pararObservador();
+    };
   }, []);
 
   return (
