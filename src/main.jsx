@@ -3,13 +3,13 @@ import { createRoot } from 'react-dom/client';
 import './style.css';
 
 /* ==================================================================
-   DezConto
+   DezPratas
    Todas as informações comerciais abaixo vêm do site anterior.
    Nada de preço, catálogo ou compatibilidade foi criado aqui.
 ================================================================== */
 
 const WHATSAPP_PLANO =
-  'https://wa.me/5592981083928?text=Ol%C3%A1!%20Tenho%20interesse%20no%20plano%20mensal%20da%20DezConto%20de%20R%24%2010%2C00.%20Gostaria%20de%20saber%20como%20contratar.';
+  'https://wa.me/5592981083928?text=Ol%C3%A1!%20Tenho%20interesse%20no%20plano%20mensal%20da%20DezPratas%20de%20R%24%2010%2C00.%20Gostaria%20de%20saber%20como%20contratar.';
 const WHATSAPP_SUPORTE = 'https://wa.me/5592981083928';
 const TELEGRAM = 'https://t.me/hubblacke';
 const EMAIL = 'central@dezpratas.site';
@@ -139,7 +139,7 @@ function Topbar() {
   return (
     <header className="topbar">
       <a className="wordmark" href="#inicio">
-        <span className="dez">Dez</span>Conto
+        <span className="dez">Dez</span>Pratas
       </a>
       <nav>
         <a href="#catalogo">Catálogo</a>
@@ -208,7 +208,7 @@ function Stage() {
               <div className="showcase-frame">
                 <img
                   src={asset(APARELHOS)}
-                  alt="DezConto aberto em TV, notebook, celular e tablet"
+                  alt="DezPratas aberto em TV, notebook, celular e tablet"
                   width="1416"
                   height="971"
                   onError={(e) => {
@@ -359,7 +359,7 @@ function Dispositivos() {
       </div>
 
       <p className="fine wide">
-        A compatibilidade com a DezConto deve ser confirmada antes da assinatura.
+        A compatibilidade com a DezPratas deve ser confirmada antes da assinatura.
         Depende do modelo, do aplicativo e do formato de acesso. Alguns
         aplicativos podem cobrar licença própria.
       </p>
@@ -449,7 +449,7 @@ function Contato() {
       </div>
 
       <p className="signature" aria-hidden="true">
-        <span className="dez">Dez</span>Conto
+        <span className="dez">Dez</span>Pratas
       </p>
     </footer>
   );
