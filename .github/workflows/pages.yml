@@ -1,4 +1,4 @@
-name: Deploy BLACKE IPTV
+name: Deploy DezConto
 on:
   push:
     branches: [main]
