@@ -253,8 +253,7 @@ function Stage() {
           </h1>
 
           <p className="lead">
-            42.744 filmes, 6.914 séries e 2.485 canais ao vivo em 3 telas. Na
-            TV, no celular e no computador.
+            Teste grátis antes de assinar. Suporte direto no WhatsApp.
           </p>
 
           <div className="actions">
