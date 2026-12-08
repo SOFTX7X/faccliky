@@ -244,7 +244,7 @@ function Stage() {
         <div className="stage-copy">
           <p className="tag">
             <i aria-hidden="true" />
-            Filmes, séries e TV ao vivo
+            Teste grátis antes de assinar
           </p>
 
           <h1>
@@ -253,7 +253,7 @@ function Stage() {
           </h1>
 
           <p className="lead">
-            Sua série favorita, o jogo de domingo e o desenho das crianças.
+            O melhor do streaming e da TV ao vivo, direto na sua tela.
           </p>
 
           <div className="actions">
