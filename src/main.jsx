@@ -382,11 +382,7 @@ function Plano() {
         ))}
       </div>
 
-      <p className="fine wide">
-        Contratação pelo WhatsApp. Catálogo sujeito a atualização. O conteúdo
-        +18 é opcional, escolhido na contratação e liberado apenas para
-        maiores de 18 anos.
-      </p>
+      <p className="fine wide">Catálogo sujeito a atualização.</p>
     </section>
   );
 }
@@ -491,7 +487,6 @@ function Contato() {
               : {})}
           >
             <i aria-hidden="true">{c.icone}</i>
-            <span>{c.nome}</span>
           </a>
         ))}
       </div>
@@ -524,7 +519,6 @@ function Flutuante() {
           <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
           <path d="m3.5 7 8.5 6 8.5-6" />
         </svg>
-        <span>E-mail</span>
       </a>
 
       <a
@@ -537,7 +531,6 @@ function Flutuante() {
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm5.89 8.16-1.97 9.28c-.15.66-.54.82-1.09.51l-3-2.21-1.45 1.39c-.16.16-.29.29-.6.29l.21-3.06 5.57-5.03c.24-.21-.05-.33-.37-.12l-6.89 4.34-2.97-.93c-.65-.2-.66-.65.14-.96l11.6-4.47c.54-.2 1.01.13.82.97Z" />
         </svg>
-        <span>Telegram</span>
       </a>
 
       <a
