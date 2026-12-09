@@ -641,46 +641,84 @@ function App() {
     };
     const h1 = root.current.querySelector('h1');
     const h2s = [...root.current.querySelectorAll('h2')];
-    const escala = (el, partes) => {
+    const vaos = h1 ? [...h1.querySelectorAll('span')] : [];
+    const partesDe = (el) => (el === h1 && vaos.length ? vaos : [el]);
+
+    // Aplicar o tamanho calculado numa passada so nao basta: em navegador
+    // embutido (Instagram, Facebook) o WebView do Android aplica a escala
+    // de fonte do sistema por cima do que a pagina pede, entao o texto
+    // renderiza maior do que foi medido e estoura. Por isso aqui o tamanho
+    // e aplicado, medido de novo e corrigido ate caber de verdade.
+    const MIN = 16;
+    const ajustaUm = (el, teto, podeCrescer) => {
       el.style.fontSize = '';
-      const cabe = el.clientWidth - 1;
-      if (cabe <= 0) return null;
-      const base = parseFloat(getComputedStyle(el).fontSize);
-      const precisa = Math.max(...partes.map(larguraTexto));
-      if (!precisa) return null;
-      return (base * cabe) / precisa;
+      const cssPx = parseFloat(getComputedStyle(el).fontSize);
+      const limite = podeCrescer ? teto : Math.min(teto, cssPx);
+      let px = Math.min(limite, cssPx);
+      el.style.fontSize = px + 'px';
+      for (let i = 0; i < 6; i += 1) {
+        const cabe = el.clientWidth - 1;
+        const precisa = Math.max(...partesDe(el).map(larguraTexto));
+        if (cabe <= 0 || !precisa) return px;
+        const alvo = Math.min(limite, Math.max(MIN, Math.floor((px * cabe) / precisa)));
+        if (alvo === px) return px;
+        px = alvo;
+        el.style.fontSize = px + 'px';
+      }
+      return px;
     };
+    const transborda = (el) => larguraTexto(el) > el.clientWidth + 1;
     const ajustaTitulos = () => {
-      if (h1) {
-        const vaos = [...h1.querySelectorAll('span')];
-        const px = escala(h1, vaos.length ? vaos : [h1]);
-        // o titulo principal encosta nas duas pontas: encolhe e cresce
-        if (px) h1.style.fontSize = Math.min(120, Math.max(18, Math.floor(px))) + 'px';
-      }
-      // os h2 so encolhem, e todos para o mesmo tamanho, senao cada
-      // secao fica com um titulo de tamanho diferente
-      const medidas = h2s
-        .map((el) => {
-          const px = escala(el, [el]);
-          return px ? Math.min(px, parseFloat(getComputedStyle(el).fontSize)) : null;
-        })
-        .filter((n) => n);
-      if (medidas.length) {
-        const px = Math.max(18, Math.floor(Math.min(...medidas)));
-        h2s.forEach((el) => {
-          el.style.fontSize = px + 'px';
-        });
+      // o titulo principal encosta nas duas pontas: encolhe e cresce
+      if (h1) ajustaUm(h1, 120, true);
+      // os h2 recebem todos o mesmo tamanho, o do mais comprido, senao
+      // cada secao fica com um titulo de tamanho diferente
+      if (h2s.length) {
+        let px = Math.min(...h2s.map((el) => ajustaUm(el, 999, false)));
+        for (let i = 0; i < 6; i += 1) {
+          h2s.forEach((el) => {
+            el.style.fontSize = px + 'px';
+          });
+          if (px <= MIN || !h2s.some(transborda)) break;
+          px = Math.max(MIN, px - 1);
+        }
       }
     };
-    ajustaTitulos();
-    window.addEventListener('resize', ajustaTitulos);
+
+    // o ajuste roda de novo a cada motivo que possa mudar a largura ou o
+    // tamanho da fonte: carregamento, giro da tela, barra do navegador
+    document.documentElement.classList.add('js-fit');
+    let pedido = 0;
+    const reajusta = () => {
+      cancelAnimationFrame(pedido);
+      pedido = requestAnimationFrame(ajustaTitulos);
+    };
+    reajusta();
+    const relogios = [120, 400, 1200, 3000].map((ms) => setTimeout(reajusta, ms));
+    window.addEventListener('resize', reajusta);
+    window.addEventListener('orientationchange', reajusta);
+    window.addEventListener('load', reajusta);
+    const vv = window.visualViewport;
+    if (vv) vv.addEventListener('resize', reajusta);
+    let ro = null;
+    if (window.ResizeObserver) {
+      ro = new ResizeObserver(reajusta);
+      if (h1) ro.observe(h1);
+      if (h2s[0]) ro.observe(h2s[0]);
+    }
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(ajustaTitulos).catch(() => {});
+      document.fonts.ready.then(reajusta).catch(() => {});
     }
 
     return () => {
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', ajustaTitulos);
+      window.removeEventListener('resize', reajusta);
+      window.removeEventListener('orientationchange', reajusta);
+      window.removeEventListener('load', reajusta);
+      if (vv) vv.removeEventListener('resize', reajusta);
+      if (ro) ro.disconnect();
+      relogios.forEach(clearTimeout);
+      cancelAnimationFrame(pedido);
       pararObservador();
     };
   }, []);

@@ -66,6 +66,9 @@ h2 {
   font-weight: 900;
   letter-spacing: -0.012em;
   line-height: 1.1;
+}
+
+.js-fit h2 {
   white-space: nowrap;
 }
 
@@ -332,8 +335,11 @@ p {
 
 .stage-copy h1 span {
   display: block;
-  white-space: nowrap;
   overflow-wrap: normal;
+}
+
+.js-fit .stage-copy h1 span {
+  white-space: nowrap;
 }
 
 .stage-copy h1 .accent {
