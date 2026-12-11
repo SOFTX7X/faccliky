@@ -8,7 +8,7 @@ import './style.css';
    Nada de preço, catálogo ou compatibilidade foi criado aqui.
 ================================================================== */
 
-const WHATSAPP_NUM = '5592981083928';
+const WHATSAPP_NUM = '5592992408326';
 const WHATSAPP_PLANO =
   'https://wa.me/' +
   WHATSAPP_NUM +
@@ -40,7 +40,7 @@ const WHATSAPP_TESTE =
     'Olá! Gostaria de fazer o teste grátis da DezPratas antes de assinar.'
   );
 
-const WHATSAPP_SUPORTE = 'https://wa.me/5592981083928';
+const WHATSAPP_SUPORTE = 'https://wa.me/' + WHATSAPP_NUM;
 const TELEGRAM = 'https://t.me/DezPratas';
 const EMAIL = 'central@dezpratas.site';
 
@@ -477,7 +477,7 @@ function Contato() {
     {
       chave: 'whatsapp',
       nome: 'WhatsApp',
-      detalhe: '(92) 98108-3928',
+      detalhe: '(92) 99240-8326',
       href: WHATSAPP_SUPORTE,
       externo: true,
       icone: (
