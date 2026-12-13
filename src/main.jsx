@@ -139,6 +139,17 @@ const ITENS = [
   'Teste grátis',
 ];
 
+// prints de conversa com clientes, ja sem nome, telefone, CPF, chave
+// Pix, link de painel nem dado de acesso: tudo tapado com bloco solido
+const PROVAS = [
+  ['cliente-1', 'Cliente confirma que o acesso chegou e que já está pago'],
+  ['cliente-2', 'Cliente escolhe 3 telas e envia o comprovante'],
+  ['cliente-3', 'Cliente confirma o plano mensal de R$ 10,00'],
+  ['cliente-4', 'Pergunta sobre usar em outra TV, respondida com 3 aparelhos'],
+  ['cliente-5', 'Escolha das 3 telas e Pix de R$ 10,00 recebido'],
+  ['cliente-6', 'Envio do acesso logo após o pagamento'],
+];
+
 const DISPOSITIVOS = [
   ['tv', 'Smart TVs', 'Samsung (Tizen) e LG (webOS)'],
   ['tvplay', 'Android TV / Google TV', 'Modelos compatíveis de TCL, Sony e Philips'],
@@ -225,6 +236,7 @@ function Topbar() {
       <nav>
         <a href="#catalogo">Catálogo</a>
         <a href="#plano">Plano</a>
+        <a href="#clientes">Clientes</a>
         <a href="#dispositivos">Dispositivos</a>
         <a href="#contato">Contato</a>
       </nav>
@@ -442,6 +454,33 @@ function Plano() {
         ))}
       </div>
 
+    </section>
+  );
+}
+
+function Clientes() {
+  return (
+    <section className="clientes" id="clientes">
+      <Head label="Clientes" title="Quem já assina.">
+        Conversas reais de quem contratou. Dados pessoais apagados.
+      </Head>
+      <ul className="provas">
+        {PROVAS.map(([slug, alt]) => (
+          <li key={slug}>
+            <img
+              src={asset('images/' + slug + '.webp')}
+              alt={alt}
+              width="600"
+              height="800"
+              loading="lazy"
+              decoding="async"
+            />
+          </li>
+        ))}
+      </ul>
+      <p className="fine">
+        Nome, telefone, CPF e dados de acesso foram apagados das imagens.
+      </p>
     </section>
   );
 }
@@ -731,6 +770,7 @@ function App() {
         <Ticker />
         <Catalogo />
         <Plano />
+        <Clientes />
         <Dispositivos />
       </main>
       <Contato />

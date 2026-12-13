@@ -1,7 +1,7 @@
 /* ==================================================================
    BLACKE IPTV — folha única
    tokens · base · botões · topo · vitrine · faixa · catálogo ·
-   plano · dispositivos · contato · responsivo
+   plano · clientes · dispositivos · contato · responsivo
 ================================================================== */
 
 :root {
@@ -863,6 +863,37 @@ p {
   margin-top: auto;
 }
 
+/* --------------------------- clientes --------------------------- */
+.clientes {
+  padding: var(--gap-y) var(--pad);
+  text-align: center;
+}
+
+.provas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  max-width: var(--max);
+  margin: clamp(26px, 3.4vw, 42px) auto clamp(18px, 2vw, 26px);
+  padding: 0;
+  list-style: none;
+}
+
+.provas li {
+  border: 1px solid var(--hair);
+  background: #0e0e12;
+  box-shadow: inset 0 1px 0 #ffffff0f, 0 0 0 1px #e11d3514,
+    0 0 26px -12px #e11d3566;
+}
+
+.provas img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
 /* ------------------------- dispositivos ------------------------- */
 
 .dispositivos {
@@ -1273,6 +1304,30 @@ p {
 
   .counts small {
     display: none;
+  }
+
+  /* no celular, em duas colunas o print fica pequeno demais para ler.
+     vira uma fileira que se arrasta com o dedo, uma conversa por vez */
+  .provas {
+    display: flex;
+    grid-template-columns: none;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    margin-inline: calc(var(--pad) * -1);
+    padding-inline: var(--pad);
+  }
+
+  .provas::-webkit-scrollbar {
+    display: none;
+  }
+
+  .provas li {
+    flex: 0 0 76vw;
+    scroll-snap-align: center;
   }
 
   .devices {
