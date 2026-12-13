@@ -461,9 +461,7 @@ function Plano() {
 function Clientes() {
   return (
     <section className="clientes" id="clientes">
-      <Head label="Clientes" title="Quem já assina.">
-        Conversas reais de quem contratou. Dados pessoais apagados.
-      </Head>
+      <Head label="Clientes" title="Quem já assina." />
       <ul className="provas">
         {PROVAS.map(([slug, alt]) => (
           <li key={slug}>
@@ -478,9 +476,6 @@ function Clientes() {
           </li>
         ))}
       </ul>
-      <p className="fine">
-        Nome, telefone, CPF e dados de acesso foram apagados das imagens.
-      </p>
     </section>
   );
 }
