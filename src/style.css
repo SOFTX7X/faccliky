@@ -569,6 +569,8 @@ p {
 .catalogo .counts,
 .catalogo .fine.wide,
 .plano .head,
+.acervo .head,
+.clientes .head,
 .dispositivos .head {
   max-width: 880px;
   margin: 0 auto;
@@ -578,6 +580,8 @@ p {
 
 .catalogo .head .tag,
 .plano .head .tag,
+.acervo .head .tag,
+.clientes .head .tag,
 .dispositivos .head .tag {
   justify-content: center;
 }
@@ -861,6 +865,12 @@ p {
 
 .plano-card .btn {
   margin-top: auto;
+}
+
+/* ---------------------------- acervo ---------------------------- */
+.acervo {
+  padding: var(--gap-y) var(--pad);
+  text-align: center;
 }
 
 /* --------------------------- clientes --------------------------- */
