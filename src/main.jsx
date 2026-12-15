@@ -150,6 +150,15 @@ const PROVAS = [
   ['cliente-6', 'Envio do acesso logo após o pagamento'],
 ];
 
+const ACERVO = [
+  ['infantil', 'Desenhos e infantil', 'Para as crianças da casa'],
+  ['cinema', 'Filmes', 'Lançamentos e clássicos'],
+  ['serie', 'Séries', 'Temporadas completas'],
+  ['bola', 'Esporte ao vivo', 'Nos canais de esporte'],
+  ['antena', 'Notícias e TV aberta', 'Os canais do dia a dia'],
+  ['mais18', 'Conteúdo +18', 'Opcional: só entra se você pedir'],
+];
+
 const DISPOSITIVOS = [
   ['tv', 'Smart TVs', 'Samsung (Tizen) e LG (webOS)'],
   ['tvplay', 'Android TV / Google TV', 'Modelos compatíveis de TCL, Sony e Philips'],
@@ -235,6 +244,7 @@ function Topbar() {
       </a>
       <nav>
         <a href="#catalogo">Catálogo</a>
+        <a href="#acervo">Acervo</a>
         <a href="#plano">Plano</a>
         <a href="#clientes">Clientes</a>
         <a href="#dispositivos">Dispositivos</a>
@@ -476,6 +486,93 @@ function Clientes() {
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+function AcervoArt({ kind }) {
+  const base = {
+    viewBox: '0 0 48 36',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.6,
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+    'aria-hidden': 'true',
+  };
+  if (kind === 'infantil')
+    return (
+      <svg {...base}>
+        <path d="M17 3.5a8.5 8.5 0 0 1 11 11.5c-1.6 2.9-4 4.6-5.6 5.6" />
+        <ellipse cx="21" cy="12" rx="8.5" ry="9.5" />
+        <path d="m21 21.5 2 2.5h-4z" />
+        <path d="M21 24c0 3.5 5 3 5 6.5" />
+        <path d="M33 23.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11z" />
+      </svg>
+    );
+  if (kind === 'cinema')
+    return (
+      <svg {...base}>
+        <rect x="6" y="13" width="36" height="19" rx="1.6" />
+        <path d="M6 13 10 5l34 2-2 6" />
+        <path d="m16 6.2 3 6.4M26 7.4l3 6.4M36 8.6l3 6.4" />
+      </svg>
+    );
+  if (kind === 'serie')
+    return (
+      <svg {...base}>
+        <rect x="12" y="4" width="30" height="20" rx="2" />
+        <path d="M8 8v20a2 2 0 0 0 2 2h26" />
+        <path d="m23 10 8 4-8 4z" />
+      </svg>
+    );
+  if (kind === 'bola')
+    return (
+      <svg {...base}>
+        <circle cx="24" cy="18" r="13" />
+        <path d="m24 10 6.5 4.7-2.5 7.6h-8l-2.5-7.6z" />
+        <path d="M24 5v5M11.5 14.5l5 .2M36.5 14.5l-5 .2M16 30l4-7.7M32 30l-4-7.7" />
+      </svg>
+    );
+  if (kind === 'antena')
+    return (
+      <svg {...base}>
+        <rect x="8" y="16" width="32" height="16" rx="2" />
+        <path d="m19 15-5-9M29 15l5-9" />
+        <path d="M15 24h12" />
+        <path d="M33 24h.01" />
+      </svg>
+    );
+  return (
+    <svg {...base}>
+      <rect x="11" y="16" width="26" height="15" rx="2" />
+      <path d="M17 16v-4a7 7 0 0 1 14 0v4" />
+      <path d="M24 22v3" />
+    </svg>
+  );
+}
+
+function Acervo() {
+  return (
+    <section className="acervo" id="acervo">
+      <Head label="Para a família" title="Tem pra casa toda.">
+        52.143 filmes, séries e canais ao vivo no mesmo login.
+      </Head>
+
+      <div className="devices">
+        {ACERVO.map(([kind, name, detail]) => (
+          <article className="device" key={name}>
+            <AcervoArt kind={kind} />
+            <strong>{name}</strong>
+            <small>{detail}</small>
+          </article>
+        ))}
+      </div>
+
+      <p className="fine wide">
+        Essa lista é só um recorte. O catálogo completo é maior do que isso e
+        muda com o tempo.
+      </p>
     </section>
   );
 }
@@ -764,6 +861,7 @@ function App() {
         <Stage />
         <Ticker />
         <Catalogo />
+        <Acervo />
         <Plano />
         <Clientes />
         <Dispositivos />
