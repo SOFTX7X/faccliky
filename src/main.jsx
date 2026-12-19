@@ -1,11 +1,12 @@
-import React, { useLayoutEffect, useRef } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
 
 /* ==================================================================
    DezPratas
-   Todas as informações comerciais abaixo vêm do site anterior.
-   Nada de preço, catálogo ou compatibilidade foi criado aqui.
+   As informações do Next Play (plano básico) vêm do site anterior.
+   As do Blacke Premium vêm do painel e do que o dono passou:
+   planos, servidores, atualização diária e troca de servidor.
 ================================================================== */
 
 const WHATSAPP_NUM = '5592992408326';
@@ -18,18 +19,29 @@ const WHATSAPP_PLANO =
   );
 
 // cada cartão leva o nome e o preço do seu plano na mensagem
-const zapPlano = (p) =>
+const zapPlano = (p, linha) =>
   'https://wa.me/' +
   WHATSAPP_NUM +
   '?text=' +
   encodeURIComponent(
     'Olá! Tenho interesse no plano ' +
       p.nome +
+      ' ' +
+      linha.nome +
       ' da DezPratas (' +
       p.periodo +
-      ', 3 telas), de R$ ' +
+      (linha.telas ? ', 3 telas' : '') +
+      '), de R$ ' +
       p.preco +
       '. Gostaria de saber como contratar.'
+  );
+
+const WHATSAPP_PREMIUM =
+  'https://wa.me/' +
+  WHATSAPP_NUM +
+  '?text=' +
+  encodeURIComponent(
+    'Olá! Quero conhecer o Blacke Premium da DezPratas.'
   );
 
 const WHATSAPP_TESTE =
@@ -54,6 +66,8 @@ const CATALOGO = [
 ];
 
 const TICKER = [
+  'Novo: Blacke Premium',
+  '+10 servidores',
   '42.744 filmes',
   '6.914 séries',
   '2.485 canais ao vivo',
@@ -127,6 +141,37 @@ const PLANOS = [
   { nome: 'Anual', preco: '170,00', periodo: '12 meses de acesso' },
 ];
 
+const PLANOS_PREMIUM = [
+  { nome: 'Mensal', preco: '25,00', periodo: '1 mês de acesso', destaque: true },
+  { nome: 'Trimestral', preco: '75,00', periodo: '3 meses de acesso' },
+  { nome: 'Semestral', preco: '150,00', periodo: '6 meses de acesso' },
+  { nome: 'Anual', preco: '300,00', periodo: '12 meses de acesso' },
+];
+
+const ITENS_PREMIUM = [
+  '+10 servidores num acesso só',
+  'Troca de servidor na hora',
+  'Atualização todo dia',
+  'Lançamentos mais rápidos',
+  '+50.000 conteúdos',
+  'TV, celular e computador',
+  'Com ou sem conteúdo +18',
+];
+
+const SERVIDORES = ['Diamond', 'Fusion', 'Max', 'Safira', 'Rubi', 'Cyber'];
+
+const VANTAGENS = [
+  ['Troca na hora', 'Servidor em atualização ou manutenção? A gente muda o seu acesso para outro e você continua assistindo.'],
+  ['Atualização todo dia', 'Canais, filmes, séries, episódios e temporadas novas entram todos os dias.'],
+  ['Lançamentos mais rápidos', 'O que acabou de sair chega antes no catálogo.'],
+  ['Mais estrutura', 'Mais estável, mais organizado e com mais suporte.'],
+];
+
+
+const LINHAS = {
+  premium: { nome: 'Blacke Premium', planos: PLANOS_PREMIUM, itens: ITENS_PREMIUM, telas: false },
+  basico: { nome: 'Next Play', planos: PLANOS, itens: null, telas: true },
+};
 
 const ITENS = [
   '42.744 filmes',
@@ -243,10 +288,10 @@ function Topbar() {
         </picture>
       </a>
       <nav>
+        <a href="#premium">Premium</a>
         <a href="#catalogo">Catálogo</a>
         <a href="#acervo">Acervo</a>
         <a href="#plano">Plano</a>
-        <a href="#clientes">Clientes</a>
         <a href="#dispositivos">Dispositivos</a>
         <a href="#contato">Contato</a>
       </nav>
@@ -264,6 +309,14 @@ function Stage() {
 
       <div className="stage-grid">
         <div className="stage-copy">
+          <a className="novidade" href="#premium">
+            <b>Novo</b>
+            <span>Blacke Premium: +10 servidores</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+
           <p className="tag">
             <i aria-hidden="true" />
             Teste grátis antes de assinar
@@ -417,21 +470,162 @@ function Catalogo() {
   );
 }
 
-function Plano() {
+function Premium() {
+  return (
+    <section className="premium" id="premium">
+      <div className="premium-inner">
+        <div className="premium-copy">
+          <p className="tag">
+            <i aria-hidden="true" />
+            Novo na DezPratas
+          </p>
+          <h2>Blacke Premium.</h2>
+          <p className="lead">
+            Mais de 10 servidores num acesso só. Se um servidor entra em
+            atualização, a gente muda você para outro na hora.
+          </p>
+          <p className="premium-preco">
+            <small>a partir de</small>
+            <strong>R$ 25</strong>
+            <small>/mês</small>
+          </p>
+          <div className="actions">
+            <a className="btn btn-brand btn-lg" href="#plano" data-linha="premium">
+              Ver planos Premium
+            </a>
+            <a className="btn btn-quiet btn-lg" href={WHATSAPP_PREMIUM} target="_blank" rel="noopener noreferrer">
+              Tirar dúvida no WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div className="servidores">
+          <p className="servidores-titulo">Principais servidores</p>
+          <ul>
+            {SERVIDORES.map((nome) => (
+              <li key={nome}>
+                <i aria-hidden="true" />
+                <strong>{nome}</strong>
+                <small>Online</small>
+              </li>
+            ))}
+            <li className="mais">
+              <strong>E muito mais</strong>
+              <small>para a sua melhor experiência</small>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <ol className="vantagens">
+        {VANTAGENS.map(([t, d], k) => (
+          <li key={t}>
+            <span>{String(k + 1).padStart(2, '0')}</span>
+            <strong>{t}</strong>
+            <small>{d}</small>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function Comparar() {
+  const premium = [
+    ['A partir de R$ 25,00 por mês', true],
+    ['+10 servidores num acesso só', true],
+    ['Em atualização? Troca de servidor na hora', true],
+    ['Atualização todo dia', true],
+    ['Lançamentos mais rápidos', true],
+    ['+50.000 conteúdos', true],
+    ['Mais estável, organizado e com mais suporte', true],
+  ];
+  const basico = [
+    ['R$ 10,00 por mês', true],
+    ['3 telas no mesmo login', true],
+    ['1 servidor', null],
+    ['Em atualização? É preciso esperar terminar', false],
+    ['Lançamentos podem demorar um pouco a subir', false],
+  ];
+  const linha = (lista) => (
+    <ul>
+      {lista.map(([t, ok]) => (
+        <li key={t} className={ok === true ? 'ok' : ok === false ? 'nao' : 'neutro'}>
+          <i aria-hidden="true" />
+          {t}
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <section className="comparar" id="comparar">
+      <Head label="Compare" title="Compare e escolha.">
+        O Next Play é o básico que funciona. O Blacke Premium é a experiência completa.
+      </Head>
+
+      <div className="comparar-grade">
+        <article className="comparar-card topo">
+          <span className="selo">Recomendado</span>
+          <p className="comparar-tipo">Completo</p>
+          <h3>Blacke Premium</h3>
+          {linha(premium)}
+          <a className="btn btn-brand btn-full" href="#plano" data-linha="premium">
+            Ver planos Premium
+          </a>
+        </article>
+
+        <article className="comparar-card">
+          <p className="comparar-tipo">Básico</p>
+          <h3>Next Play</h3>
+          {linha(basico)}
+          <a className="btn btn-quiet btn-full" href="#plano" data-linha="basico">
+            Ver planos Next Play
+          </a>
+        </article>
+      </div>
+    </section>
+  );
+}
+
+function Plano({ linha, setLinha }) {
+  const L = LINHAS[linha];
+  const itens = L.itens || ITENS;
   return (
     <section className="plano" id="plano">
       <Head label="Assinatura" title="Escolha o seu plano.">
         Teste grátis antes de decidir. Contratação pelo WhatsApp.
       </Head>
 
-      <div
-        className="planos"
-        style={{ '--n': Math.min(PLANOS.length, 4) }}
-      >
-        {PLANOS.map((p) => (
+      <div className="abas" role="tablist" aria-label="Linha de planos">
+        {Object.entries(LINHAS).map(([k, v]) => (
+          <button
+            key={k}
+            type="button"
+            role="tab"
+            aria-selected={linha === k}
+            className={'aba' + (linha === k ? ' ativa' : '')}
+            onClick={() => setLinha(k)}
+          >
+            {v.nome}
+            <small>{k === 'premium' ? 'a partir de R$ 25' : 'a partir de R$ 10'}</small>
+          </button>
+        ))}
+      </div>
+
+      <ul className="plano-inclui" aria-label={'Incluso no ' + L.nome}>
+        {itens.map((item) => (
+          <li key={item}>
+            <i aria-hidden="true" />
+            {item}
+          </li>
+        ))}
+      </ul>
+
+      <div className="planos" style={{ '--n': Math.min(L.planos.length, 4) }}>
+        {L.planos.map((p) => (
           <article
             className={'plano-card' + (p.destaque ? ' destaque' : '')}
-            key={p.nome}
+            key={linha + p.nome}
           >
             {p.destaque ? <span className="selo">Mais escolhido</span> : null}
 
@@ -443,18 +637,9 @@ function Plano() {
             </p>
             <p className="period">{p.periodo}</p>
 
-            <ul className="plano-itens">
-              {ITENS.map((item) => (
-                <li key={item}>
-                  <i aria-hidden="true" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-
             <a
               className="btn btn-brand btn-full"
-              href={zapPlano(p)}
+              href={zapPlano(p, L)}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -464,6 +649,11 @@ function Plano() {
         ))}
       </div>
 
+      <p className="fine wide">
+        {linha === 'premium'
+          ? 'Blacke Premium: mais de 10 servidores. Se um entra em atualização, o acesso é movido para outro.'
+          : 'Next Play: plano básico com 1 servidor e 3 telas no mesmo login.'}
+      </p>
     </section>
   );
 }
@@ -741,6 +931,13 @@ function Flutuante() {
 
 function App() {
   const root = useRef(null);
+  const [linha, setLinha] = useState('premium');
+
+  // botoes "Ver planos Premium / Next Play" abrem a aba certa
+  const escolheLinha = (e) => {
+    const a = e.target.closest && e.target.closest('[data-linha]');
+    if (a) setLinha(a.getAttribute('data-linha'));
+  };
 
   useLayoutEffect(() => {
     const bar = root.current.querySelector('.topbar');
@@ -855,14 +1052,16 @@ function App() {
   }, []);
 
   return (
-    <div className="page" ref={root}>
+    <div className="page" ref={root} onClick={escolheLinha}>
       <Topbar />
       <main>
         <Stage />
         <Ticker />
+        <Premium />
+        <Comparar />
         <Catalogo />
         <Acervo />
-        <Plano />
+        <Plano linha={linha} setLinha={setLinha} />
         <Clientes />
         <Dispositivos />
       </main>
