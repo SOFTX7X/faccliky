@@ -2142,28 +2142,20 @@ img {
 }
 
 /* ========================= logo de Natal =========================
-   A logo com gorro e cachecol entra grande no começo da página, onde
-   dá para ler o nome inteiro. O cabeçalho continua com a logo limpa.
+   O gorro fica dentro da barra e o nome DEZPRATAS no meio dela; só a
+   ponta do cachecol passa um pouco para baixo, como enfeite.
 ================================================================= */
 
-.natal-logo {
-  display: block;
-  line-height: 0;
-  margin: -8px 0 22px -6px;
+.wordmark img.logo-natal {
+  height: 85px;
+  transform: translateY(8.5px);
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px #00000099);
 }
 
-.natal-logo img {
-  width: min(400px, 100%);
-  height: auto;
-  filter: drop-shadow(0 14px 28px #00000099);
-}
-
-@media (max-width: 1119px) {
-  .natal-logo {
-    margin: -8px auto 18px;
-  }
-
-  .natal-logo img {
-    width: min(320px, 82vw);
+@media (max-width: 719px) {
+  .wordmark img.logo-natal {
+    height: 74px;
+    transform: translateY(7px);
   }
 }

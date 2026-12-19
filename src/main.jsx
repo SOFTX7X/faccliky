@@ -284,8 +284,14 @@ function Topbar() {
     <header className="topbar">
       <a className="wordmark" href="#inicio" aria-label="DezPratas">
         <picture>
-          <source srcSet={asset(LOGO + '.webp')} type="image/webp" />
-          <img src={asset(LOGO + '.png')} alt="DezPratas" width="867" height="139" />
+          <source srcSet={asset(LOGO_NATAL + '.webp')} type="image/webp" />
+          <img
+            className="logo-natal"
+            src={asset(LOGO_NATAL + '.png')}
+            alt="DezPratas"
+            width="538"
+            height="240"
+          />
         </picture>
       </a>
       <nav>
@@ -310,16 +316,6 @@ function Stage() {
 
       <div className="stage-grid">
         <div className="stage-copy">
-          <picture className="natal-logo">
-            <source srcSet={asset(LOGO_NATAL + '.webp')} type="image/webp" />
-            <img
-              src={asset(LOGO_NATAL + '.png')}
-              alt="DezPratas, especial de Natal"
-              width="538"
-              height="240"
-            />
-          </picture>
-
           <a className="novidade" href="#premium">
             <b>Novo</b>
             <span>Blacke Premium: +10 servidores</span>
