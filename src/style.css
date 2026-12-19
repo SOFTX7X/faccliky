@@ -3108,3 +3108,28 @@ body,
   .planos .plano-card.extra { order: 0; }
   .planos .plano-card:nth-child(1) { order: -1; }
 }
+
+/* faixa de Ano Novo: dourado sobre preto */
+.ano-novo-faixa {
+  background:
+    repeating-linear-gradient(135deg, #ffffff0a 0 10px, transparent 10px 20px),
+    linear-gradient(90deg, #7a5a12, #d4a017 50%, #7a5a12);
+  color: #1a1203;
+}
+
+.ano-novo-faixa strong {
+  color: #1a1203;
+}
+
+.ano-novo-faixa em {
+  color: #3b2a06;
+}
+
+.ano-novo-faixa em::before {
+  color: #3b2a0699;
+}
+
+.ano-novo-faixa a {
+  background: #000;
+  color: #f5c542;
+}

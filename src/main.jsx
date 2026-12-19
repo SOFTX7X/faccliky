@@ -58,6 +58,18 @@ const WHATSAPP_SUPORTE = 'https://wa.me/' + WHATSAPP_NUM;
    meia-noite no horário de quem abre o site). Depois disso a logo, a
    faixa, a neve, o selo e a seção de fim de ano somem sem mexer aqui. */
 const NATAL = Date.now() < new Date(2027, 0, 1).getTime();
+
+/* Ano Novo: de 1º a 7 de janeiro (até 8/1 à meia-noite) entra a faixa
+   de Réveillon e o título do início muda. Depois some sozinho. */
+const ANO_NOVO =
+  !NATAL &&
+  Date.now() >= new Date(2027, 0, 1).getTime() &&
+  Date.now() < new Date(2027, 0, 8).getTime();
+const WHATSAPP_ANO_NOVO =
+  'https://wa.me/' +
+  WHATSAPP_NUM +
+  '?text=' +
+  encodeURIComponent('Olá! Vim pelo site da DezPratas e quero começar 2027 com um plano.');
 const WHATSAPP_NATAL =
   'https://wa.me/' +
   WHATSAPP_NUM +
@@ -366,7 +378,7 @@ function Stage() {
       <div className="stage-grid">
         <div className="stage-copy">
           <h1>
-            <span>{NATAL ? 'Seu Natal com tudo' : 'Assista tudo'}</span>
+            <span>{NATAL ? 'Seu Natal com tudo' : ANO_NOVO ? 'Comece 2027 com tudo' : 'Assista tudo'}</span>
             <span className="accent">por R$ 10,00.</span>
           </h1>
 
@@ -446,6 +458,22 @@ function FaixaNatal() {
         <em>Teste grátis e assine pelo WhatsApp</em>
       </p>
       <a href={WHATSAPP_NATAL} target="_blank" rel="noopener noreferrer">
+        Falar agora
+      </a>
+    </div>
+  );
+}
+
+/* Faixa de Ano Novo, mesmo lugar da de Natal, em dourado */
+function FaixaAnoNovo() {
+  return (
+    <div className="natal-faixa ano-novo-faixa">
+      <p>
+        <span aria-hidden="true">✨</span>
+        <strong>Feliz 2027</strong>
+        <em>Comece o ano com DezPratas</em>
+      </p>
+      <a href={WHATSAPP_ANO_NOVO} target="_blank" rel="noopener noreferrer">
         Falar agora
       </a>
     </div>
@@ -1284,6 +1312,7 @@ function App() {
   return (
     <div className="page" ref={root} onClick={escolheLinha}>
       {NATAL ? <FaixaNatal /> : null}
+      {ANO_NOVO ? <FaixaAnoNovo /> : null}
       <Topbar />
       <main>
         <Stage />
