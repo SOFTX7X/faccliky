@@ -154,10 +154,10 @@ const POSTERS = [
 ];
 
 const PLANOS = [
-  { nome: 'Mensal', preco: '10,00', periodo: '1 mês de acesso', destaque: true },
-  { nome: 'Trimestral', preco: '55,00', periodo: '3 meses de acesso' },
-  { nome: 'Semestral', preco: '75,00', periodo: '6 meses de acesso' },
-  { nome: 'Anual', preco: '170,00', periodo: '12 meses de acesso' },
+  { nome: 'Mensal', preco: '10,00', periodo: '1 mês de acesso', destaque: true, meses: 1 },
+  { nome: 'Trimestral', preco: '55,00', periodo: '3 meses de acesso', meses: 3 },
+  { nome: 'Semestral', preco: '75,00', periodo: '6 meses de acesso', meses: 6 },
+  { nome: 'Anual', preco: '170,00', periodo: '12 meses de acesso', meses: 12 },
 ];
 
 const PLANOS_PREMIUM = [
@@ -187,9 +187,14 @@ const VANTAGENS = [
 ];
 
 
+/* Preço normal do Next Play, informado pelo dono: R$ 30,00 por mês.
+   O cartão mostra esse valor riscado e quanto o cliente economiza. */
+const NEXT_PLAY_CHEIO_MES = 30;
+const reais = (n) => n.toFixed(2).replace('.', ',');
+
 const LINHAS = {
   premium: { nome: 'Blacke Premium', planos: PLANOS_PREMIUM, itens: ITENS_PREMIUM, telas: false },
-  basico: { nome: 'Next Play', planos: PLANOS, itens: null, telas: true },
+  basico: { nome: 'Next Play', planos: PLANOS, itens: null, telas: true, cheioMes: NEXT_PLAY_CHEIO_MES },
 };
 
 const ITENS = [
@@ -734,7 +739,7 @@ function Comparar() {
     ['Mais estável, organizado e com mais suporte', true],
   ];
   const basico = [
-    ['R$ 10,00 por mês', true],
+    ['R$ 10,00 por mês (normal R$ 30,00)', true],
     ['3 telas no mesmo login', true],
     ['1 servidor', null],
     ['Em atualização? É preciso esperar terminar', false],
@@ -817,12 +822,22 @@ function Plano({ linha, setLinha }) {
             ) : null}
 
             <span className="plano-nome">{p.nome}</span>
+            {L.cheioMes && p.meses ? (
+              <p className="de-preco">
+                de <s>R$ {reais(L.cheioMes * p.meses)}</s> por
+              </p>
+            ) : null}
             <p className="amount">
               <small>R$</small>
               {p.preco.split(',')[0]}
               <em>,{p.preco.split(',')[1]}</em>
             </p>
             <p className="period">{p.periodo}</p>
+            {L.cheioMes && p.meses ? (
+              <p className="economia">
+                Economize R$ {reais(L.cheioMes * p.meses - parseFloat(p.preco.replace(',', '.')))}
+              </p>
+            ) : null}
 
             <ul className="plano-itens">
               {itens.map((item) => (
@@ -848,7 +863,7 @@ function Plano({ linha, setLinha }) {
       <p className="fine wide">
         {linha === 'premium'
           ? 'Blacke Premium: mais de 10 servidores. Se um entra em atualização, o acesso é movido para outro.'
-          : 'Next Play: plano básico com 1 servidor e 3 telas no mesmo login.'}
+          : 'Next Play: preço normal de R$ 30,00 por mês. Aqui sai por bem menos, com 1 servidor e 3 telas no mesmo login.'}
       </p>
     </section>
   );
