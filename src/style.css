@@ -3527,3 +3527,74 @@ body,
 }
 .stage-plano-info + .stage-plano-info { margin-top: -3px; }
 .stage-plano.top .stage-plano-info { color: #d8d8de; }
+
+/* ---------- canais: WhatsApp e Telegram ---------- */
+.canais {
+  padding: var(--gap-y) var(--pad);
+  text-align: center;
+  background: #000;
+}
+.canais .head .tag { justify-content: center; }
+.canais-grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 860px;
+  margin: clamp(26px, 3.4vw, 42px) auto 0;
+}
+.canal-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 26px 24px 24px;
+  border: 1px solid #ffffff1f;
+  border-radius: var(--r-lg);
+  background: #0e0e11;
+  text-align: left;
+  box-shadow: var(--sombra);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.canal-card:hover { transform: translateY(-3px); }
+.canal-card.zap:hover { border-color: #25d36680; }
+.canal-card.tg:hover { border-color: #2aabee80; }
+.canal-icone {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 6px;
+  border-radius: 14px;
+}
+.canal-icone svg { width: 26px; height: 26px; }
+.zap .canal-icone { background: #25d3661f; color: #25d366; }
+.tg .canal-icone { background: #2aabee1f; color: #2aabee; }
+.canal-tipo {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+.canal-card strong {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--text);
+}
+.canal-texto {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.canal-btn {
+  margin-top: auto;
+  color: #fff;
+}
+.canal-card .canal-btn { margin-top: 14px; }
+.zap .canal-btn { background: #1faa52; }
+.tg .canal-btn { background: #2290d0; }
+@media (max-width: 719px) {
+  .canais-grade { grid-template-columns: 1fr; }
+}
+.canais .head { max-width: 880px; margin: 0 auto; text-align: center; }
+.canais { scroll-margin-top: var(--bar); }

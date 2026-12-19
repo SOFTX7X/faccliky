@@ -93,6 +93,8 @@ const FIM_DE_ANO = [
   ['um-filme-minecraft', 'Um Filme Minecraft'],
 ];
 const TELEGRAM = 'https://t.me/DezPratas';
+const CANAL_WHATSAPP = 'https://whatsapp.com/channel/0029Vb9HNkz1SWtA1DV8ke1c';
+const GRUPO_TELEGRAM = 'https://t.me/+HFQQ0NJ3KuFmMzcx';
 const EMAIL = 'central@dezpratas.site';
 
 const APARELHOS = 'images/aparelhos';
@@ -1071,6 +1073,37 @@ function Clientes() {
   );
 }
 
+/* Canal de novidades no WhatsApp e grupo de clientes no Telegram */
+function Canais() {
+  return (
+    <section className="canais" id="canais">
+      <Head label="Comunidade" title="Fique por dentro.">
+        Acompanhe as novidades da DezPratas e, se já é cliente, entre no nosso grupo.
+      </Head>
+      <div className="canais-grade">
+        <a className="canal-card zap" href={CANAL_WHATSAPP} target="_blank" rel="noopener noreferrer">
+          <span className="canal-icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35M12 21.75a9.75 9.75 0 0 1-4.97-1.36l-.36-.21-3.7.97.99-3.6-.23-.37A9.75 9.75 0 1 1 12 21.75M20.52 3.48A11.96 11.96 0 0 0 12 0C5.39 0 .01 5.38 0 12c0 2.12.55 4.18 1.6 6L0 24l6.14-1.61A12 12 0 0 0 12 23.88C18.62 23.88 24 18.5 24 11.88c0-3.2-1.25-6.21-3.48-8.4" /></svg>
+          </span>
+          <span className="canal-tipo">Canal no WhatsApp</span>
+          <strong>DEZ&#123;NOVIDADES&#125;</strong>
+          <span className="canal-texto">Novidades e avisos da DezPratas, direto no seu WhatsApp.</span>
+          <span className="btn btn-sm canal-btn">Seguir canal</span>
+        </a>
+        <a className="canal-card tg" href={GRUPO_TELEGRAM} target="_blank" rel="noopener noreferrer">
+          <span className="canal-icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm5.89 8.16-1.97 9.28c-.15.66-.54.82-1.09.51l-3-2.21-1.45 1.39c-.16.16-.29.29-.6.29l.21-3.06 5.57-5.03c.24-.21-.05-.33-.37-.12l-6.89 4.34-2.97-.93c-.65-.2-.66-.65.14-.96l11.6-4.47c.54-.2 1.01.13.82.97Z" /></svg>
+          </span>
+          <span className="canal-tipo">Grupo no Telegram</span>
+          <strong>Grupo de clientes</strong>
+          <span className="canal-texto">Espaço para quem já assina mandar mensagem e falar com a gente.</span>
+          <span className="btn btn-sm canal-btn">Entrar no grupo</span>
+        </a>
+      </div>
+    </section>
+  );
+}
+
 function AcervoArt({ kind }) {
   const base = {
     viewBox: '0 0 48 36',
@@ -1358,7 +1391,9 @@ function App() {
     const a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     const href = a.getAttribute('href') || '';
-    const canal = href.includes('wa.me')
+    const canal = href.includes('whatsapp.com/channel')
+      ? 'Canal WhatsApp'
+      : href.includes('wa.me')
       ? 'WhatsApp'
       : href.includes('t.me')
         ? 'Telegram'
@@ -1531,6 +1566,7 @@ function App() {
         <Plano linha={linha} setLinha={setLinha} />
         <Passos />
         <Clientes />
+        <Canais />
         <Dispositivos />
         <Duvidas />
       </main>
