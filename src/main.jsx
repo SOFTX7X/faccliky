@@ -240,12 +240,20 @@ const ITENS = [
 // prints de conversa com clientes, ja sem nome, telefone, CPF, chave
 // Pix, link de painel nem dado de acesso: tudo tapado com bloco solido
 const PROVAS = [
-  ['cliente-1', 'Cliente confirma que o acesso chegou e que já está pago'],
-  ['cliente-2', 'Cliente escolhe 3 telas e envia o comprovante'],
-  ['cliente-3', 'Cliente confirma o plano mensal de R$ 10,00'],
-  ['cliente-4', 'Pergunta sobre usar em outra TV, respondida com 3 aparelhos'],
-  ['cliente-5', 'Escolha das 3 telas e Pix de R$ 10,00 recebido'],
-  ['cliente-6', 'Envio do acesso logo após o pagamento'],
+  ['cliente-1', 'Chave Pix enviada e login liberado logo após o pagamento'],
+  ['cliente-2', 'Cliente envia o comprovante e confirma que já está pago'],
+  ['cliente-3', 'Cliente pergunta sobre outra TV: até 3 aparelhos ao mesmo tempo'],
+  ['cliente-4', 'Plano renovado com sucesso'],
+  ['cliente-5', 'Pix recebido e renovação confirmada'],
+  ['cliente-6', 'Cliente fecha o plano mensal e já paga'],
+  ['cliente-7', 'Novo cliente paga e o login já fica ativo'],
+  ['cliente-8', 'Cliente escolhe 3 telas e paga'],
+  ['cliente-9', 'Cliente renova e continua usando o mesmo login'],
+  ['cliente-10', 'Comprovante recebido e renovação confirmada'],
+  ['cliente-11', 'Cliente confere o nome do recebedor e paga'],
+  ['cliente-12', 'Cliente fecha o plano e manda o comprovante'],
+  ['cliente-13', 'Cliente renova do mesmo jeito de antes'],
+  ['cliente-14', 'Cliente decide assinar e recebe o login após o Pix'],
 ];
 
 const ACERVO = [
@@ -920,23 +928,36 @@ function Plano({ linha, setLinha }) {
 }
 
 function Clientes() {
+  const trilho = React.useRef(null);
+  const anda = (dir) => {
+    const el = trilho.current;
+    if (!el) return;
+    const item = el.querySelector('li');
+    const passo = item ? item.getBoundingClientRect().width + 14 : 300;
+    el.scrollBy({ left: dir * passo * 2, behavior: 'smooth' });
+  };
   return (
     <section className="clientes" id="clientes">
       <Head label="Clientes" title="Quem já assina." />
-      <ul className="provas">
-        {PROVAS.map(([slug, alt]) => (
-          <li key={slug}>
-            <img
-              src={asset('images/' + slug + '.webp')}
-              alt={alt}
-              width="600"
-              height="800"
-              loading="lazy"
-              decoding="async"
-            />
-          </li>
-        ))}
-      </ul>
+      <div className="provas-wrap">
+        <button type="button" className="provas-seta esq" aria-label="Anteriores" onClick={() => anda(-1)}>‹</button>
+        <ul className="provas" ref={trilho}>
+          {PROVAS.map(([slug, alt]) => (
+            <li key={slug}>
+              <img
+                src={asset('images/' + slug + '.webp')}
+                alt={alt}
+                width="540"
+                height="986"
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+          ))}
+        </ul>
+        <button type="button" className="provas-seta dir" aria-label="Próximos" onClick={() => anda(1)}>›</button>
+      </div>
+      <p className="fine">Conversas reais com clientes. Nomes, fotos e dados de pagamento foram escondidos.</p>
     </section>
   );
 }

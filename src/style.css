@@ -3133,3 +3133,61 @@ body,
   background: #000;
   color: #f5c542;
 }
+
+/* ---------- clientes: faixa deslizante com os prints ---------- */
+.provas-wrap {
+  position: relative;
+  max-width: var(--max);
+  margin: clamp(26px, 3.4vw, 42px) auto clamp(14px, 1.6vw, 20px);
+}
+.clientes .provas {
+  display: flex;
+  gap: 14px;
+  margin: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 2px 2px 6px;
+}
+.clientes .provas::-webkit-scrollbar { display: none; }
+.clientes .provas li {
+  flex: 0 0 calc((100% - 14px * 3) / 4);
+  scroll-snap-align: start;
+}
+.clientes .provas img {
+  aspect-ratio: 540 / 986;
+  object-fit: cover;
+}
+.provas-seta {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  margin-top: -23px;
+  border: 1px solid #ffffff2e;
+  border-radius: 50%;
+  background: #000000d9;
+  color: #fff;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--sombra);
+}
+.provas-seta:hover { background: var(--brand, #e11d35); border-color: transparent; }
+.provas-seta.esq { left: -22px; }
+.provas-seta.dir { right: -22px; }
+@media (max-width: 900px) {
+  .clientes .provas li { flex-basis: calc((100% - 14px * 2) / 3); }
+}
+@media (max-width: 720px) {
+  .provas-seta { display: none; }
+  .clientes .provas {
+    gap: 12px;
+    margin-inline: calc(var(--pad) * -1);
+    padding-inline: var(--pad);
+    scroll-padding-inline: var(--pad);
+  }
+  .clientes .provas li { flex: 0 0 72vw; scroll-snap-align: center; }
+}
