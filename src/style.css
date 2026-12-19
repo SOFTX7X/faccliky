@@ -1933,3 +1933,163 @@ p {
     font-size: 11.5px;
   }
 }
+
+/* ======================= cantos e acabamento =======================
+   Cantos arredondados em tudo, com três tamanhos fixos, e sombras
+   discretas no lugar do brilho vermelho em volta dos quadros.
+=================================================================== */
+
+:root {
+  --r-sm: 10px;
+  --r: 16px;
+  --r-lg: 22px;
+  --sombra: inset 0 1px 0 #ffffff0d, 0 18px 40px -26px #000000cc;
+  --sombra-alta: inset 0 1px 0 #ffffff14, 0 24px 50px -24px #000000e6;
+}
+
+.btn,
+.btn-sm,
+.btn-lg {
+  border-radius: 12px;
+}
+
+.btn-brand {
+  background: var(--brand);
+  box-shadow: 0 8px 22px -10px #e11d3599;
+}
+
+.btn-brand:hover {
+  background: #ee2440;
+  box-shadow: 0 12px 28px -10px #e11d35b3;
+}
+
+.tag i,
+.ticker-track i {
+  border-radius: 50%;
+}
+
+.device,
+.plano-card,
+.vantagens li,
+.comparar-card,
+.servidores {
+  border-radius: var(--r-lg);
+  box-shadow: var(--sombra);
+}
+
+.device:hover,
+.plano-card:hover {
+  box-shadow: var(--sombra-alta);
+  border-color: #ffffff33;
+}
+
+.plano-card.destaque {
+  border-color: #e11d3599;
+  box-shadow: var(--sombra-alta);
+}
+
+.comparar-card.topo {
+  border-width: 1.5px;
+}
+
+.vantagens li {
+  border-top: 1px solid var(--hair);
+  position: relative;
+  overflow: hidden;
+}
+
+.vantagens li::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--brand);
+}
+
+.servidores li,
+.plano-inclui li {
+  border-radius: var(--r-sm);
+}
+
+.servidores li.mais {
+  border-radius: var(--r);
+}
+
+.servidores li i {
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #25d3661f;
+}
+
+.plano-inclui li {
+  border-radius: 999px;
+}
+
+.plano-itens i,
+.plano-inclui i,
+.comparar-card li i {
+  border-radius: 6px;
+}
+
+.selo,
+.novidade,
+.novidade b {
+  border-radius: 999px;
+}
+
+.abas {
+  padding: 5px;
+  gap: 5px;
+  border-radius: 16px;
+  background: #ffffff08;
+}
+
+.aba {
+  border-radius: 11px;
+}
+
+.faixa figure {
+  border-radius: 12px;
+}
+
+.provas li {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+
+.showcase-frame {
+  border-radius: var(--r-lg);
+}
+
+.canal {
+  border-radius: 20px;
+  box-shadow: var(--sombra);
+}
+
+.canal-whatsapp,
+.canal-telegram,
+.canal-email,
+.canal-whatsapp:hover,
+.canal-telegram:hover,
+.canal-email:hover {
+  box-shadow: var(--sombra);
+}
+
+.fab {
+  border-radius: 14px;
+}
+
+.fab-whatsapp {
+  border-radius: 999px;
+  background: #22c55e;
+  box-shadow: 0 10px 26px -10px #000000b3;
+}
+
+.fab-whatsapp:hover {
+  background: #2bd46a;
+  box-shadow: 0 14px 30px -10px #000000cc;
+}
+
+.topbar .btn-sm {
+  border-radius: 10px;
+}
