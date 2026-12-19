@@ -103,13 +103,6 @@ const TICKER = [
   'Teste grátis',
 ];
 
-const CHIPS = [
-  ['R$ 10,00', 'a partir de'],
-  ['4 planos', 'de 1 a 12 meses'],
-  ['3 telas', '1 login'],
-  ['Até 4K', 'HD e Full HD'],
-];
-
 const POSTERS = [
   ['rio-do-terror', 'O Rio do Terror'],
   ['o-protetor', 'O Protetor'],
@@ -351,37 +344,26 @@ function Stage() {
 
       <div className="stage-grid">
         <div className="stage-copy">
-          <a className="novidade" href="#premium">
-            <b>Novo</b>
-            <span>Blacke Premium: +10 servidores</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-          </a>
-
           <h1>
-            <span>Assista tudo</span>
+            <span>{NATAL ? 'Seu Natal com tudo' : 'Assista tudo'}</span>
             <span className="accent">por R$ 10,00.</span>
           </h1>
 
-          <p className="lead">
-            Direto na sua tela.
+          <p className="lead stage-lead">
+            Filmes, séries e canais ao vivo na TV, no celular e no computador.
           </p>
 
-          <div className="actions">
+          <div className="actions stage-actions">
             <a
               className="btn btn-brand btn-lg"
               href={WHATSAPP_PLANO}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Assinar a partir de R$ 10,00
-            </a>
-            <a className="btn btn-quiet btn-lg" href="#plano">
-              Ver planos
+              Assinar agora
             </a>
             <a
-              className="btn btn-teste btn-lg"
+              className="btn btn-quiet btn-lg"
               href={WHATSAPP_TESTE}
               target="_blank"
               rel="noopener noreferrer"
@@ -390,14 +372,17 @@ function Stage() {
             </a>
           </div>
 
-          <ul className="chips">
-            {CHIPS.map(([v, l]) => (
-              <li key={v}>
-                <strong>{v}</strong>
-                <small>{l}</small>
-              </li>
-            ))}
+          <ul className="stage-checks">
+            <li>Teste grátis</li>
+            <li>3 telas</li>
+            <li>Até 4K</li>
           </ul>
+
+          <a className="stage-premium" href="#premium">
+            <b>Novo</b>
+            Blacke Premium com +10 servidores
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
 
         <div className="stage-rig">

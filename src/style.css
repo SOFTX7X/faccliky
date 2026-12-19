@@ -2669,3 +2669,174 @@ img {
     scroll-padding-inline: var(--pad);
   }
 }
+
+/* ===================== fundo único, preto sólido =====================
+   A página inteira usa o mesmo preto, sem bolinhas, sem brilho atrás
+   das telas e sem troca de cor entre uma seção e outra.
+===================================================================== */
+
+:root {
+  --ink: #000;
+  --ink-2: #000;
+}
+
+html,
+body,
+.page {
+  background: #000;
+}
+
+.page::before,
+.stage::before,
+.stage::after,
+.stage-aura,
+.showcase-glow {
+  display: none;
+}
+
+.topbar,
+.topbar.stuck,
+.ticker,
+.premium,
+.comparar,
+.catalogo,
+.acervo,
+.fim-de-ano,
+.plano,
+.clientes,
+.dispositivos,
+.contato {
+  background: #000;
+}
+
+.premium,
+.comparar,
+.catalogo,
+.acervo,
+.fim-de-ano,
+.plano,
+.clientes,
+.dispositivos,
+.contato {
+  border-top: 0;
+}
+
+.ticker {
+  border-color: #ffffff12;
+}
+
+/* ===================== início no clima de Natal ===================== */
+
+.natal-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 7px 14px;
+  border: 1px solid #ffffff26;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b3122a, var(--brand));
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.stage-lead {
+  max-width: 520px;
+  margin-top: 18px;
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.stage-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 520px;
+  margin-top: 28px;
+}
+
+.stage-actions .btn {
+  width: 100%;
+}
+
+.stage-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.stage-checks li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stage-checks li::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.3 2.2 4.7-4.9' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / 100% no-repeat,
+    #15803d;
+}
+
+.stage-premium {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid #ffffff14;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.stage-premium b {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #e11d3529;
+  color: #ff5f73;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.stage-premium:hover {
+  color: var(--text);
+}
+
+@media (max-width: 1119px) {
+  .stage-lead,
+  .stage-actions {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .stage-checks {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 719px) {
+  .stage-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stage-checks {
+    gap: 8px 16px;
+    font-size: 12.5px;
+  }
+}
