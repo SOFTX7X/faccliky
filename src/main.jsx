@@ -991,6 +991,11 @@ function Plano({ linha, setLinha }) {
               <span className="selo selo-natal">🎁 Ideal para presentear</span>
             ) : null}
 
+            {L.cheioMes && p.meses ? (
+              <p className="economia economia-topo">
+                Economize R$ {reais(L.cheioMes * p.meses - parseFloat(p.preco.replace(',', '.')))}
+              </p>
+            ) : null}
             <span className="plano-nome">{p.nome}</span>
             {L.cheioMes && p.meses ? (
               <p className="de-preco">
@@ -1003,11 +1008,6 @@ function Plano({ linha, setLinha }) {
               <em>,{p.preco.split(',')[1]}</em>
             </p>
             <p className="period">{p.periodo}</p>
-            {L.cheioMes && p.meses ? (
-              <p className="economia">
-                Economize R$ {reais(L.cheioMes * p.meses - parseFloat(p.preco.replace(',', '.')))}
-              </p>
-            ) : null}
 
             <ul className="plano-itens">
               {(p.itens || itens).map((item) => (

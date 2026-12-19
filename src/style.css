@@ -3705,3 +3705,71 @@ body,
 .stage-actions .btn-brand::before, .natal .plano-card.destaque .btn-brand::before {
   border-radius: 0 !important;
 }
+
+/* ---------- "Economize" vira faixa verde no topo do cartão ---------- */
+.plano-card .economia-topo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 16px 10px 7px;
+  border: 0;
+  border-radius: 0;
+  background: #15803d;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+.planos:has(.economia-topo) .plano-card { padding-top: 68px !important; }
+.plano-card .selo { z-index: 4; }
+@media (prefers-color-scheme: light) {
+  .plano-card .economia-topo { background: #16a34a; color: #fff; }
+}
+
+/* ---------- sim / não: bolinha verde piscando ou vermelha ---------- */
+.plano-itens i,
+.premium-pontos i,
+.comparar-card li i,
+.servidores li i {
+  width: 11px !important;
+  height: 11px !important;
+  margin: 0 4px;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: #22c55e !important;
+  box-shadow: 0 0 0 0 #22c55e88;
+  animation: bolinha 2.2s ease-out infinite;
+}
+.plano-itens i::after, .plano-itens i::before,
+.premium-pontos i::after, .premium-pontos i::before,
+.comparar-card li i::after, .comparar-card li i::before {
+  display: none !important;
+}
+.comparar-card li.nao i {
+  background: #ef4444 !important;
+  animation-name: bolinha-nao;
+}
+.comparar-card li.nao { color: var(--muted); }
+.comparar-card li.neutro i {
+  background: #a1a1aa !important;
+  animation: none;
+}
+.plano-itens li:nth-child(2n) i, .comparar-card li:nth-child(2n) i { animation-delay: 0.5s; }
+.plano-itens li:nth-child(3n) i, .comparar-card li:nth-child(3n) i { animation-delay: 1s; }
+.servidores li:nth-child(2n) i { animation-delay: 0.7s; }
+@keyframes bolinha {
+  0% { box-shadow: 0 0 0 0 #22c55e99; opacity: 1; }
+  70% { box-shadow: 0 0 0 7px #22c55e00; opacity: 0.85; }
+  100% { box-shadow: 0 0 0 0 #22c55e00; opacity: 1; }
+}
+@keyframes bolinha-nao {
+  0% { box-shadow: 0 0 0 0 #ef444499; }
+  70% { box-shadow: 0 0 0 7px #ef444400; }
+  100% { box-shadow: 0 0 0 0 #ef444400; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plano-itens i, .premium-pontos i, .comparar-card li i, .servidores li i { animation: none; }
+}
