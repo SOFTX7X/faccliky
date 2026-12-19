@@ -3586,20 +3586,20 @@ body,
 .canais .head { max-width: 880px; margin: 0 auto; text-align: center; }
 .canais { scroll-margin-top: var(--bar); }
 
-/* Blacke Premium com 5 planos numa fileira só no computador */
+/* planos: no computador, 4 cartões largos ocupando a tela toda */
 @media (min-width: 1120px) {
-  .plano:has(.planos[style*="--n: 5"]) { padding-left: 24px; padding-right: 24px; }
-  .planos[style*="--n: 5"] {
-    gap: 14px;
+  .plano { padding-left: 20px; padding-right: 20px; }
+  .planos {
+    gap: 10px;
     max-width: none;
   }
-  .planos[style*="--n: 5"] .plano-card { padding: 30px 22px 18px; }
+  .planos .plano-card { padding: 32px 30px 20px; }
 }
-@media (min-width: 1600px) {
-  .planos[style*="--n: 5"] .plano-itens li { font-size: 18.5px; padding: 10px 0; }
-  .planos[style*="--n: 5"] .amount { font-size: 64px; }
-  .planos[style*="--n: 5"] .amount small,
-  .planos[style*="--n: 5"] .amount em { font-size: 24px; }
-  .planos[style*="--n: 5"] .period { font-size: 16px; }
-  .planos[style*="--n: 5"] .plano-card .btn { height: 56px; font-size: 16px; }
+@media (min-width: 1500px) {
+  .planos .plano-itens li { font-size: 19px; padding: 10px 0; }
+  .planos .amount { font-size: 68px; }
+  .planos .amount small,
+  .planos .amount em { font-size: 26px; }
+  .planos .period { font-size: 16px; }
+  .planos .plano-card .btn { height: 58px; font-size: 16px; }
 }

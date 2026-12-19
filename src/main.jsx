@@ -196,7 +196,6 @@ const PLANOS_PREMIUM = [
   },
   { nome: 'Trimestral', preco: '55,00', periodo: '3 meses de acesso', meses: 3 },
   { nome: 'Semestral', preco: '150,00', periodo: '6 meses de acesso' },
-  { nome: 'Anual', preco: '300,00', periodo: '12 meses de acesso' },
 ];
 
 const ITENS_PREMIUM = [
@@ -977,7 +976,7 @@ function Plano({ linha, setLinha }) {
         ))}
       </div>
 
-      <div className="planos" style={{ '--n': Math.min(L.planos.length, 5) }}>
+      <div className="planos" style={{ '--n': Math.min(L.planos.length, 4) }}>
         {L.planos.map((p) => (
           <article
             className={'plano-card' + (p.destaque ? ' destaque' : '') + (p.extra ? ' extra' : '')}
@@ -986,7 +985,7 @@ function Plano({ linha, setLinha }) {
             {p.destaque ? <span className="selo">Mais escolhido</span> : null}
             {NATAL && p.destaque ? <Laco /> : null}
             {p.extra ? <span className="selo selo-extra">+2 servidores</span> : null}
-            {NATAL && p.nome === 'Anual' ? (
+            {NATAL && p.nome === (linha === 'premium' ? 'Semestral' : 'Anual') ? (
               <span className="selo selo-natal">🎁 Ideal para presentear</span>
             ) : null}
 
