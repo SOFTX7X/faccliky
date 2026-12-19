@@ -2113,3 +2113,30 @@ p {
     margin-bottom: 18px;
   }
 }
+
+/* ===================== sem seleção do navegador =====================
+   No celular o Chrome pinta um quadro azul ao tocar em link ou botão e
+   abre a seleção de texto do Google ao segurar o dedo. Aqui nada disso
+   aparece. O contorno do teclado (:focus-visible) continua.
+==================================================================== */
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+a,
+button,
+img {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
