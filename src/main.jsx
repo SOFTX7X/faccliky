@@ -375,6 +375,7 @@ function Topbar() {
       <a className="btn btn-brand btn-sm" href="#plano">
         Conhecer plano
       </a>
+      {NATAL ? <Pisca /> : null}
     </header>
   );
 }
@@ -383,7 +384,7 @@ function Stage() {
   return (
     <section className="stage" id="inicio">
       <div className="stage-aura" aria-hidden="true" />
-      {NATAL ? <Neve /> : null}
+      {NATAL ? <Enfeites /> : null}
 
       <div className="stage-grid">
         <div className="stage-copy">
@@ -464,7 +465,8 @@ function FaixaNatal() {
     <div className="natal-faixa">
       <p>
         <span aria-hidden="true">🎄</span>
-        <strong>Especial de Natal DezPratas</strong>
+        <strong>Especial de Natal</strong>
+        <b className="contagem">{contagemNatal()}</b>
         <em>Teste grátis e assine pelo WhatsApp</em>
       </p>
       <a href={WHATSAPP_NATAL} target="_blank" rel="noopener noreferrer">
@@ -490,6 +492,75 @@ function FaixaAnoNovo() {
   );
 }
 
+/* Quantos dias faltam pro Natal, contado no aparelho de quem abre */
+function contagemNatal() {
+  const hoje = new Date();
+  const h = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+  const natal = new Date(2026, 11, 25);
+  const dias = Math.round((natal - h) / 86400000);
+  if (dias > 1) return 'Faltam ' + dias + ' dias';
+  if (dias === 1) return 'Falta 1 dia';
+  if (dias === 0) return 'Feliz Natal!';
+  return 'Boas festas!';
+}
+
+/* Pisca-pisca: fio com lâmpadas que acendem em sequência */
+const CORES_PISCA = ['#ff2d47', '#ffc93c', '#22c55e', '#4cc9ff'];
+function Pisca({ className = '' }) {
+  return (
+    <div className={'pisca ' + className} aria-hidden="true">
+      {Array.from({ length: 64 }, (_, k) => (
+        <i
+          key={k}
+          style={{
+            left: 24 + k * 48 + 'px',
+            '--c': CORES_PISCA[k % 4],
+            animationDelay: (k % 4) * 0.45 + 's',
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+/* Bolas de Natal penduradas no começo da página */
+const BOLAS = [
+  { x: '6%', fio: 46, cor: '#e11d35', t: 30, d: 0 },
+  { x: '52%', fio: 26, cor: '#d4a017', t: 22, d: -1.2 },
+  { x: '64%', fio: 70, cor: '#15803d', t: 34, d: -0.6 },
+  { x: '79%', fio: 38, cor: '#e11d35', t: 26, d: -1.8 },
+  { x: '93%', fio: 58, cor: '#d4a017', t: 30, d: -0.9 },
+];
+function Enfeites() {
+  return (
+    <div className="enfeites" aria-hidden="true">
+      {BOLAS.map((b, k) => (
+        <span
+          key={k}
+          className="bola"
+          style={{ left: b.x, animationDelay: b.d + 's', '--fio': b.fio + 'px', '--t': b.t + 'px', '--cor': b.cor }}
+        >
+          <i />
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/* Laço de presente no canto do plano em destaque */
+function Laco() {
+  return (
+    <svg className="laco" viewBox="0 0 64 44" aria-hidden="true">
+      <path d="M32 22C20 4 4 6 6 18c2 10 16 8 26 4Z" fill="#e11d35" stroke="#7a0b18" strokeWidth="1.5" />
+      <path d="M32 22C44 4 60 6 58 18c-2 10-16 8-26 4Z" fill="#e11d35" stroke="#7a0b18" strokeWidth="1.5" />
+      <path d="M30 24 20 42l6-2 4 4 4-18Z" fill="#c0142b" />
+      <path d="M34 24l10 18-6-2-4 4-4-18Z" fill="#c0142b" />
+      <circle cx="32" cy="22" r="6" fill="#ff3b52" stroke="#7a0b18" strokeWidth="1.5" />
+      <path d="M12 14c4-3 10-2 14 3" stroke="#ffffff66" strokeWidth="2" fill="none" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 /* Neve leve no começo da página: flocos fixos no código (sem sorteio,
    pra página sair igual em todo carregamento), só CSS anima. */
 const FLOCOS = Array.from({ length: 34 }, (_, i) => ({
@@ -502,7 +573,7 @@ const FLOCOS = Array.from({ length: 34 }, (_, i) => ({
 
 function Neve() {
   return (
-    <div className="neve" aria-hidden="true">
+    <div className="neve neve-global" aria-hidden="true">
       {FLOCOS.map((f, i) => (
         <i
           key={i}
@@ -524,6 +595,7 @@ function Neve() {
 function FimDeAno() {
   return (
     <section className="fim-de-ano" id="natal">
+      <Pisca className="pisca-secao" />
       <Head label="Especial de Natal" title="Fim de ano em família.">
         Filmes pra assistir junto nas festas, no mesmo login.
       </Head>
@@ -874,6 +946,7 @@ function Plano({ linha, setLinha }) {
             key={linha + p.nome}
           >
             {p.destaque ? <span className="selo">Mais escolhido</span> : null}
+            {NATAL && p.destaque ? <Laco /> : null}
             {p.extra ? <span className="selo selo-extra">+2 servidores</span> : null}
             {NATAL && p.nome === 'Anual' ? (
               <span className="selo selo-natal">🎁 Ideal para presentear</span>
@@ -1126,6 +1199,7 @@ function Contato() {
 
   return (
     <footer className="contato" id="contato">
+      {NATAL ? <Pisca className="pisca-secao" /> : null}
       <div className="contato-inner">
         <p className="tag">
           <i aria-hidden="true" />
@@ -1153,6 +1227,11 @@ function Contato() {
         ))}
       </div>
 
+      {NATAL ? (
+        <p className="boas-festas">
+          <span aria-hidden="true">🎄</span> Feliz Natal e boas festas, de toda a equipe DezPratas
+        </p>
+      ) : null}
       <p className="signature" aria-hidden="true">
         <span className="dez">Dez</span>Pratas
       </p>
@@ -1372,7 +1451,8 @@ function App() {
   }, []);
 
   return (
-    <div className="page" ref={root} onClick={escolheLinha}>
+    <div className={'page' + (NATAL ? ' natal' : '')} ref={root} onClick={escolheLinha}>
+      {NATAL ? <Neve /> : null}
       {NATAL ? <FaixaNatal /> : null}
       {ANO_NOVO ? <FaixaAnoNovo /> : null}
       <Topbar />
