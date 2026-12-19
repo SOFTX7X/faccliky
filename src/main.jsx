@@ -114,7 +114,8 @@ const TICKER = [
   'HD, Full HD e 4K',
   '3 telas • 1 login',
   'TV, celular e computador',
-  'Teste grátis',
+  'Teste grátis de 4 horas',
+  'Liberação na hora',
 ];
 
 const POSTERS = [
@@ -234,7 +235,7 @@ const ITENS = [
   '3 telas • 1 login',
   'TV, celular e computador',
   'Com ou sem conteúdo +18',
-  'Teste grátis',
+  'Teste grátis de 4 horas',
 ];
 
 // prints de conversa com clientes, ja sem nome, telefone, CPF, chave
@@ -390,12 +391,27 @@ function Stage() {
         <div className="stage-copy">
           <h1>
             <span>{NATAL ? 'Seu Natal com tudo' : ANO_NOVO ? 'Comece 2027 com tudo' : 'Assista tudo'}</span>
-            <span className="accent">por R$ 10,00.</span>
+            <span className="accent">em 2 planos.</span>
           </h1>
 
           <p className="lead stage-lead">
             Filmes, séries e canais ao vivo na TV, no celular e no computador.
           </p>
+
+          <div className="stage-planos">
+            <a className="stage-plano top" href="#plano" data-linha="premium">
+              <span className="stage-plano-selo">Recomendado</span>
+              <span className="stage-plano-nome">Blacke Premium</span>
+              <span className="stage-plano-preco"><small className="antes">a partir de</small>R$ 25<small>/mês</small></span>
+              <span className="stage-plano-info">10 servidores · troca na hora</span>
+            </a>
+            <a className="stage-plano" href="#plano" data-linha="basico">
+              <span className="stage-plano-selo">Básico</span>
+              <span className="stage-plano-nome">Next Play</span>
+              <span className="stage-plano-preco"><small className="antes">de <s>R$ 30</s> por</small>R$ 10<small>/mês</small></span>
+              <span className="stage-plano-info">1 servidor · 3 telas</span>
+            </a>
+          </div>
 
           <div className="actions stage-actions">
             <a
@@ -412,21 +428,15 @@ function Stage() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Testar grátis
+              Teste grátis de 4h
             </a>
           </div>
 
           <ul className="stage-checks">
-            <li>Teste grátis</li>
-            <li>3 telas</li>
+            <li>Teste grátis de 4 horas</li>
+            <li>Liberação na hora</li>
             <li>Até 4K</li>
           </ul>
-
-          <a className="stage-premium" href="#premium">
-            <b>Novo</b>
-            Blacke Premium com +10 servidores
-            <span aria-hidden="true">→</span>
-          </a>
         </div>
 
         <div className="stage-rig">
@@ -492,7 +502,7 @@ function FaixaNatal() {
         <span aria-hidden="true">🎄</span>
         <strong>Especial de Natal</strong>
         <b className="contagem">{contagemNatal()}</b>
-        <em>Teste grátis e assine pelo WhatsApp</em>
+        <em>Teste grátis de 4h e liberação na hora</em>
       </p>
       <a href={WHATSAPP_NATAL} target="_blank" rel="noopener noreferrer">
         Falar agora
@@ -640,8 +650,8 @@ function FimDeAno() {
 /* Como assinar: o caminho que o cliente faz hoje, sem passo inventado */
 const PASSOS = [
   ['Chame no WhatsApp', 'Fale com a gente e diga em qual aparelho você vai assistir.'],
-  ['Faça o teste grátis', 'Experimente antes de pagar, no seu aparelho.'],
-  ['Escolha o plano e pague no Pix', 'Next Play ou Blacke Premium. O acesso chega logo após o pagamento.'],
+  ['Faça o teste grátis', 'São 4 horas para experimentar no seu aparelho, antes de pagar.'],
+  ['Escolha o plano e pague no Pix', 'Next Play ou Blacke Premium. O acesso é liberado na hora, assim que o pagamento é confirmado.'],
 ];
 
 function Passos() {
@@ -672,7 +682,7 @@ function Passos() {
 const DUVIDAS = [
   [
     'Posso testar antes de pagar?',
-    'Pode. O teste é grátis e é pedido pelo WhatsApp. Você experimenta no seu aparelho e só depois escolhe o plano.',
+    'Pode. O teste grátis dura 4 horas e é pedido pelo WhatsApp. Você experimenta no seu aparelho e só depois escolhe o plano.',
   ],
   [
     'Qual a diferença entre Next Play e Blacke Premium?',
@@ -692,7 +702,7 @@ const DUVIDAS = [
   ],
   [
     'Quanto tempo demora para liberar?',
-    'O acesso é enviado logo após o pagamento.',
+    'Na hora. Assim que o pagamento no Pix é confirmado, o acesso é liberado. Se quiser assinar antes do teste acabar, também libera na hora.',
   ],
   [
     'O conteúdo +18 vem junto?',
@@ -945,7 +955,7 @@ function Plano({ linha, setLinha }) {
   return (
     <section className="plano" id="plano">
       <Head label="Assinatura" title="Escolha o seu plano.">
-        Teste grátis antes de decidir. Contratação pelo WhatsApp.
+        Teste grátis de 4 horas antes de decidir. Liberação na hora após o pagamento.
       </Head>
 
       <div className="abas" role="tablist" aria-label="Linha de planos">
@@ -1272,7 +1282,7 @@ function BarraCel() {
         Testar grátis
       </a>
       <a className="btn btn-brand" href={WHATSAPP_PLANO} target="_blank" rel="noopener noreferrer">
-        Assinar · R$ 10
+        Assinar agora
       </a>
     </div>
   );
