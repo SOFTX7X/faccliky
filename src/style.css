@@ -3082,3 +3082,29 @@ body,
   font-weight: 800;
   letter-spacing: 0.04em;
 }
+
+/* Blacke Premium: Mensal de R$ 30 (+2 servidores) fica logo abaixo do
+   Mensal de R$ 25. No computador ele cai na 2ª linha, 1ª coluna; no
+   tablet e no celular a ordem é ajustada pra ele vir colado no Mensal. */
+.plano-card.extra {
+  border-color: #e11d3580;
+}
+
+.selo.selo-extra {
+  background: #111;
+  border-color: #e11d35;
+  color: #ff8a98;
+}
+
+@media (max-width: 1119px) {
+  .planos .plano-card:nth-child(1) { order: 0; }
+  .planos .plano-card:nth-child(2) { order: 1; }
+  .planos .plano-card.extra { order: 2; }
+  .planos .plano-card:nth-child(3) { order: 3; }
+  .planos .plano-card:nth-child(4) { order: 4; }
+}
+
+@media (max-width: 719px) {
+  .planos .plano-card.extra { order: 0; }
+  .planos .plano-card:nth-child(1) { order: -1; }
+}

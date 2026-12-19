@@ -165,10 +165,25 @@ const PLANOS_PREMIUM = [
   { nome: 'Trimestral', preco: '75,00', periodo: '3 meses de acesso' },
   { nome: 'Semestral', preco: '150,00', periodo: '6 meses de acesso' },
   { nome: 'Anual', preco: '300,00', periodo: '12 meses de acesso' },
+  {
+    nome: 'Mensal +2 servidores',
+    preco: '30,00',
+    periodo: '1 mês de acesso',
+    extra: true,
+    itens: [
+      'Tudo do Mensal de R$ 25',
+      '+2 servidores extras',
+      '12 servidores num acesso só',
+      'Troca de servidor na hora',
+      'Atualização todo dia',
+      'Lançamentos mais rápidos',
+      'Com ou sem conteúdo +18',
+    ],
+  },
 ];
 
 const ITENS_PREMIUM = [
-  '+10 servidores num acesso só',
+  '10 servidores num acesso só',
   'Troca de servidor na hora',
   'Atualização todo dia',
   'Lançamentos mais rápidos',
@@ -813,10 +828,11 @@ function Plano({ linha, setLinha }) {
       <div className="planos" style={{ '--n': Math.min(L.planos.length, 4) }}>
         {L.planos.map((p) => (
           <article
-            className={'plano-card' + (p.destaque ? ' destaque' : '')}
+            className={'plano-card' + (p.destaque ? ' destaque' : '') + (p.extra ? ' extra' : '')}
             key={linha + p.nome}
           >
             {p.destaque ? <span className="selo">Mais escolhido</span> : null}
+            {p.extra ? <span className="selo selo-extra">+2 servidores</span> : null}
             {NATAL && p.nome === 'Anual' ? (
               <span className="selo selo-natal">🎁 Ideal para presentear</span>
             ) : null}
@@ -840,7 +856,7 @@ function Plano({ linha, setLinha }) {
             ) : null}
 
             <ul className="plano-itens">
-              {itens.map((item) => (
+              {(p.itens || itens).map((item) => (
                 <li key={item}>
                   <i aria-hidden="true" />
                   {item}
@@ -862,7 +878,7 @@ function Plano({ linha, setLinha }) {
 
       <p className="fine wide">
         {linha === 'premium'
-          ? 'Blacke Premium: mais de 10 servidores. Se um entra em atualização, o acesso é movido para outro.'
+          ? 'Blacke Premium: 10 servidores no Mensal de R$ 25 e 12 no de R$ 30. Se um entra em atualização, o acesso é movido para outro.'
           : 'Next Play: preço normal de R$ 30,00 por mês. Aqui sai por bem menos, com 1 servidor e 3 telas no mesmo login.'}
       </p>
     </section>
