@@ -3400,3 +3400,24 @@ body,
   .pisca i, .bola { animation: none; }
 }
 .natal .plano-card.destaque .selo { z-index: 3; }
+
+/* ---------- banner em vídeo ---------- */
+.video-banner {
+  padding: clamp(40px, 5vw, 72px) var(--pad) 0;
+  background: #000;
+}
+.video-banner-moldura {
+  max-width: var(--max);
+  margin: 0 auto;
+  border: 1px solid #ffffff1f;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: #0b0b0d;
+  box-shadow: var(--sombra);
+}
+.video-banner video {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}

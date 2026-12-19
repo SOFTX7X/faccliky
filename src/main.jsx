@@ -459,6 +459,31 @@ function Stage() {
   );
 }
 
+/* Banner em vídeo, sem som, logo abaixo do começo: explica os dois planos.
+   Escolhe a versão deitada (PC) ou em pé (celular) pela largura da tela. */
+function VideoBanner() {
+  const [cel] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 719px)').matches);
+  const nome = cel ? 'banner-cel' : 'banner-pc';
+  return (
+    <section className="video-banner" aria-label="Conheça os planos DezPratas">
+      <div className="video-banner-moldura">
+        <video
+          key={nome}
+          src={asset('video/' + nome + '.mp4')}
+          poster={asset('video/' + nome + '.webp')}
+          width={cel ? 1080 : 1920}
+          height={cel ? 1350 : 1080}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+        />
+      </div>
+    </section>
+  );
+}
+
 /* Faixa do Especial de Natal, acima do cabeçalho */
 function FaixaNatal() {
   return (
@@ -1459,6 +1484,7 @@ function App() {
       <main>
         <Stage />
         <Ticker />
+        <VideoBanner />
         <Premium />
         <Comparar />
         <Catalogo />
