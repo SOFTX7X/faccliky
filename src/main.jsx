@@ -58,6 +58,7 @@ const EMAIL = 'central@dezpratas.site';
 
 const APARELHOS = 'images/aparelhos';
 const LOGO = 'images/logo';
+const LOGO_NATAL = 'images/logo-natal';
 
 const CATALOGO = [
   [42744, 'Filmes', 'Lançamentos e clássicos'],
@@ -309,6 +310,16 @@ function Stage() {
 
       <div className="stage-grid">
         <div className="stage-copy">
+          <picture className="natal-logo">
+            <source srcSet={asset(LOGO_NATAL + '.webp')} type="image/webp" />
+            <img
+              src={asset(LOGO_NATAL + '.png')}
+              alt="DezPratas, especial de Natal"
+              width="538"
+              height="240"
+            />
+          </picture>
+
           <a className="novidade" href="#premium">
             <b>Novo</b>
             <span>Blacke Premium: +10 servidores</span>
