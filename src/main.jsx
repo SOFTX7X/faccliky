@@ -1264,6 +1264,20 @@ function Contato() {
   );
 }
 
+/* Barra fixa no celular: aparece quando os botões do começo saem da tela */
+function BarraCel() {
+  return (
+    <div className="barra-cel" aria-label="Assinar">
+      <a className="btn btn-quiet" href={WHATSAPP_TESTE} target="_blank" rel="noopener noreferrer">
+        Testar grátis
+      </a>
+      <a className="btn btn-brand" href={WHATSAPP_PLANO} target="_blank" rel="noopener noreferrer">
+        Assinar · R$ 10
+      </a>
+    </div>
+  );
+}
+
 /* Contato flutuante: o WhatsApp fica sempre à vista, sem precisar rolar */
 function Flutuante() {
   return (
@@ -1342,7 +1356,7 @@ function App() {
           : null;
     if (!canal) return;
     const card = a.closest('.plano-card');
-    const secao = a.closest('section, header, footer, .natal-faixa, .flutuante');
+    const secao = a.closest('section, header, footer, .natal-faixa, .flutuante, .barra-cel');
     const dados = {
       botao: (a.textContent || a.getAttribute('aria-label') || '').trim().slice(0, 60) || canal,
       lugar: secao ? secao.id || secao.className.split(' ')[0] : 'pagina',
@@ -1376,7 +1390,20 @@ function App() {
         { threshold: 0.2 }
       );
       io.observe(contato);
-      pararObservador = () => io.disconnect();
+      // barra do celular: só depois que os botões do começo somem
+      // e some de novo quando chega no rodapé
+      const barra = root.current.querySelector('.barra-cel');
+      const acoes = root.current.querySelector('.stage-actions');
+      let passou = false, noRodape = false;
+      const atualiza = () => barra && barra.classList.toggle('ativa', passou && !noRodape);
+      const io2 = new IntersectionObserver(([e]) => {
+        passou = !e.isIntersecting && e.boundingClientRect.top < 0;
+        atualiza();
+      });
+      const io3 = new IntersectionObserver(([e]) => { noRodape = e.isIntersecting; atualiza(); }, { threshold: 0.05 });
+      if (acoes) io2.observe(acoes);
+      io3.observe(contato);
+      pararObservador = () => { io.disconnect(); io2.disconnect(); io3.disconnect(); };
     }
 
     // os titulos sao redimensionados para caber numa linha so.
@@ -1498,6 +1525,7 @@ function App() {
       </main>
       <Contato />
       <Flutuante />
+      <BarraCel />
       <Analytics />
     </div>
   );

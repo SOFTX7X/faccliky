@@ -3421,3 +3421,33 @@ body,
   height: auto;
   pointer-events: none;
 }
+
+/* ---------- barra fixa de assinatura (só celular) ---------- */
+.barra-cel { display: none; }
+@media (max-width: 719px) {
+  .flutuante { display: none; }
+  .barra-cel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 10px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: #000000f2;
+    border-top: 1px solid #ffffff1f;
+    backdrop-filter: blur(12px);
+    transform: translateY(110%);
+    transition: transform 0.3s ease;
+  }
+  .barra-cel.ativa { transform: none; }
+  .barra-cel .btn {
+    height: 50px;
+    padding: 0 10px;
+    font-size: 14px;
+    justify-content: center;
+  }
+  .contato { padding-bottom: calc(var(--gap-y, 60px) + 80px); }
+}
