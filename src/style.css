@@ -2159,3 +2159,32 @@ img {
     transform: translateY(7px);
   }
 }
+
+/* ============== comparar e planos: mesmo tamanho, canto reto ==============
+   Os dois cartões do comparar têm sempre a mesma largura e a mesma altura,
+   lado a lado ou um embaixo do outro: a grade usa linhas iguais (1fr), então
+   o menor acompanha o maior quando o texto mudar. O botão desce para o pé.
+   O fundo dos cartões de comparar e de planos fica de canto reto; botões e
+   selos continuam como estão.
+========================================================================== */
+
+.comparar-grade {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+}
+
+.comparar-card > .btn {
+  margin-top: auto;
+}
+
+.comparar-card,
+.plano-card {
+  border-radius: 0;
+}
+
+@media (max-width: 719px) {
+  .comparar-grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
