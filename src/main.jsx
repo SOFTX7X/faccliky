@@ -477,20 +477,40 @@ function Premium() {
     <section className="premium" id="premium">
       <div className="premium-inner">
         <div className="premium-copy">
-          <p className="tag">
-            <i aria-hidden="true" />
-            Novo na DezPratas
+          <p className="lancamento">
+            <b>
+              <i aria-hidden="true" />
+              Lançamento
+            </b>
+            <span>Novo servidor<em> na DezPratas</em></span>
           </p>
+
           <h2>Blacke Premium.</h2>
-          <p className="lead">
-            Mais de 10 servidores num acesso só. Se um servidor entra em
-            atualização, a gente muda você para outro na hora.
-          </p>
-          <p className="premium-preco">
+          <p className="premium-sub">O nosso servidor mais completo.</p>
+
+          <ul className="premium-pontos">
+            <li>
+              <i aria-hidden="true" />
+              <span><strong>+10 servidores</strong> num acesso só</span>
+            </li>
+            <li>
+              <i aria-hidden="true" />
+              <span><strong>Em atualização?</strong> A gente troca você na hora</span>
+            </li>
+            <li>
+              <i aria-hidden="true" />
+              <span><strong>Atualização todo dia</strong> e lançamentos mais rápidos</span>
+            </li>
+          </ul>
+
+          <div className="premium-preco">
             <small>a partir de</small>
-            <strong>R$ 25</strong>
-            <small>/mês</small>
-          </p>
+            <p>
+              <strong>R$ 25</strong>
+              <em>/mês</em>
+            </p>
+          </div>
+
           <div className="actions">
             <a className="btn btn-brand btn-lg" href="#plano" data-linha="premium">
               Ver planos Premium
