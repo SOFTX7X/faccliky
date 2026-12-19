@@ -53,6 +53,31 @@ const WHATSAPP_TESTE =
   );
 
 const WHATSAPP_SUPORTE = 'https://wa.me/' + WHATSAPP_NUM;
+
+/* Tema de Natal: liga sozinho e desliga na virada do ano (1º de janeiro,
+   meia-noite no horário de quem abre o site). Depois disso a logo, a
+   faixa, a neve, o selo e a seção de fim de ano somem sem mexer aqui. */
+const NATAL = Date.now() < new Date(2027, 0, 1).getTime();
+const WHATSAPP_NATAL =
+  'https://wa.me/' +
+  WHATSAPP_NUM +
+  '?text=' +
+  encodeURIComponent('Olá! Vim pelo Especial de Natal do site da DezPratas.');
+
+const FIM_DE_ANO = [
+  ['esqueceram-de-mim', 'Esqueceram de Mim'],
+  ['shrek-2', 'Shrek 2'],
+  ['os-incriveis', 'Os Incríveis'],
+  ['zootopia', 'Zootopia'],
+  ['kung-fu-panda', 'Kung Fu Panda'],
+  ['madagascar', 'Madagascar'],
+  ['como-treinar-o-seu-dragao-2', 'Como Treinar o Seu Dragão 2'],
+  ['hotel-transylvania', 'Hotel Transylvania'],
+  ['abominavel', 'Abominável'],
+  ['garfield-fora-de-casa', 'Garfield: Fora de Casa'],
+  ['os-smurfs-2', 'Os Smurfs 2'],
+  ['um-filme-minecraft', 'Um Filme Minecraft'],
+];
 const TELEGRAM = 'https://t.me/DezPratas';
 const EMAIL = 'central@dezpratas.site';
 
@@ -284,14 +309,23 @@ function Topbar() {
     <header className="topbar">
       <a className="wordmark" href="#inicio" aria-label="DezPratas">
         <picture>
-          <source srcSet={asset(LOGO_NATAL + '.webp')} type="image/webp" />
-          <img
-            className="logo-natal"
-            src={asset(LOGO_NATAL + '.png')}
-            alt="DezPratas"
-            width="538"
-            height="240"
-          />
+          {NATAL ? (
+            <>
+              <source srcSet={asset(LOGO_NATAL + '.webp')} type="image/webp" />
+              <img
+                className="logo-natal"
+                src={asset(LOGO_NATAL + '.png')}
+                alt="DezPratas"
+                width="538"
+                height="240"
+              />
+            </>
+          ) : (
+            <>
+              <source srcSet={asset(LOGO + '.webp')} type="image/webp" />
+              <img src={asset(LOGO + '.png')} alt="DezPratas" width="867" height="139" />
+            </>
+          )}
         </picture>
       </a>
       <nav>
@@ -313,6 +347,7 @@ function Stage() {
   return (
     <section className="stage" id="inicio">
       <div className="stage-aura" aria-hidden="true" />
+      {NATAL ? <Neve /> : null}
 
       <div className="stage-grid">
         <div className="stage-copy">
@@ -391,6 +426,72 @@ function Stage() {
           </div>
         </div>
       </div>
+    </section>
+  );
+}
+
+/* Faixa do Especial de Natal, acima do cabeçalho */
+function FaixaNatal() {
+  return (
+    <div className="natal-faixa">
+      <p>
+        <span aria-hidden="true">🎄</span>
+        <strong>Especial de Natal DezPratas</strong>
+        <em>Teste grátis e assine pelo WhatsApp</em>
+      </p>
+      <a href={WHATSAPP_NATAL} target="_blank" rel="noopener noreferrer">
+        Falar agora
+      </a>
+    </div>
+  );
+}
+
+/* Neve leve no começo da página: flocos fixos no código (sem sorteio,
+   pra página sair igual em todo carregamento), só CSS anima. */
+const FLOCOS = Array.from({ length: 34 }, (_, i) => ({
+  x: (i * 37) % 100,
+  t: 3 + ((i * 7) % 5),
+  d: 9 + ((i * 13) % 9),
+  a: -((i * 11) % 17),
+  o: 0.35 + ((i * 3) % 6) / 10,
+}));
+
+function Neve() {
+  return (
+    <div className="neve" aria-hidden="true">
+      {FLOCOS.map((f, i) => (
+        <i
+          key={i}
+          style={{
+            left: f.x + '%',
+            width: f.t + 'px',
+            height: f.t + 'px',
+            opacity: f.o,
+            animationDuration: f.d + 's',
+            animationDelay: f.a + 's',
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+/* Seção de fim de ano: títulos de família que já estão no acervo */
+function FimDeAno() {
+  return (
+    <section className="fim-de-ano" id="natal">
+      <Head label="Especial de Natal" title="Fim de ano em família.">
+        Filmes pra assistir junto nas festas, no mesmo login.
+      </Head>
+      <ul className="fim-de-ano-capas">
+        {FIM_DE_ANO.map(([slug, titulo]) => (
+          <li key={slug}>
+            <img src={asset('images/' + slug + '.webp')} alt={titulo} loading="lazy" decoding="async" />
+            <span>{titulo}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="fine wide">Catálogo sujeito a atualização.</p>
     </section>
   );
 }
@@ -641,6 +742,9 @@ function Plano({ linha, setLinha }) {
             key={linha + p.nome}
           >
             {p.destaque ? <span className="selo">Mais escolhido</span> : null}
+            {NATAL && p.nome === 'Anual' ? (
+              <span className="selo selo-natal">🎁 Ideal para presentear</span>
+            ) : null}
 
             <span className="plano-nome">{p.nome}</span>
             <p className="amount">
@@ -1078,6 +1182,7 @@ function App() {
 
   return (
     <div className="page" ref={root} onClick={escolheLinha}>
+      {NATAL ? <FaixaNatal /> : null}
       <Topbar />
       <main>
         <Stage />
@@ -1086,6 +1191,7 @@ function App() {
         <Comparar />
         <Catalogo />
         <Acervo />
+        {NATAL ? <FimDeAno /> : null}
         <Plano linha={linha} setLinha={setLinha} />
         <Clientes />
         <Dispositivos />
