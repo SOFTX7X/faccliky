@@ -327,6 +327,7 @@ function Topbar() {
         <a href="#acervo">Acervo</a>
         <a href="#plano">Plano</a>
         <a href="#dispositivos">Dispositivos</a>
+        <a href="#duvidas">Dúvidas</a>
         <a href="#contato">Contato</a>
       </nav>
       <a className="btn btn-brand btn-sm" href="#plano">
@@ -477,6 +478,90 @@ function FimDeAno() {
         ))}
       </ul>
       <p className="fine wide">Catálogo sujeito a atualização.</p>
+    </section>
+  );
+}
+
+/* Como assinar: o caminho que o cliente faz hoje, sem passo inventado */
+const PASSOS = [
+  ['Chame no WhatsApp', 'Fale com a gente e diga em qual aparelho você vai assistir.'],
+  ['Faça o teste grátis', 'Experimente antes de pagar, no seu aparelho.'],
+  ['Escolha o plano', 'Next Play ou Blacke Premium. O acesso chega logo após o pagamento.'],
+];
+
+function Passos() {
+  return (
+    <section className="passos" id="como-assinar">
+      <Head label="Como assinar" title="Assine em 3 passos.">
+        Tudo pelo WhatsApp, sem cadastro no site.
+      </Head>
+      <ol className="passos-lista">
+        {PASSOS.map(([t, d], k) => (
+          <li key={t}>
+            <span>{k + 1}</span>
+            <strong>{t}</strong>
+            <small>{d}</small>
+          </li>
+        ))}
+      </ol>
+      <div className="passos-acao">
+        <a className="btn btn-brand btn-lg" href={WHATSAPP_TESTE} target="_blank" rel="noopener noreferrer">
+          Começar pelo teste grátis
+        </a>
+      </div>
+    </section>
+  );
+}
+
+/* Perguntas frequentes: só respostas que o próprio site já confirma */
+const DUVIDAS = [
+  [
+    'Posso testar antes de pagar?',
+    'Pode. O teste é grátis e é pedido pelo WhatsApp. Você experimenta no seu aparelho e só depois escolhe o plano.',
+  ],
+  [
+    'Qual a diferença entre Next Play e Blacke Premium?',
+    'O Next Play é o plano básico: R$ 10,00 por mês, 1 servidor e 3 telas no mesmo login. O Blacke Premium sai a partir de R$ 25,00 por mês e tem mais de 10 servidores, atualização todo dia e lançamentos mais rápidos.',
+  ],
+  [
+    'E quando um servidor entra em atualização?',
+    'No Blacke Premium a gente muda o seu acesso para outro servidor na hora e você continua assistindo. No Next Play, que tem 1 servidor, é preciso esperar a atualização terminar.',
+  ],
+  [
+    'Funciona na minha TV?',
+    'Funciona em Smart TVs Samsung e LG, Android TV, TV Box, Fire TV, celular, tablet, computador e Apple TV, com o aplicativo certo. Antes de assinar, confirme o modelo do seu aparelho com a gente no WhatsApp.',
+  ],
+  [
+    'Quanto tempo demora para liberar?',
+    'O acesso é enviado logo após o pagamento.',
+  ],
+  [
+    'O conteúdo +18 vem junto?',
+    'Só se você pedir. Dá para assinar com ou sem conteúdo +18.',
+  ],
+];
+
+function Duvidas() {
+  return (
+    <section className="duvidas" id="duvidas">
+      <Head label="Dúvidas" title="Perguntas frequentes." />
+      <div className="duvidas-lista">
+        {DUVIDAS.map(([q, r], k) => (
+          <details key={q} open={k === 0}>
+            <summary>
+              {q}
+              <i aria-hidden="true" />
+            </summary>
+            <p>{r}</p>
+          </details>
+        ))}
+      </div>
+      <p className="duvidas-mais">
+        Ficou outra dúvida?{' '}
+        <a href={WHATSAPP_SUPORTE} target="_blank" rel="noopener noreferrer">
+          Chama no WhatsApp
+        </a>
+      </p>
     </section>
   );
 }
@@ -1178,8 +1263,10 @@ function App() {
         <Acervo />
         {NATAL ? <FimDeAno /> : null}
         <Plano linha={linha} setLinha={setLinha} />
+        <Passos />
         <Clientes />
         <Dispositivos />
+        <Duvidas />
       </main>
       <Contato />
       <Flutuante />
