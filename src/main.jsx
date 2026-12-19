@@ -967,7 +967,10 @@ function App() {
     const larguraTexto = (el) => {
       const r = document.createRange();
       r.selectNodeContents(el);
-      return r.getBoundingClientRect().width;
+      // com zoom no CSS (computador) o Range volta em pixels de tela e o
+      // clientWidth em pixels do CSS: divide pela escala do próprio título
+      const escala = el.offsetWidth ? el.getBoundingClientRect().width / el.offsetWidth : 1;
+      return r.getBoundingClientRect().width / (escala || 1);
     };
     const h1 = root.current.querySelector('h1');
     const h2s = [...root.current.querySelectorAll('h2')];

@@ -2188,3 +2188,24 @@ img {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ===================== computador: tudo um pouco menor =====================
+   No computador a página parecia "perto demais" da tela. Aqui ela é
+   desenhada a 85% do tamanho (como o zoom do navegador em 85%), só a
+   partir de 1120px de largura. Celular e tablet não mudam.
+========================================================================== */
+
+@media (min-width: 1120px) {
+  :root {
+    --bar: 58px;
+  }
+
+  /* o zoom vai em cada bloco e não no html: com zoom no html o Chrome
+     erra a posição do cabeçalho fixo ao rolar */
+  .page > main,
+  .page > footer,
+  .flutuante,
+  .topbar > * {
+    zoom: 0.85;
+  }
+}
