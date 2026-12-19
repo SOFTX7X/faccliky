@@ -1,5 +1,7 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { Analytics } from '@vercel/analytics/react';
+import { track } from '@vercel/analytics';
 import './style.css';
 
 /* ==================================================================
@@ -534,14 +536,14 @@ function FimDeAno() {
 const PASSOS = [
   ['Chame no WhatsApp', 'Fale com a gente e diga em qual aparelho você vai assistir.'],
   ['Faça o teste grátis', 'Experimente antes de pagar, no seu aparelho.'],
-  ['Escolha o plano', 'Next Play ou Blacke Premium. O acesso chega logo após o pagamento.'],
+  ['Escolha o plano e pague no Pix', 'Next Play ou Blacke Premium. O acesso chega logo após o pagamento.'],
 ];
 
 function Passos() {
   return (
     <section className="passos" id="como-assinar">
       <Head label="Como assinar" title="Assine em 3 passos.">
-        Tudo pelo WhatsApp, sem cadastro no site.
+        Tudo pelo WhatsApp e pagamento no Pix, sem cadastro no site.
       </Head>
       <ol className="passos-lista">
         {PASSOS.map(([t, d], k) => (
@@ -578,6 +580,10 @@ const DUVIDAS = [
   [
     'Funciona na minha TV?',
     'Funciona em Smart TVs Samsung e LG, Android TV, TV Box, Fire TV, celular, tablet, computador e Apple TV, com o aplicativo certo. Antes de assinar, confirme o modelo do seu aparelho com a gente no WhatsApp.',
+  ],
+  [
+    'Como faço o pagamento?',
+    'No momento o pagamento é só por Pix, combinado com a gente pelo WhatsApp na hora de assinar.',
   ],
   [
     'Quanto tempo demora para liberar?',
@@ -1192,6 +1198,41 @@ function App() {
   const escolheLinha = (e) => {
     const a = e.target.closest && e.target.closest('[data-linha]');
     if (a) setLinha(a.getAttribute('data-linha'));
+    contaClique(e);
+  };
+
+  // conta os cliques que levam ao WhatsApp, Telegram ou e-mail, com o nome
+  // do botão e, nos cartões de plano, qual plano foi. Aparece na aba
+  // Analytics da Vercel (eventos "Clique WhatsApp", "Clique Telegram"...).
+  const contaClique = (e) => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    const canal = href.includes('wa.me')
+      ? 'WhatsApp'
+      : href.includes('t.me')
+        ? 'Telegram'
+        : href.startsWith('mailto:')
+          ? 'E-mail'
+          : null;
+    if (!canal) return;
+    const card = a.closest('.plano-card');
+    const secao = a.closest('section, header, footer, .natal-faixa, .flutuante');
+    const dados = {
+      botao: (a.textContent || a.getAttribute('aria-label') || '').trim().slice(0, 60) || canal,
+      lugar: secao ? secao.id || secao.className.split(' ')[0] : 'pagina',
+    };
+    if (card) {
+      dados.plano =
+        (card.querySelector('.plano-nome')?.textContent || '') +
+        ' ' +
+        (linha === 'premium' ? 'Blacke Premium' : 'Next Play');
+    }
+    try {
+      track('Clique ' + canal, dados);
+    } catch (err) {
+      /* sem analytics ligado, segue normal */
+    }
   };
 
   useLayoutEffect(() => {
@@ -1330,6 +1371,7 @@ function App() {
       </main>
       <Contato />
       <Flutuante />
+      <Analytics />
     </div>
   );
 }
