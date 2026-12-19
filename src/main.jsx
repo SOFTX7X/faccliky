@@ -194,7 +194,7 @@ const PLANOS_PREMIUM = [
       'Com ou sem conteúdo +18',
     ],
   },
-  { nome: 'Trimestral', preco: '75,00', periodo: '3 meses de acesso' },
+  { nome: 'Trimestral', preco: '55,00', periodo: '3 meses de acesso', meses: 3 },
   { nome: 'Semestral', preco: '150,00', periodo: '6 meses de acesso' },
   { nome: 'Anual', preco: '300,00', periodo: '12 meses de acesso' },
 ];
@@ -225,7 +225,7 @@ const NEXT_PLAY_CHEIO_MES = 30;
 const reais = (n) => n.toFixed(2).replace('.', ',');
 
 const LINHAS = {
-  premium: { nome: 'Blacke Premium', planos: PLANOS_PREMIUM, itens: ITENS_PREMIUM, telas: false },
+  premium: { nome: 'Blacke Premium', planos: PLANOS_PREMIUM, itens: ITENS_PREMIUM, telas: false, cheioMes: 25 },
   basico: { nome: 'Next Play', planos: PLANOS, itens: null, telas: true, cheioMes: NEXT_PLAY_CHEIO_MES },
 };
 
