@@ -317,11 +317,6 @@ function Stage() {
             </svg>
           </a>
 
-          <p className="tag">
-            <i aria-hidden="true" />
-            Teste grátis antes de assinar
-          </p>
-
           <h1>
             <span>Assista tudo</span>
             <span className="accent">por R$ 10,00.</span>
@@ -612,15 +607,6 @@ function Plano({ linha, setLinha }) {
         ))}
       </div>
 
-      <ul className="plano-inclui" aria-label={'Incluso no ' + L.nome}>
-        {itens.map((item) => (
-          <li key={item}>
-            <i aria-hidden="true" />
-            {item}
-          </li>
-        ))}
-      </ul>
-
       <div className="planos" style={{ '--n': Math.min(L.planos.length, 4) }}>
         {L.planos.map((p) => (
           <article
@@ -636,6 +622,15 @@ function Plano({ linha, setLinha }) {
               <em>,{p.preco.split(',')[1]}</em>
             </p>
             <p className="period">{p.periodo}</p>
+
+            <ul className="plano-itens">
+              {itens.map((item) => (
+                <li key={item}>
+                  <i aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
 
             <a
               className="btn btn-brand btn-full"
