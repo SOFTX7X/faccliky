@@ -402,8 +402,9 @@ function Stage() {
             <a className="stage-plano top" href="#plano" data-linha="premium">
               <span className="stage-plano-selo">Recomendado</span>
               <span className="stage-plano-nome">Blacke Premium</span>
-              <span className="stage-plano-preco"><small className="antes">a partir de</small>R$ 25<small>/mês</small></span>
-              <span className="stage-plano-info">10 servidores · troca na hora</span>
+              <span className="stage-plano-preco"><small className="antes">planos de</small>R$ 25 a 30<small>/mês</small></span>
+              <span className="stage-plano-info">R$ 25 · 10 servidores</span>
+              <span className="stage-plano-info">R$ 30 · 12 servidores (+2)</span>
             </a>
             <a className="stage-plano" href="#plano" data-linha="basico">
               <span className="stage-plano-selo">Básico</span>

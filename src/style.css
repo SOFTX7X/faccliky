@@ -3525,3 +3525,5 @@ body,
   .stage-plano-nome { font-size: 14.5px; }
   .stage-plano-info { font-size: 10.5px; }
 }
+.stage-plano-info + .stage-plano-info { margin-top: -3px; }
+.stage-plano.top .stage-plano-info { color: #d8d8de; }
