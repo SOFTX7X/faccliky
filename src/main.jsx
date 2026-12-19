@@ -179,9 +179,6 @@ const PLANOS = [
 
 const PLANOS_PREMIUM = [
   { nome: 'Mensal', preco: '25,00', periodo: '1 mês de acesso', destaque: true },
-  { nome: 'Trimestral', preco: '75,00', periodo: '3 meses de acesso' },
-  { nome: 'Semestral', preco: '150,00', periodo: '6 meses de acesso' },
-  { nome: 'Anual', preco: '300,00', periodo: '12 meses de acesso' },
   {
     nome: 'Mensal +2 servidores',
     preco: '30,00',
@@ -197,6 +194,9 @@ const PLANOS_PREMIUM = [
       'Com ou sem conteúdo +18',
     ],
   },
+  { nome: 'Trimestral', preco: '75,00', periodo: '3 meses de acesso' },
+  { nome: 'Semestral', preco: '150,00', periodo: '6 meses de acesso' },
+  { nome: 'Anual', preco: '300,00', periodo: '12 meses de acesso' },
 ];
 
 const ITENS_PREMIUM = [
@@ -977,7 +977,7 @@ function Plano({ linha, setLinha }) {
         ))}
       </div>
 
-      <div className="planos" style={{ '--n': Math.min(L.planos.length, 4) }}>
+      <div className="planos" style={{ '--n': Math.min(L.planos.length, 5) }}>
         {L.planos.map((p) => (
           <article
             className={'plano-card' + (p.destaque ? ' destaque' : '') + (p.extra ? ' extra' : '')}

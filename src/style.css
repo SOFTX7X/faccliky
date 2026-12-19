@@ -3096,19 +3096,6 @@ body,
   color: #ff8a98;
 }
 
-@media (max-width: 1119px) {
-  .planos .plano-card:nth-child(1) { order: 0; }
-  .planos .plano-card:nth-child(2) { order: 1; }
-  .planos .plano-card.extra { order: 2; }
-  .planos .plano-card:nth-child(3) { order: 3; }
-  .planos .plano-card:nth-child(4) { order: 4; }
-}
-
-@media (max-width: 719px) {
-  .planos .plano-card.extra { order: 0; }
-  .planos .plano-card:nth-child(1) { order: -1; }
-}
-
 /* faixa de Ano Novo: dourado sobre preto */
 .ano-novo-faixa {
   background:
@@ -3598,3 +3585,12 @@ body,
 }
 .canais .head { max-width: 880px; margin: 0 auto; text-align: center; }
 .canais { scroll-margin-top: var(--bar); }
+
+/* Blacke Premium com 5 planos numa fileira só no computador */
+@media (min-width: 1120px) {
+  .planos[style*="--n: 5"] {
+    gap: 10px;
+    max-width: var(--max);
+  }
+  .planos[style*="--n: 5"] .plano-card { padding: 26px 14px 14px; }
+}
