@@ -3693,3 +3693,15 @@ body,
   .boas-festas { color: #9a6b00; }
   .natal .plano-card.destaque { box-shadow: 0 0 34px -12px #e11d3566, var(--sombra-alta) !important; }
 }
+
+/* ============ estilo quadrado: cartões, grades, botões e etiquetas sem canto redondo ============ */
+.btn, .btn-sm, .btn-lg, .topbar .btn-sm,
+.device, .plano-card, .vantagens li, .comparar-card, .servidores,
+.servidores li, .servidores li.mais, .plano-inclui li, .selo, .novidade, .novidade b,
+.abas, .aba, .canal, .fab, .fab-whatsapp, .premium-copy, .lancamento, .lancamento b,
+.natal-faixa a, .natal-faixa .contagem, .stage-premium b, .passos-lista li, .duvidas-lista details,
+.economia, .video-banner-moldura, .stage-plano, .stage-plano-selo, .canal-card, .canal-icone,
+.plano-itens i, .comparar-card li i, .premium-pontos i, .provas-seta,
+.stage-actions .btn-brand::before, .natal .plano-card.destaque .btn-brand::before {
+  border-radius: 0 !important;
+}
