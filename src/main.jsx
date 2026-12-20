@@ -984,23 +984,29 @@ function Plano({ linha, setLinha }) {
             className={'plano-card' + (p.destaque ? ' destaque' : '') + (p.extra ? ' extra' : '')}
             key={linha + p.nome}
           >
-            {p.destaque ? <span className="selo">Mais escolhido</span> : null}
             {NATAL && p.destaque ? <Laco /> : null}
-            {p.extra ? <span className="selo selo-extra">+2 servidores</span> : null}
-            {NATAL && p.nome === (linha === 'premium' ? 'Semestral' : 'Anual') ? (
-              <span className="selo selo-natal">🎁 Ideal para presentear</span>
-            ) : null}
+            <div className="selos">
+              {p.destaque ? <span className="selo">Mais escolhido</span> : null}
+              {p.extra ? <span className="selo selo-extra">+2 servidores</span> : null}
+              {NATAL && p.nome === (linha === 'premium' ? 'Semestral' : 'Anual') ? (
+                <span className="selo selo-natal">🎁 Ideal para presentear</span>
+              ) : null}
+              {L.cheioMes && p.meses ? (
+                <span className="selo selo-economia">
+                  Economize R$ {reais(L.cheioMes * p.meses - parseFloat(p.preco.replace(',', '.')))}
+                </span>
+              ) : null}
+            </div>
 
-            {L.cheioMes && p.meses ? (
-              <p className="economia economia-topo">
-                Economize R$ {reais(L.cheioMes * p.meses - parseFloat(p.preco.replace(',', '.')))}
-              </p>
-            ) : null}
             <span className="plano-nome">{p.nome}</span>
+            {/* a linha "de R$ X por" ocupa o mesmo espaço em todos os cartões,
+                assim o preço fica na mesma altura lado a lado */}
             {L.cheioMes && p.meses ? (
               <p className="de-preco">
                 de <s>R$ {reais(L.cheioMes * p.meses)}</s> por
               </p>
+            ) : L.planos.some((q) => q.meses) ? (
+              <p className="de-preco de-preco-vazio" aria-hidden="true">&nbsp;</p>
             ) : null}
             <p className="amount">
               <small>R$</small>

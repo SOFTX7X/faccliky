@@ -3833,3 +3833,35 @@ body,
   .plano-itens li i::before, .premium-pontos li i::before,
   .comparar-card li i::before, .servidores li i::before { animation: none; }
 }
+
+/* ---------- selos do cartão: todos no mesmo lugar, na borda de cima ---------- */
+.plano-card .selos {
+  position: absolute;
+  top: -11px;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  pointer-events: none;
+}
+.plano-card .selos:empty { display: none; }
+.plano-card .selos .selo {
+  position: static;
+  transform: none;
+}
+.selo.selo-economia {
+  border-color: #ffffff4d;
+  background: linear-gradient(120deg, #16a34a, #15803d);
+  color: #fff;
+  letter-spacing: 0.08em;
+}
+.de-preco-vazio { visibility: hidden; }
+.plano-card .selos { flex-wrap: nowrap; }
+@media (max-width: 480px) {
+  .plano-card .selos { gap: 4px; padding: 0 6px; }
+  .plano-card .selos .selo { padding: 3.5px 7px; letter-spacing: 0.05em; font-size: 9px; }
+}
