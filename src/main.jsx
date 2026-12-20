@@ -956,8 +956,28 @@ function Comparar() {
 function Plano({ linha, setLinha }) {
   const L = LINHAS[linha];
   const itens = L.itens || ITENS;
+  const secao = useRef(null);
+  // dois selos lado a lado no topo do cartão: se não couberem (letra maior
+  // no navegador, cartão estreito), diminui o conjunto até caber
+  useLayoutEffect(() => {
+    const ajusta = () => {
+      secao.current.querySelectorAll('.plano-card .selos').forEach((el) => {
+        el.style.transform = '';
+        const filhos = [...el.children];
+        if (filhos.length < 2) return;
+        const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
+        const total = filhos.reduce((a, f) => a + f.offsetWidth, 0) + gap * (filhos.length - 1);
+        const cabe = el.parentElement.clientWidth - 12;
+        if (total > cabe) el.style.transform = 'scale(' + (cabe / total).toFixed(3) + ')';
+      });
+    };
+    ajusta();
+    window.addEventListener('resize', ajusta);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajusta);
+    return () => window.removeEventListener('resize', ajusta);
+  }, [linha]);
   return (
-    <section className="plano" id="plano">
+    <section className="plano" id="plano" ref={secao}>
       <Head label="Assinatura" title="Escolha o seu plano.">
         Teste grátis de 4 horas antes de decidir. Liberação na hora após o pagamento.
       </Head>
@@ -991,6 +1011,11 @@ function Plano({ linha, setLinha }) {
               {NATAL && p.nome === (linha === 'premium' ? 'Semestral' : 'Anual') ? (
                 <span className="selo selo-natal">🎁 Ideal para presentear</span>
               ) : null}
+              {L.cheioMes && p.meses ? (
+                <span className="selo selo-economia">
+                  Economize R$ {reais(L.cheioMes * p.meses - parseFloat(p.preco.replace(',', '.')))}
+                </span>
+              ) : null}
             </div>
 
             <span className="plano-nome">{p.nome}</span>
@@ -1019,11 +1044,6 @@ function Plano({ linha, setLinha }) {
               ))}
             </ul>
 
-            {L.cheioMes && p.meses ? (
-              <span className="selo selo-economia economia-base">
-                Economize R$ {reais(L.cheioMes * p.meses - parseFloat(p.preco.replace(',', '.')))}
-              </span>
-            ) : null}
             <a
               className="btn btn-brand btn-full"
               href={zapPlano(p, L)}

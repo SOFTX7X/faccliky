@@ -3865,16 +3865,12 @@ body,
   .plano-card .selos { gap: 4px; padding: 0 6px; }
   .plano-card .selos .selo { padding: 3.5px 7px; letter-spacing: 0.05em; font-size: 9px; }
 }
-/* "Economize" fica logo acima do botão Assinar, na mesma altura em todos */
-.plano-card .economia-base {
-  position: static;
-  transform: none;
-  align-self: center;
-  margin: auto 0 12px;
-  padding: 6px 14px;
-  font-size: 11.5px;
+
+/* dois selos no mesmo cartão (computador): versão compacta para caber lado a lado */
+.plano-card .selos:has(.selo + .selo) { gap: 4px; padding: 0 4px; }
+.plano-card .selos:has(.selo + .selo) .selo {
+  padding: 3.5px 7px;
+  letter-spacing: 0.04em;
+  font-size: 9px;
 }
-.plano-card .economia-base + .btn { margin-top: 0; }
-@media (min-width: 1500px) {
-  .plano-card .economia-base { font-size: 14px; padding: 8px 18px; }
-}
+.plano-card .selos { transform-origin: 50% 50%; }
