@@ -655,14 +655,14 @@ function FimDeAno() {
 const PASSOS = [
   ['Chame no WhatsApp', 'Fale com a gente e diga em qual aparelho você vai assistir.'],
   ['Faça o teste grátis', 'São 4 horas para experimentar no seu aparelho, antes de pagar.'],
-  ['Escolha o plano e pague no Pix', 'Next Play ou Blacke Premium. O acesso é liberado na hora, assim que o pagamento é confirmado.'],
+  ['Escolha o plano e pague no Pix ou no cartão', 'Next Play ou Blacke Premium. O acesso é liberado na hora, assim que o pagamento é confirmado.'],
 ];
 
 function Passos() {
   return (
     <section className="passos" id="como-assinar">
       <Head label="Como assinar" title="Assine em 3 passos.">
-        Tudo pelo WhatsApp e pagamento no Pix, sem cadastro no site.
+        Tudo pelo WhatsApp, com pagamento no Pix ou no cartão, sem cadastro no site.
       </Head>
       <ol className="passos-lista">
         {PASSOS.map(([t, d], k) => (
@@ -702,11 +702,11 @@ const DUVIDAS = [
   ],
   [
     'Como faço o pagamento?',
-    'No momento o pagamento é só por Pix, combinado com a gente pelo WhatsApp na hora de assinar.',
+    'Pelo Pix ou no cartão de crédito, que dá pra parcelar. Na hora de assinar, pelo WhatsApp, a gente te manda a chave Pix ou o link de pagamento do Mercado Pago.',
   ],
   [
     'Quanto tempo demora para liberar?',
-    'Na hora. Assim que o pagamento no Pix é confirmado, o acesso é liberado. Se quiser assinar antes do teste acabar, também libera na hora.',
+    'Na hora. Assim que o pagamento é confirmado, no Pix ou no cartão, o acesso é liberado. Se quiser assinar antes do teste acabar, também libera na hora.',
   ],
   [
     'O conteúdo +18 vem junto?',
@@ -1066,9 +1066,14 @@ function Plano({ linha, setLinha }) {
             <rect x="1.5" y="15.5" width="17" height="17" rx="3.5" transform="rotate(45 10 24)" />
           </g>
         </svg>
+        <svg className="selo-pix-icone selo-cartao-icone" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="3" y="10" width="42" height="28" rx="4" fill="none" stroke="currentColor" strokeWidth="3.5" />
+          <rect x="3" y="17" width="42" height="5" fill="currentColor" />
+          <rect x="9" y="28" width="12" height="4" rx="1" fill="currentColor" />
+        </svg>
         <div>
-          <strong>Pagamento via Pix</strong>
-          <span>Pagou, liberou na hora. Tudo combinado pelo WhatsApp.</span>
+          <strong>Pague no Pix ou no cartão</strong>
+          <span>Cartão dá pra parcelar. Pagou, liberou na hora.</span>
         </div>
       </div>
 

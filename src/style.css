@@ -3941,3 +3941,10 @@ body,
   .selo-pix strong { color: #141418; }
   .selo-pix-icone { color: #1f9e91; }
 }
+.selo-pix .selo-cartao-icone { margin-left: -6px; color: #e5e7eb; }
+@media (prefers-color-scheme: light) { .selo-pix .selo-cartao-icone { color: #3f3f46; } }
+@media (max-width: 719px) {
+  .selo-pix { gap: 10px; padding: 12px 14px; }
+  .selo-pix-icone { width: 28px; height: 28px; }
+  .selo-pix strong { font-size: 14.5px; letter-spacing: 0.02em; }
+}
