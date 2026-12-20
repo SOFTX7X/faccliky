@@ -1057,6 +1057,21 @@ function Plano({ linha, setLinha }) {
         ))}
       </div>
 
+      <div className="selo-pix" role="note">
+        <svg className="selo-pix-icone" viewBox="0 0 48 48" aria-hidden="true">
+          <g fill="currentColor">
+            <rect x="15.5" y="1.5" width="17" height="17" rx="3.5" transform="rotate(45 24 10)" />
+            <rect x="29.5" y="15.5" width="17" height="17" rx="3.5" transform="rotate(45 38 24)" />
+            <rect x="15.5" y="29.5" width="17" height="17" rx="3.5" transform="rotate(45 24 38)" />
+            <rect x="1.5" y="15.5" width="17" height="17" rx="3.5" transform="rotate(45 10 24)" />
+          </g>
+        </svg>
+        <div>
+          <strong>Pagamento via Pix</strong>
+          <span>Pagou, liberou na hora. Tudo combinado pelo WhatsApp.</span>
+        </div>
+      </div>
+
       <p className="fine wide">
         {linha === 'premium'
           ? 'Blacke Premium: 10 servidores no Mensal de R$ 25 e 12 no de R$ 30. Se um entra em atualização, o acesso é movido para outro.'
