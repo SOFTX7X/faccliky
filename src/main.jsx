@@ -964,7 +964,8 @@ function Plano({ linha, setLinha }) {
       secao.current.querySelectorAll('.plano-card .selos').forEach((el) => {
         el.style.transform = '';
         const filhos = [...el.children];
-        if (filhos.length < 2) return;
+        // no celular os selos quebram em duas linhas, grandes; não encolhe
+        if (filhos.length < 2 || getComputedStyle(el).flexWrap === 'wrap') return;
         const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
         const total = filhos.reduce((a, f) => a + f.offsetWidth, 0) + gap * (filhos.length - 1);
         const cabe = el.parentElement.clientWidth - 12;

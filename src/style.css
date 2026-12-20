@@ -3874,3 +3874,23 @@ body,
   font-size: 9px;
 }
 .plano-card .selos { transform-origin: 50% 50%; }
+/* celular: selos grandes e bem destacados; dois selos ficam um embaixo do outro */
+@media (max-width: 719px) {
+  .plano-card .selos,
+  .plano-card .selos:has(.selo + .selo) {
+    top: -15px;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .plano-card .selos .selo,
+  .plano-card .selos:has(.selo + .selo) .selo {
+    padding: 7px 16px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+  }
+  .plano-card .selo.selo-economia { font-size: 14px; padding: 8px 18px; }
+  .planos .plano-card { padding-top: 40px !important; }
+  .planos .plano-card:has(.selo + .selo) { padding-top: 80px !important; }
+}
