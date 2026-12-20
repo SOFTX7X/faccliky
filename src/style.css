@@ -3982,3 +3982,10 @@ body,
 @media (prefers-color-scheme: light) {
   .selo-pix .selo-pix-item span { color: #141418; }
 }
+/* selo de pagamento solto, sem caixa nem fundo */
+.selo-pix, .selo-pix:is(*) {
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 6px 0 !important;
+}
