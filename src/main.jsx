@@ -1057,23 +1057,25 @@ function Plano({ linha, setLinha }) {
         ))}
       </div>
 
-      <div className="selo-pix" role="note">
-        <svg className="selo-pix-icone" viewBox="0 0 48 48" aria-hidden="true">
-          <g fill="currentColor">
-            <rect x="15.5" y="1.5" width="17" height="17" rx="3.5" transform="rotate(45 24 10)" />
-            <rect x="29.5" y="15.5" width="17" height="17" rx="3.5" transform="rotate(45 38 24)" />
-            <rect x="15.5" y="29.5" width="17" height="17" rx="3.5" transform="rotate(45 24 38)" />
-            <rect x="1.5" y="15.5" width="17" height="17" rx="3.5" transform="rotate(45 10 24)" />
-          </g>
-        </svg>
-        <svg className="selo-pix-icone selo-cartao-icone" viewBox="0 0 48 48" aria-hidden="true">
-          <rect x="3" y="10" width="42" height="28" rx="4" fill="none" stroke="currentColor" strokeWidth="3.5" />
-          <rect x="3" y="17" width="42" height="5" fill="currentColor" />
-          <rect x="9" y="28" width="12" height="4" rx="1" fill="currentColor" />
-        </svg>
-        <div>
-          <strong>Pague no Pix ou no cartão</strong>
-          <span>Cartão dá pra parcelar. Pagou, liberou na hora.</span>
+      <div className="selo-pix" role="note" aria-label="Formas de pagamento: Pix e cartão de crédito">
+        <div className="selo-pix-item">
+          <svg className="selo-pix-icone" viewBox="0 0 48 48" aria-hidden="true">
+            <g fill="currentColor">
+              <rect x="15.5" y="1.5" width="17" height="17" rx="3.5" transform="rotate(45 24 10)" />
+              <rect x="29.5" y="15.5" width="17" height="17" rx="3.5" transform="rotate(45 38 24)" />
+              <rect x="15.5" y="29.5" width="17" height="17" rx="3.5" transform="rotate(45 24 38)" />
+              <rect x="1.5" y="15.5" width="17" height="17" rx="3.5" transform="rotate(45 10 24)" />
+            </g>
+          </svg>
+          <span>Pix</span>
+        </div>
+        <div className="selo-pix-item">
+          <svg className="selo-pix-icone selo-cartao-icone" viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="3" y="10" width="42" height="28" rx="4" fill="none" stroke="currentColor" strokeWidth="3.5" />
+            <rect x="3" y="17" width="42" height="5" fill="currentColor" />
+            <rect x="9" y="28" width="12" height="4" rx="1" fill="currentColor" />
+          </svg>
+          <span>Cartão de crédito</span>
         </div>
       </div>
 
