@@ -991,11 +991,6 @@ function Plano({ linha, setLinha }) {
               {NATAL && p.nome === (linha === 'premium' ? 'Semestral' : 'Anual') ? (
                 <span className="selo selo-natal">🎁 Ideal para presentear</span>
               ) : null}
-              {L.cheioMes && p.meses ? (
-                <span className="selo selo-economia">
-                  Economize R$ {reais(L.cheioMes * p.meses - parseFloat(p.preco.replace(',', '.')))}
-                </span>
-              ) : null}
             </div>
 
             <span className="plano-nome">{p.nome}</span>
@@ -1024,6 +1019,11 @@ function Plano({ linha, setLinha }) {
               ))}
             </ul>
 
+            {L.cheioMes && p.meses ? (
+              <span className="selo selo-economia economia-base">
+                Economize R$ {reais(L.cheioMes * p.meses - parseFloat(p.preco.replace(',', '.')))}
+              </span>
+            ) : null}
             <a
               className="btn btn-brand btn-full"
               href={zapPlano(p, L)}
