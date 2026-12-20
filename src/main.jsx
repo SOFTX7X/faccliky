@@ -1518,6 +1518,39 @@ function App() {
       pararObservador = () => { io.disconnect(); io2.disconnect(); io3.disconnect(); io4.disconnect(); };
     }
 
+    // navegador dentro do Instagram/TikTok costuma aumentar a letra:
+    // quando algo não cabe, a faixa, o cabeçalho e os cartões do começo
+    // trocam para uma versão mais compacta (ou um cartão embaixo do outro)
+    const encaixa = () => {
+      const r = root.current;
+      if (!r) return;
+      const vaza = (el) => el && el.scrollWidth > el.clientWidth + 1;
+      const faixa = r.querySelector('.natal-faixa');
+      if (faixa) {
+        faixa.classList.remove('apertada', 'apertada-2');
+        if (vaza(faixa) || vaza(faixa.querySelector('p'))) faixa.classList.add('apertada');
+        if (vaza(faixa) || vaza(faixa.querySelector('p'))) faixa.classList.add('apertada-2');
+      }
+      const topo = r.querySelector('.topbar');
+      if (topo) {
+        topo.classList.remove('apertado');
+        const btn = topo.querySelector('.btn');
+        if (vaza(topo) || (btn && btn.getBoundingClientRect().height > 60)) topo.classList.add('apertado');
+      }
+      const planos = r.querySelector('.stage-planos');
+      if (planos) {
+        planos.classList.remove('compacta', 'empilha');
+        const cards = [...planos.querySelectorAll('.stage-plano')];
+        const naoCabe = () =>
+          vaza(planos) || cards.some((c) => c.getBoundingClientRect().right > document.documentElement.clientWidth + 1);
+        if (naoCabe()) planos.classList.add('compacta');
+        if (naoCabe()) planos.classList.add('empilha');
+      }
+    };
+    encaixa();
+    window.addEventListener('resize', encaixa);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(encaixa);
+
     // os titulos sao redimensionados para caber numa linha so.
     // o scrollWidth nao serve aqui: quando o texto cabe ele e igual ao
     // clientWidth e nao da para saber o quanto ainda sobra. Um Range
@@ -1603,6 +1636,7 @@ function App() {
 
     return () => {
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', encaixa);
       window.removeEventListener('resize', reajusta);
       window.removeEventListener('orientationchange', reajusta);
       window.removeEventListener('load', reajusta);

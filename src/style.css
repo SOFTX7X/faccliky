@@ -3989,3 +3989,26 @@ body,
   box-shadow: none !important;
   padding: 6px 0 !important;
 }
+
+/* ---------- navegador do Instagram/TikTok (letra aumentada) ---------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.topbar .btn { white-space: nowrap; }
+/* faixa: primeiro some o "Especial de Natal", depois a contagem */
+.natal-faixa.apertada strong { display: none; }
+.natal-faixa.apertada-2 .contagem { display: none; }
+.natal-faixa a { white-space: nowrap; }
+/* cabeçalho: botão menor */
+.topbar.apertado .btn { padding-left: 12px; padding-right: 12px; font-size: 12px; }
+.topbar.apertado .wordmark img { max-width: 38vw; height: auto; }
+/* cartões do começo: um embaixo do outro, com preço ao lado */
+.stage-planos.empilha { grid-template-columns: 1fr; gap: 10px; }
+.stage-planos.empilha .stage-plano-preco { white-space: normal; }
+.stage-planos.compacta { gap: 8px; }
+.stage-planos.compacta .stage-plano { padding: 12px 10px; }
+.stage-planos.compacta .stage-plano-preco { font-size: 23px; }
+.stage-planos.compacta .stage-plano-nome { font-size: 13.5px; }
+.stage-planos.compacta .stage-plano-info { font-size: 10px; }
+.stage-planos.empilha .stage-plano { padding: 14px 16px; }
+.stage-planos.empilha .stage-plano-preco { font-size: 28px; }
+.stage-planos.empilha .stage-plano-nome { font-size: 16px; }
+.stage-planos.empilha .stage-plano-info { font-size: 12px; }
