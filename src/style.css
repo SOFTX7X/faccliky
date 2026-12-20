@@ -3773,3 +3773,63 @@ body,
 @media (prefers-reduced-motion: reduce) {
   .plano-itens i, .premium-pontos i, .comparar-card li i, .servidores li i { animation: none; }
 }
+
+/* ---------- desempenho na rolagem ---------- */
+/* sem desfoque por trás (pesado ao rolar): fundo quase opaco no lugar */
+.topbar.stuck {
+  background: #0a0a0cf2;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.fab, .flutuante a, .barra-cel {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+/* brilhos difusos: o gradiente já é suave, sem filtro de desfoque */
+.stage-aura, .showcase-glow { filter: none; }
+/* neve: sem filtro por floco */
+.neve i { filter: none; }
+/* pisca-pisca: só opacidade (roda na GPU) */
+.pisca i {
+  box-shadow: 0 0 6px 1px var(--c);
+  animation-name: pisca-leve;
+  will-change: opacity;
+}
+@keyframes pisca-leve {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+/* bolinhas: o pulso vira um anel com transform/opacity em vez de box-shadow */
+.plano-itens i, .premium-pontos i, .comparar-card li i, .servidores li i {
+  position: relative;
+  box-shadow: none !important;
+  animation: none !important;
+}
+.plano-itens li i::before, .premium-pontos li i::before,
+.comparar-card li i::before, .servidores li i::before {
+  content: '' !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  opacity: 0;
+  animation: bolinha-anel 2.2s ease-out infinite;
+  will-change: transform, opacity;
+}
+.comparar-card li.neutro i::before { display: none !important; }
+.plano-itens li:nth-child(2n) i::before, .comparar-card li:nth-child(2n) i::before { animation-delay: 0.5s; }
+.plano-itens li:nth-child(3n) i::before, .comparar-card li:nth-child(3n) i::before { animation-delay: 1s; }
+.servidores li:nth-child(2n) i::before { animation-delay: 0.7s; }
+@keyframes bolinha-anel {
+  0% { transform: scale(1); opacity: 0.6; }
+  70%, 100% { transform: scale(2.3); opacity: 0; }
+}
+/* animações de seções fora da tela ficam pausadas */
+.fora-da-tela, .fora-da-tela *, .fora-da-tela *::before, .fora-da-tela *::after {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .plano-itens li i::before, .premium-pontos li i::before,
+  .comparar-card li i::before, .servidores li i::before { animation: none; }
+}

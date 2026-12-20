@@ -1450,7 +1450,23 @@ function App() {
       const io3 = new IntersectionObserver(([e]) => { noRodape = e.isIntersecting; atualiza(); }, { threshold: 0.05 });
       if (acoes) io2.observe(acoes);
       io3.observe(contato);
-      pararObservador = () => { io.disconnect(); io2.disconnect(); io3.disconnect(); };
+      // seções fora da tela: pausa as animações (e o vídeo) para a
+      // rolagem ficar leve; voltam a rodar quando aparecem de novo
+      const io4 = new IntersectionObserver(
+        (lista) => lista.forEach((e) => {
+          e.target.classList.toggle('fora-da-tela', !e.isIntersecting);
+          const v = e.target.querySelector('video');
+          if (v) {
+            if (e.isIntersecting) v.play().catch(() => {});
+            else v.pause();
+          }
+        }),
+        { rootMargin: '200px 0px' }
+      );
+      root.current
+        .querySelectorAll('main > section, .contato, .natal-faixa')
+        .forEach((s) => io4.observe(s));
+      pararObservador = () => { io.disconnect(); io2.disconnect(); io3.disconnect(); io4.disconnect(); };
     }
 
     // os titulos sao redimensionados para caber numa linha so.
