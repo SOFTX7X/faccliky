@@ -3914,3 +3914,15 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .stage-planos.empilha .stage-plano-preco { font-size: 28px; }
 .stage-planos.empilha .stage-plano-nome { font-size: 16px; }
 .stage-planos.empilha .stage-plano-info { font-size: 12px; }
+
+/* neve dos botões: camada de neve com volume e pingentes, no lugar das bolinhas */
+.natal .stage-actions .btn-brand::before,
+.natal .plano-card.destaque .btn-brand::before {
+  left: -3px;
+  right: -3px;
+  top: -8px;
+  height: 17px;
+  border-radius: 0;
+  background: url('/images/neve-botao.svg') no-repeat 0 0 / 100% 100%;
+  filter: drop-shadow(0 2px 2px #00000059);
+}
