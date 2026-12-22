@@ -348,7 +348,6 @@ function Topbar() {
         <picture>
           {NATAL ? (
             <>
-              <source srcSet={asset(LOGO_NATAL + '-escuro.webp')} type="image/webp" media="(prefers-color-scheme: light)" />
               <source srcSet={asset(LOGO_NATAL + '.webp')} type="image/webp" />
               <img
                 className="logo-natal"
@@ -360,7 +359,6 @@ function Topbar() {
             </>
           ) : (
             <>
-              <source srcSet={asset(LOGO + '-escuro.webp')} type="image/webp" media="(prefers-color-scheme: light)" />
               <source srcSet={asset(LOGO + '.webp')} type="image/webp" />
               <img src={asset(LOGO + '.png')} alt="DezPratas" width="867" height="139" />
             </>

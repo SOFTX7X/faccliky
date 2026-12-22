@@ -3,9 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#e9ecf1" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#000000" />
     <meta name="google" content="notranslate" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -147,14 +146,12 @@
       #carregando .barra i{display:block;width:40%;height:100%;background:#e11d35;animation:dp-corre 1.1s ease-in-out infinite}
       @keyframes dp-surge{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
       @keyframes dp-corre{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
-      @media (prefers-color-scheme:light){#carregando{background:#e9ecf1}#carregando .barra{background:#0000001a}}
       @media (prefers-reduced-motion:reduce){#carregando picture,#carregando .barra i{animation:none}}
     </style>
   </head>
   <body>
     <div id="carregando" aria-hidden="true">
       <picture>
-        <source id="carregando-escuro" srcset="/images/logo-escuro.webp" media="(prefers-color-scheme: light)" />
         <img id="carregando-logo" src="/images/logo.webp" alt="" />
       </picture>
       <div class="barra"><i></i></div>
@@ -167,7 +164,6 @@
         if (visto) { el.parentNode.removeChild(el); return; }
         if (Date.now() < new Date(2027, 0, 1).getTime()) {
           document.getElementById('carregando-logo').src = '/images/logo-natal.webp';
-          document.getElementById('carregando-escuro').srcset = '/images/logo-natal-escuro.webp';
         }
         var inicio = Date.now(), feito = false;
         function some() {
